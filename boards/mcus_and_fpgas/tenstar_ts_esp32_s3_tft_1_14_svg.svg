@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: TENSTAR TS-ESP32-S3 (Formato Feather con TFT 1.14" + BMP280 + QMI8658C)
+  Vista: Frontal (Top, lado de pantalla TFT 1.14", botones, Qwiic y JST LiPo)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones PCB reales: 22.90 mm x 50.80 mm (esquinas redondeadas r = 2.00 mm)
+  Geometría de pines (estándar Feather, separación entre columnas = 20.32 mm / 0.8" exacto):
+    - Columna Izquierda (16 pines, y = 8.85 .. 46.95 mm):
+        RST, 3V, 3V, GND, A0(18), A1(17), A2(16), A3(15), A4(14), A5(8), SCK(36), MO(35), MI(37), RX(2), TX(1), DBG(43)
+    - Columna Derecha (12 pines, y = 19.01 .. 46.95 mm):
+        BAT, EN, USB, 13, 12, 11, 10, 9, 6, 5, SCL(41), SDA(42)
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB negro mate (22.90 x 50.80 mm) y 2 taladros superiores M2.5
+    2. layer-componentes : USB-C, LEDs CHG/13/NeoPixel, botones RST/BOOT, Qwiic/STEMMA QT, JST-PH LiPo y TFT 1.14"
+    3. layer-pines       : 28 pines en grilla exacta 2.54 mm (connector0pin - connector27pin)
+    4. layer-etiquetas   : Cápsulas laterales con nombre + GPIO codificadas por función e info en pantalla
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="45mm"
+     height="54.5mm"
+     viewBox="0 0 45 54.5"
+     version="1.1">
+
+  <title>TENSTAR TS-ESP32-S3 TFT 1.14" (BMP280 + QMI8658C)</title>
+
+  <defs>
+    <!-- Gradiente metálico para el conector USB Type-C (orientación vertical) -->
+    <linearGradient id="usbc-metal-v" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C6CFD8"/>
+      <stop offset="22%" stop-color="#F6F8FA"/>
+      <stop offset="52%" stop-color="#D2DAE2"/>
+      <stop offset="84%" stop-color="#98A3AF"/>
+      <stop offset="100%" stop-color="#BCC6D0"/>
+    </linearGradient>
+
+    <!-- Gradiente de vidrio oscuro para la pantalla TFT 1.14" -->
+    <linearGradient id="tft-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252B36"/>
+      <stop offset="50%" stop-color="#151A22"/>
+      <stop offset="100%" stop-color="#0B0E14"/>
+    </linearGradient>
+
+    <!-- Gradiente para el área activa IPS 135x240 -->
+    <linearGradient id="tft-active" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#192334"/>
+      <stop offset="100%" stop-color="#0F1622"/>
+    </linearGradient>
+
+    <!-- Gradiente para el borde inferior azulado del vidrio/COG -->
+    <linearGradient id="tft-cog" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+
+    <!-- Estilos globales de texto, pads y cápsulas -->
+    <style>
+      .badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.16px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .comp-silk {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 0.92px;
+        font-weight: 700;
+        fill: #E2E8F0;
+        text-anchor: middle;
+      }
+      .screen-title {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 1.85px;
+        font-weight: 700;
+        fill: #64748B;
+        text-anchor: middle;
+      }
+      .screen-sub {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 1.25px;
+        font-weight: 600;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .pad-gold {
+        fill: #D4AF37;
+        stroke: #B59124;
+        stroke-width: 0.08;
+      }
+      .pad-hole {
+        fill: #1A1A18;
+      }
+      .mount-ring {
+        fill: #D4AF37;
+        stroke: #B59124;
+        stroke-width: 0.12;
+      }
+      .mount-hole {
+        fill: #FFFFFF;
+        stroke: #64748B;
+        stroke-width: 0.14;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB NEGRA MATE (22.90 mm x 50.80 mm, centrada en x = 22.50)   -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno PCB formato Feather (esquinas redondeadas r = 2.00 mm) -->
+    <rect id="pcb-outline"
+          x="11.05" y="2.50"
+          width="22.90" height="50.80"
+          rx="2.00" ry="2.00"
+          fill="#1D1D1B"
+          stroke="#0E0E0D"
+          stroke-width="0.22"/>
+
+    <!-- 2 Taladros de montaje superiores M2.5 (esquinas izq. y der.) -->
+    <g id="mounting-holes">
+      <!-- Superior izquierdo (x = 13.59, y = 5.04) -->
+      <circle cx="13.59" cy="5.04" r="1.85" class="mount-ring"/>
+      <circle cx="13.59" cy="5.04" r="1.25" class="mount-hole"/>
+      <!-- Superior derecho (x = 31.41, y = 5.04) -->
+      <circle cx="31.41" cy="5.04" r="1.85" class="mount-ring"/>
+      <circle cx="31.41" cy="5.04" r="1.25" class="mount-hole"/>
+    </g>
+
+    <!-- Relieve sutil inferior de la zona de antena PCB (cara opuesta) -->
+    <path d="M 14.20,52.10 L 14.20,49.80 L 16.80,49.80 L 16.80,52.10 L 19.60,52.10 L 19.60,49.80 L 22.40,49.80 L 22.40,52.10 L 25.20,52.10 L 25.20,49.80 L 28.00,49.80 L 28.00,52.10 L 30.80,52.10 L 30.80,49.80"
+          fill="none" stroke="#2D2D29" stroke-width="0.45" stroke-linecap="square"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES                                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Conector USB Type-C (arriba centro, sobresaliendo 1.70 mm) -->
+    <g id="comp-usbc">
+      <!-- Pines SMD traseros del USB-C -->
+      <g fill="#D4AF37">
+        <rect x="19.00" y="7.95" width="0.32" height="0.72"/>
+        <rect x="19.60" y="7.95" width="0.32" height="0.72"/>
+        <rect x="20.20" y="7.95" width="0.32" height="0.72"/>
+        <rect x="20.80" y="7.95" width="0.32" height="0.72"/>
+        <rect x="21.40" y="7.95" width="0.32" height="0.72"/>
+        <rect x="22.00" y="7.95" width="0.32" height="0.72"/>
+        <rect x="22.60" y="7.95" width="0.32" height="0.72"/>
+        <rect x="23.20" y="7.95" width="0.32" height="0.72"/>
+        <rect x="23.80" y="7.95" width="0.32" height="0.72"/>
+        <rect x="24.40" y="7.95" width="0.32" height="0.72"/>
+        <rect x="25.00" y="7.95" width="0.32" height="0.72"/>
+        <rect x="25.60" y="7.95" width="0.32" height="0.72"/>
+      </g>
+      <!-- Carcasa metálica principal (8.94 x 7.30 mm) -->
+      <rect x="18.03" y="0.80" width="8.94" height="7.30" rx="0.38"
+            fill="url(#usbc-metal-v)" stroke="#64748B" stroke-width="0.18"/>
+      <!-- Reborde frontal del puerto -->
+      <rect x="18.28" y="0.80" width="8.44" height="0.95" rx="0.16"
+            fill="#94A3B8" stroke="#64748B" stroke-width="0.10"/>
+      <!-- Muescas inferiores de fijación -->
+      <rect x="19.25" y="7.15" width="1.15" height="0.95" rx="0.14" fill="#475569"/>
+      <rect x="24.60" y="7.15" width="1.15" height="0.95" rx="0.14" fill="#475569"/>
+    </g>
+
+    <!-- 2.2 LEDs superiores: CHG (izq.), LED 13 (der.) y NeoPixel RGB GPIO33 -->
+    <g id="comp-leds">
+      <!-- LED CHG (Ámbar) -->
+      <g id="comp-led-chg" transform="translate(16.05, 3.15)">
+        <rect x="0.00" y="0.00" width="0.95" height="1.55" rx="0.10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.08"/>
+        <rect x="0.14" y="0.38" width="0.67" height="0.79" rx="0.08" fill="#F59E0B"/>
+      </g>
+      <!-- LED 13 (Rojo) -->
+      <g id="comp-led-13" transform="translate(27.85, 3.15)">
+        <rect x="0.00" y="0.00" width="0.95" height="1.55" rx="0.10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.08"/>
+        <rect x="0.14" y="0.38" width="0.67" height="0.79" rx="0.08" fill="#EF4444"/>
+      </g>
+      <!-- NeoPixel RGB WS2812 (GPIO33, debajo del LED 13) -->
+      <g id="comp-neopixel" transform="translate(27.85, 7.15)">
+        <rect x="0.00" y="0.00" width="2.00" height="2.00" rx="0.20" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.12"/>
+        <circle cx="1.00" cy="1.00" r="0.62" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.10"/>
+        <circle cx="1.00" cy="1.00" r="0.26" fill="#38BDF8"/>
+      </g>
+    </g>
+
+    <!-- 2.3 Botones táctiles RST (arriba) y BOOT (abajo), lado izquierdo -->
+    <g id="comp-btn-rst" transform="translate(14.15, 9.65)">
+      <rect x="-0.32" y="0.45" width="0.40" height="0.55" fill="#CBD5E1"/>
+      <rect x="-0.32" y="2.35" width="0.40" height="0.55" fill="#CBD5E1"/>
+      <rect x="3.92"  y="0.45" width="0.40" height="0.55" fill="#CBD5E1"/>
+      <rect x="3.92"  y="2.35" width="0.40" height="0.55" fill="#CBD5E1"/>
+      <rect x="0.00" y="0.00" width="4.00" height="3.35" rx="0.25"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.15"/>
+      <circle cx="2.00" cy="1.68" r="1.05" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.14"/>
+    </g>
+
+    <g id="comp-btn-boot" transform="translate(14.15, 13.85)">
+      <rect x="-0.32" y="0.45" width="0.40" height="0.55" fill="#CBD5E1"/>
+      <rect x="-0.32" y="2.35" width="0.40" height="0.55" fill="#CBD5E1"/>
+      <rect x="3.92"  y="0.45" width="0.40" height="0.55" fill="#CBD5E1"/>
+      <rect x="3.92"  y="2.35" width="0.40" height="0.55" fill="#CBD5E1"/>
+      <rect x="0.00" y="0.00" width="4.00" height="3.35" rx="0.25"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.15"/>
+      <circle cx="2.00" cy="1.68" r="1.05" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.14"/>
+    </g>
+
+    <!-- 2.4 Conector I2C STEMMA QT / Qwiic (JST SH 1.0 mm 4 pines, vertical) -->
+    <g id="comp-stemma-qt" transform="translate(20.65, 10.45)">
+      <rect x="0.00" y="0.00" width="3.15" height="6.10" rx="0.18"
+            fill="#F5F3EC" stroke="#A8A29E" stroke-width="0.16"/>
+      <rect x="0.55" y="0.65" width="2.05" height="4.80" rx="0.10" fill="#E7E5E4" stroke="#A8A29E" stroke-width="0.10"/>
+      <!-- 4 pines internos del conector Qwiic -->
+      <rect x="1.10" y="1.35" width="0.95" height="0.34" fill="#D4AF37"/>
+      <rect x="1.10" y="2.35" width="0.95" height="0.34" fill="#D4AF37"/>
+      <rect x="1.10" y="3.35" width="0.95" height="0.34" fill="#D4AF37"/>
+      <rect x="1.10" y="4.35" width="0.95" height="0.34" fill="#D4AF37"/>
+    </g>
+
+    <!-- 2.5 Conector Batería LiPo 3.7V (JST-PH 2.0 mm 2 pines, blanco, borde derecho) -->
+    <g id="comp-jst-lipo" transform="translate(26.15, 9.55)">
+      <!-- Terminales soldados izquierda -->
+      <rect x="-1.45" y="2.10" width="1.55" height="0.72" rx="0.12" fill="#CBD5E1"/>
+      <rect x="-1.45" y="4.88" width="1.55" height="0.72" rx="0.12" fill="#CBD5E1"/>
+      <!-- Carcasa plástica blanca JST-PH -->
+      <rect x="0.00" y="0.00" width="7.90" height="7.70" rx="0.25"
+            fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.18"/>
+      <!-- Ranura de polarización lateral derecha -->
+      <rect x="5.40" y="2.35" width="2.50" height="3.00" rx="0.15" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.12"/>
+      <rect x="1.40" y="0.60" width="1.20" height="6.50" rx="0.12" fill="#E2E8F0"/>
+    </g>
+
+    <!-- 2.6 Pantalla TFT IPS 1.14" (135x240, ST7789, centrada abajo entre pines) -->
+    <g id="comp-tft-panel">
+      <!-- Marco exterior del módulo TFT 1.14" (17.60 x 30.80 mm) -->
+      <rect x="13.70" y="17.85" width="17.60" height="30.80" rx="0.45"
+            fill="url(#tft-glass)" stroke="#64748B" stroke-width="0.22"/>
+
+      <!-- Área Activa IPS real (14.86 x 24.91 mm) -->
+      <rect x="15.07" y="19.10" width="14.86" height="24.91" rx="0.18"
+            fill="url(#tft-active)" stroke="#2D3B4E" stroke-width="0.16"/>
+
+      <!-- Reflejo diagonal sutil sobre el vidrio -->
+      <polygon points="15.07,19.10 23.60,19.10 17.80,44.01 15.07,44.01"
+               fill="#FFFFFF" opacity="0.04"/>
+
+      <!-- Franja inferior del controlador COG (efecto azulado característico) -->
+      <rect x="14.35" y="45.15" width="16.30" height="2.60" rx="0.22"
+            fill="url(#tft-cog)" stroke="#60A5FA" stroke-width="0.16" opacity="0.82"/>
+      <!-- Cinta flex inferior sutil -->
+      <rect x="16.40" y="47.75" width="12.20" height="0.90" rx="0.12" fill="#92400E" opacity="0.85"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (Grilla Feather 2.54 mm, sep. 20.32 mm, 16 + 12 pines)  -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- COLUMNA IZQUIERDA (16 pines: RST -> DBG, cx = 12.34 mm) -->
+    <g id="header-left">
+      <g id="connector0pin" data-label="RST">
+        <circle cx="12.34" cy="8.85"  r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="8.85"  r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector1pin" data-label="3V3_1">
+        <circle cx="12.34" cy="11.39" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="11.39" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector2pin" data-label="3V3_2">
+        <circle cx="12.34" cy="13.93" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="13.93" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector3pin" data-label="GND">
+        <circle cx="12.34" cy="16.47" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="16.47" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector4pin" data-label="A0_IO18">
+        <circle cx="12.34" cy="19.01" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="19.01" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector5pin" data-label="A1_IO17">
+        <circle cx="12.34" cy="21.55" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="21.55" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector6pin" data-label="A2_IO16">
+        <circle cx="12.34" cy="24.09" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="24.09" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector7pin" data-label="A3_IO15">
+        <circle cx="12.34" cy="26.63" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="26.63" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector8pin" data-label="A4_IO14">
+        <circle cx="12.34" cy="29.17" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="29.17" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector9pin" data-label="A5_IO8">
+        <circle cx="12.34" cy="31.71" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="31.71" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector10pin" data-label="SCK_IO36">
+        <circle cx="12.34" cy="34.25" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="34.25" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector11pin" data-label="MOSI_IO35">
+        <circle cx="12.34" cy="36.79" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="36.79" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector12pin" data-label="MISO_IO37">
+        <circle cx="12.34" cy="39.33" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="39.33" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector13pin" data-label="RX_IO2">
+        <circle cx="12.34" cy="41.87" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="41.87" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector14pin" data-label="TX_IO1">
+        <circle cx="12.34" cy="44.41" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="44.41" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector15pin" data-label="DBG_IO43">
+        <circle cx="12.34" cy="46.95" r="0.78" class="pad-gold"/>
+        <circle cx="12.34" cy="46.95" r="0.44" class="pad-hole"/>
+      </g>
+    </g>
+
+    <!-- COLUMNA DERECHA (12 pines: BAT -> SDA, cx = 32.66 mm) -->
+    <g id="header-right">
+      <g id="connector16pin" data-label="VBAT">
+        <circle cx="32.66" cy="19.01" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="19.01" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector17pin" data-label="EN">
+        <circle cx="32.66" cy="21.55" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="21.55" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector18pin" data-label="USB_5V">
+        <circle cx="32.66" cy="24.09" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="24.09" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector19pin" data-label="D13_IO13">
+        <circle cx="32.66" cy="26.63" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="26.63" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector20pin" data-label="D12_IO12">
+        <circle cx="32.66" cy="29.17" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="29.17" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector21pin" data-label="D11_IO11">
+        <circle cx="32.66" cy="31.71" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="31.71" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector22pin" data-label="D10_IO10">
+        <circle cx="32.66" cy="34.25" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="34.25" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector23pin" data-label="D9_IO9">
+        <circle cx="32.66" cy="36.79" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="36.79" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector24pin" data-label="D6_IO6">
+        <circle cx="32.66" cy="39.33" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="39.33" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector25pin" data-label="D5_IO5">
+        <circle cx="32.66" cy="41.87" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="41.87" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector26pin" data-label="SCL_IO41">
+        <circle cx="32.66" cy="44.41" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="44.41" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector27pin" data-label="SDA_IO42">
+        <circle cx="32.66" cy="46.95" r="0.78" class="pad-gold"/>
+        <circle cx="32.66" cy="46.95" r="0.44" class="pad-hole"/>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Cápsulas laterales con GPIO + info en pantalla)    -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- Serigrafía interna de referencia (botones y LEDs) -->
+    <g id="labels-board-silk">
+      <text x="16.15" y="9.15"  class="comp-silk">RST</text>
+      <text x="16.15" y="13.55" class="comp-silk">BOOT</text>
+      <text x="16.52" y="6.35"  class="comp-silk" style="font-size:0.80px;">CHG</text>
+      <text x="28.32" y="6.20"  class="comp-silk" style="font-size:0.80px;">13</text>
+    </g>
+
+    <!-- Etiquetas Columna Izquierda (x = 0.80 .. 9.80 mm) -->
+    <g id="labels-left">
+      <rect x="0.80" y="7.95"  width="9.00" height="1.80" rx="0.35" fill="#475569"/>
+      <text x="5.30" y="9.26"  class="badge-text">RST</text>
+
+      <rect x="0.80" y="10.49" width="9.00" height="1.80" rx="0.35" fill="#B45309"/>
+      <text x="5.30" y="11.80" class="badge-text">3V3</text>
+
+      <rect x="0.80" y="13.03" width="9.00" height="1.80" rx="0.35" fill="#B45309"/>
+      <text x="5.30" y="14.34" class="badge-text">3V3</text>
+
+      <rect x="0.80" y="15.57" width="9.00" height="1.80" rx="0.35" fill="#0F172A"/>
+      <text x="5.30" y="16.88" class="badge-text">GND</text>
+
+      <rect x="0.80" y="18.11" width="9.00" height="1.80" rx="0.35" fill="#D97706"/>
+      <text x="5.30" y="19.42" class="badge-text">A0 / IO18</text>
+
+      <rect x="0.80" y="20.65" width="9.00" height="1.80" rx="0.35" fill="#D97706"/>
+      <text x="5.30" y="21.96" class="badge-text">A1 / IO17</text>
+
+      <rect x="0.80" y="23.19" width="9.00" height="1.80" rx="0.35" fill="#D97706"/>
+      <text x="5.30" y="24.50" class="badge-text">A2 / IO16</text>
+
+      <rect x="0.80" y="25.73" width="9.00" height="1.80" rx="0.35" fill="#D97706"/>
+      <text x="5.30" y="27.04" class="badge-text">A3 / IO15</text>
+
+      <rect x="0.80" y="28.27" width="9.00" height="1.80" rx="0.35" fill="#D97706"/>
+      <text x="5.30" y="29.58" class="badge-text">A4 / IO14</text>
+
+      <rect x="0.80" y="30.81" width="9.00" height="1.80" rx="0.35" fill="#D97706"/>
+      <text x="5.30" y="32.12" class="badge-text">A5 / IO8</text>
+
+      <rect x="0.80" y="33.35" width="9.00" height="1.80" rx="0.35" fill="#6D28D9"/>
+      <text x="5.30" y="34.66" class="badge-text">SCK / 36</text>
+
+      <rect x="0.80" y="35.89" width="9.00" height="1.80" rx="0.35" fill="#6D28D9"/>
+      <text x="5.30" y="37.20" class="badge-text">MO / 35</text>
+
+      <rect x="0.80" y="38.43" width="9.00" height="1.80" rx="0.35" fill="#6D28D9"/>
+      <text x="5.30" y="39.74" class="badge-text">MI / 37</text>
+
+      <rect x="0.80" y="40.97" width="9.00" height="1.80" rx="0.35" fill="#0F766E"/>
+      <text x="5.30" y="42.28" class="badge-text">RX / IO2</text>
+
+      <rect x="0.80" y="43.51" width="9.00" height="1.80" rx="0.35" fill="#0F766E"/>
+      <text x="5.30" y="44.82" class="badge-text">TX / IO1</text>
+
+      <rect x="0.80" y="46.05" width="9.00" height="1.80" rx="0.35" fill="#334155"/>
+      <text x="5.30" y="47.36" class="badge-text">DBG / 43</text>
+    </g>
+
+    <!-- Etiquetas Columna Derecha (x = 35.20 .. 44.20 mm) -->
+    <g id="labels-right">
+      <!-- Referencia polaridad conector JST-PH LiPo -->
+      <rect x="35.20" y="10.75" width="9.00" height="1.65" rx="0.30" fill="#0F172A"/>
+      <text x="39.70" y="11.96" class="badge-text" style="font-size:1.05px;">LiPo -</text>
+      <rect x="35.20" y="14.20" width="9.00" height="1.65" rx="0.30" fill="#B91C1C"/>
+      <text x="39.70" y="15.41" class="badge-text" style="font-size:1.05px;">LiPo +</text>
+
+      <!-- 12 pines derechos -->
+      <rect x="35.20" y="18.11" width="9.00" height="1.80" rx="0.35" fill="#B91C1C"/>
+      <text x="39.70" y="19.42" class="badge-text">VBAT</text>
+
+      <rect x="35.20" y="20.65" width="9.00" height="1.80" rx="0.35" fill="#475569"/>
+      <text x="39.70" y="21.96" class="badge-text">EN</text>
+
+      <rect x="35.20" y="23.19" width="9.00" height="1.80" rx="0.35" fill="#B91C1C"/>
+      <text x="39.70" y="24.50" class="badge-text">USB (5V)</text>
+
+      <rect x="35.20" y="25.73" width="9.00" height="1.80" rx="0.35" fill="#334155"/>
+      <text x="39.70" y="27.04" class="badge-text">D13 / 13</text>
+
+      <rect x="35.20" y="28.27" width="9.00" height="1.80" rx="0.35" fill="#334155"/>
+      <text x="39.70" y="29.58" class="badge-text">D12 / 12</text>
+
+      <rect x="35.20" y="30.81" width="9.00" height="1.80" rx="0.35" fill="#334155"/>
+      <text x="39.70" y="32.12" class="badge-text">D11 / 11</text>
+
+      <rect x="35.20" y="33.35" width="9.00" height="1.80" rx="0.35" fill="#334155"/>
+      <text x="39.70" y="34.66" class="badge-text">D10 / 10</text>
+
+      <rect x="35.20" y="35.89" width="9.00" height="1.80" rx="0.35" fill="#334155"/>
+      <text x="39.70" y="37.20" class="badge-text">D9 / IO9</text>
+
+      <rect x="35.20" y="38.43" width="9.00" height="1.80" rx="0.35" fill="#334155"/>
+      <text x="39.70" y="39.74" class="badge-text">D6 / IO6</text>
+
+      <rect x="35.20" y="40.97" width="9.00" height="1.80" rx="0.35" fill="#334155"/>
+      <text x="39.70" y="42.28" class="badge-text">D5 / IO5</text>
+
+      <rect x="35.20" y="43.51" width="9.00" height="1.80" rx="0.35" fill="#0369A1"/>
+      <text x="39.70" y="44.82" class="badge-text">SCL / 41</text>
+
+      <rect x="35.20" y="46.05" width="9.00" height="1.80" rx="0.35" fill="#0369A1"/>
+      <text x="39.70" y="47.36" class="badge-text">SDA / 42</text>
+    </g>
+
+    <!-- Identificación sobre el área activa de la pantalla 1.14" -->
+    <g id="labels-screen">
+      <text x="22.50" y="29.00" class="screen-title">ESP32-S3</text>
+      <text x="22.50" y="31.80" class="screen-sub">1.14" TFT</text>
+      <text x="22.50" y="34.10" class="screen-sub">BMP280</text>
+      <text x="22.50" y="36.20" class="screen-sub">QMI8658C</text>
+    </g>
+
+  </g>
+
+</svg>

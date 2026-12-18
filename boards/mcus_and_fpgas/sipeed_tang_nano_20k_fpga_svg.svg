@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: Sipeed Tang Nano 20K (FPGA Gowin GW2AR-LV18QN88C8/I7 + BL616 + HDMI + RGB LCD)
+  Vista: Frontal (Top) con pinout de 40 pines espejado correctamente desde la serigrafía trasera
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones PCB reales: 54.04 mm x 22.56 mm (esquinas redondeadas r = 2.40 mm)
+  Geometría de pines (2 x 20 pines, separación entre filas = 20.32 mm / 0.8" exacto):
+    - Fila Superior (USB-C -> HDMI): 5V, GND, 76, 80, 42, 41, 56, 54, 51, 48, 55, 49, 86, 79, GND, 3V3, 72, 71, 53, 52
+    - Fila Inferior (USB-C -> HDMI): 73, 74, 75, 85, 77, 15, 16, 27, 28, 26, 25, 29, 30, 31, 17, 20, 19, 18, 3V3, GND
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB negra mate (54.04 x 22.56 mm), pads SPEAKER, TP JTAG y marcos de etiquetas
+    2. layer-componentes : USB-C, botones S1/S2/UPDATE, FPGA GW2AR-18, 6 LEDs on-board, BL616, Flash 64M, WS2812, FPC LCD y HDMI
+    3. layer-pines       : 40 pines principales en grilla exacta 2.54 mm (connector0pin - connector39pin)
+    4. layer-etiquetas   : Serigrafía original (SiPEED TANG NANO [20K], S1/S2/LEDS/UPDATE) + 40 cápsulas de pines
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="63mm"
+     height="38mm"
+     viewBox="0 0 63 38"
+     version="1.1">
+
+  <title>Sipeed Tang Nano 20K FPGA</title>
+
+  <defs>
+    <!-- Gradiente metálico para conectores USB-C y HDMI -->
+    <linearGradient id="metal-h" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9DFE6"/>
+      <stop offset="22%" stop-color="#F6F8FA"/>
+      <stop offset="52%" stop-color="#C4CDD6"/>
+      <stop offset="85%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+
+    <!-- Gradiente para encapsulados IC (FPGA GW2AR-18, BL616, Flash) -->
+    <linearGradient id="ic-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#353940"/>
+      <stop offset="100%" stop-color="#171A1E"/>
+    </linearGradient>
+
+    <!-- Brillo cálido naranja/ámbar para los 6 LEDs de usuario (según foto encendida) -->
+    <radialGradient id="led-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F97316" stop-opacity="0.70"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <!-- Estilos globales de texto, pads y cápsulas -->
+    <style>
+      .badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.22px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .board-brand {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.85px;
+        font-weight: 800;
+        fill: #FFFFFF;
+        letter-spacing: 0.15px;
+      }
+      .comp-silk {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.15px;
+        font-weight: 800;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .ic-label {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 1.05px;
+        font-weight: 700;
+        fill: #AEB6BF;
+        text-anchor: middle;
+      }
+      .ic-label-sm {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 0.78px;
+        font-weight: 700;
+        fill: #AEB6BF;
+        text-anchor: middle;
+      }
+      .pad-gold {
+        fill: #D4AF37;
+        stroke: #B59124;
+        stroke-width: 0.08;
+      }
+      .pad-hole {
+        fill: #1A1A18;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB NEGRA MATE (54.04 mm x 22.56 mm, origen en x=3.5, y=7.72) -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno PCB negra mate Sipeed con esquinas redondeadas (r = 2.40 mm) -->
+    <rect id="pcb-outline"
+          x="3.50" y="7.72"
+          width="54.04" height="22.56"
+          rx="2.40" ry="2.40"
+          fill="#1B1B19"
+          stroke="#0D0D0C"
+          stroke-width="0.22"/>
+
+    <!-- Pads dorados ovalados SPEAKER (entre SiPEED y TANG NANO) -->
+    <g id="pads-speaker">
+      <rect x="20.40" y="11.05" width="1.65" height="0.90" rx="0.45" class="pad-gold"/>
+      <rect x="22.70" y="11.05" width="1.65" height="0.90" rx="0.45" class="pad-gold"/>
+    </g>
+
+    <!-- 4 Test Points dorados JTAG (debajo de TANG NANO) -->
+    <g id="pads-jtag-tp">
+      <circle cx="33.05" cy="13.55" r="0.52" class="pad-gold"/>
+      <circle cx="34.90" cy="13.55" r="0.52" class="pad-gold"/>
+      <circle cx="36.75" cy="13.55" r="0.52" class="pad-gold"/>
+      <circle cx="38.60" cy="13.55" r="0.52" class="pad-gold"/>
+    </g>
+
+    <!-- Marcos punteados superior e inferior para las cápsulas de los 40 pines -->
+    <rect x="4.50" y="1.05"  width="51.16" height="5.60" rx="0.45"
+          fill="#F8FAFC" fill-opacity="0.78" stroke="#CBD5E1" stroke-width="0.16" stroke-dasharray="0.6,0.35"/>
+    <rect x="4.50" y="31.35" width="51.16" height="5.60" rx="0.45"
+          fill="#F8FAFC" fill-opacity="0.78" stroke="#CBD5E1" stroke-width="0.16" stroke-dasharray="0.6,0.35"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES                                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Conector USB Type-C (borde izquierdo, centrado en y = 19.00 mm) -->
+    <g id="comp-usbc">
+      <!-- Carcasa metálica principal (7.50 x 8.94 mm, sobresale 1.70 mm) -->
+      <rect x="1.80" y="14.53" width="7.50" height="8.94" rx="0.38"
+            fill="url(#metal-h)" stroke="#64748B" stroke-width="0.18"/>
+      <rect x="1.80" y="14.78" width="1.00" height="8.44" rx="0.16"
+            fill="#94A3B8" stroke="#64748B" stroke-width="0.10"/>
+      <rect x="8.15" y="16.00" width="1.15" height="1.10" rx="0.15" fill="#475569"/>
+      <rect x="8.15" y="20.90" width="1.15" height="1.10" rx="0.15" fill="#475569"/>
+    </g>
+
+    <!-- 2.2 Botón S2 (esquina superior izquierda, Reset / User) -->
+    <g id="comp-btn-s2" transform="translate(4.30, 10.35)">
+      <rect x="0.00" y="0.00" width="4.20" height="3.20" rx="0.25"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.15"/>
+      <rect x="0.85" y="0.50" width="2.50" height="2.20" rx="0.70"
+            fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.14"/>
+    </g>
+
+    <!-- 2.3 Botón S1 (esquina inferior izquierda, User) -->
+    <g id="comp-btn-s1" transform="translate(4.30, 24.45)">
+      <rect x="0.00" y="0.00" width="4.20" height="3.20" rx="0.25"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.15"/>
+      <rect x="0.85" y="0.50" width="2.50" height="2.20" rx="0.70"
+            fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.14"/>
+    </g>
+
+    <!-- 2.4 FPGA Gowin GW2AR-LV18QN88C8/I7 (QFN-88, 10.0 x 10.0 mm) -->
+    <g id="comp-fpga" transform="translate(16.90, 18.00)">
+      <!-- Marco punteado de pads perimetrales QFN-88 -->
+      <rect x="-5.30" y="-5.30" width="10.60" height="10.60" rx="0.25"
+            fill="none" stroke="#CBD5E1" stroke-width="0.26" stroke-dasharray="0.22,0.22"/>
+      <!-- Encapsulado principal -->
+      <rect x="-5.00" y="-5.00" width="10.00" height="10.00" rx="0.30"
+            fill="url(#ic-body)" stroke="#0F1114" stroke-width="0.18"/>
+      <!-- Marca Pin 1 (esquina inferior izquierda) -->
+      <circle cx="-3.70" cy="3.70" r="0.34" fill="#94A3B8"/>
+    </g>
+
+    <!-- 2.5 Banco de 6 LEDs On-Board (LED0..LED5, debajo de la FPGA, con brillo naranja/ámbar) -->
+    <g id="comp-leds-6">
+      <!-- Halo sutil de emisión sobre los 6 LEDs -->
+      <ellipse cx="13.20" cy="25.95" rx="1.15" ry="1.45" fill="url(#led-glow)"/>
+      <ellipse cx="14.68" cy="25.95" rx="1.15" ry="1.45" fill="url(#led-glow)"/>
+      <ellipse cx="16.16" cy="25.95" rx="1.15" ry="1.45" fill="url(#led-glow)"/>
+      <ellipse cx="17.64" cy="25.95" rx="1.15" ry="1.45" fill="url(#led-glow)"/>
+      <ellipse cx="19.12" cy="25.95" rx="1.15" ry="1.45" fill="url(#led-glow)"/>
+      <ellipse cx="20.60" cy="25.95" rx="1.15" ry="1.45" fill="url(#led-glow)"/>
+
+      <!-- 6 encapsulados SMD 0603 verticales -->
+      <g fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.08">
+        <rect x="12.78" y="25.05" width="0.84" height="1.80" rx="0.10"/>
+        <rect x="14.26" y="25.05" width="0.84" height="1.80" rx="0.10"/>
+        <rect x="15.74" y="25.05" width="0.84" height="1.80" rx="0.10"/>
+        <rect x="17.22" y="25.05" width="0.84" height="1.80" rx="0.10"/>
+        <rect x="18.70" y="25.05" width="0.84" height="1.80" rx="0.10"/>
+        <rect x="20.18" y="25.05" width="0.84" height="1.80" rx="0.10"/>
+      </g>
+      <!-- Núcleos emisores LED (naranja brillante) -->
+      <g fill="#FB923C">
+        <rect x="12.90" y="25.45" width="0.60" height="1.00" rx="0.08"/>
+        <rect x="14.38" y="25.45" width="0.60" height="1.00" rx="0.08"/>
+        <rect x="15.86" y="25.45" width="0.60" height="1.00" rx="0.08"/>
+        <rect x="17.34" y="25.45" width="0.60" height="1.00" rx="0.08"/>
+        <rect x="18.82" y="25.45" width="0.60" height="1.00" rx="0.08"/>
+        <rect x="20.30" y="25.45" width="0.60" height="1.00" rx="0.08"/>
+      </g>
+    </g>
+
+    <!-- 2.6 Cristal 40 MHz y Microcontrolador Puente BL616 (USB-JTAG/UART) -->
+    <g id="comp-bl616">
+      <!-- Cristal 40 MHz -->
+      <rect x="29.05" y="13.20" width="2.10" height="1.70" rx="0.22"
+            fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.14"/>
+      <!-- IC BL616 (QFN-40, 5.0 x 5.0 mm) -->
+      <rect x="24.90" y="15.65" width="5.00" height="5.00" rx="0.22"
+            fill="url(#ic-body)" stroke="#0F1114" stroke-width="0.16"/>
+      <circle cx="25.65" cy="16.40" r="0.24" fill="#94A3B8"/>
+    </g>
+
+    <!-- 2.7 Memoria Flash QSPI 64Mbit (XT25F64, WSON-8) -->
+    <g id="comp-flash">
+      <rect x="33.15" y="15.65" width="5.80" height="5.00" rx="0.22"
+            fill="url(#ic-body)" stroke="#0F1114" stroke-width="0.16"/>
+    </g>
+
+    <!-- 2.8 LED RGB WS2812 y Botón UPDATE (lado derecho, antes del HDMI) -->
+    <g id="comp-ws2812-update">
+      <!-- WS2812 RGB -->
+      <g transform="translate(40.15, 13.00)">
+        <rect x="0.00" y="0.00" width="2.10" height="2.10" rx="0.20" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.12"/>
+        <circle cx="1.05" cy="1.05" r="0.65" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.10"/>
+        <circle cx="1.05" cy="1.05" r="0.25" fill="#38BDF8"/>
+      </g>
+      <!-- Botón táctil UPDATE -->
+      <g transform="translate(40.00, 16.45)">
+        <rect x="0.00" y="0.00" width="3.00" height="3.40" rx="0.22"
+              fill="#E2E8F0" stroke="#64748B" stroke-width="0.14"/>
+        <circle cx="1.50" cy="1.70" r="0.90" fill="#334155" stroke="#0F172A" stroke-width="0.12"/>
+      </g>
+    </g>
+
+    <!-- 2.9 Conector FPC de 40 pines para Pantalla RGB LCD (borde inferior central) -->
+    <g id="comp-rgb-lcd-fpc">
+      <!-- Cuerpo plástico blanco ZIF (23.00 x 5.20 mm) -->
+      <rect x="22.70" y="21.95" width="23.00" height="5.20" rx="0.25"
+            fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.18"/>
+      <!-- Pestaña oscura de bloqueo superior (Flip-Lock) -->
+      <rect x="23.40" y="22.15" width="21.60" height="1.35" rx="0.14" fill="#1E293B"/>
+      <!-- Orejas laterales del conector -->
+      <rect x="22.70" y="21.95" width="0.90" height="2.30" fill="#CBD5E1"/>
+      <rect x="44.80" y="21.95" width="0.90" height="2.30" fill="#CBD5E1"/>
+    </g>
+
+    <!-- 2.10 Conector HDMI Tipo-A (borde derecho, sobresale 3.8 mm) -->
+    <g id="comp-hdmi">
+      <!-- 19 pines SMD finos del HDMI (lado izquierdo del conector) -->
+      <g fill="#CBD5E1">
+        <rect x="47.20" y="13.50" width="1.90" height="0.30"/>
+        <rect x="47.20" y="14.12" width="1.90" height="0.30"/>
+        <rect x="47.20" y="14.74" width="1.90" height="0.30"/>
+        <rect x="47.20" y="15.36" width="1.90" height="0.30"/>
+        <rect x="47.20" y="15.98" width="1.90" height="0.30"/>
+        <rect x="47.20" y="16.60" width="1.90" height="0.30"/>
+        <rect x="47.20" y="17.22" width="1.90" height="0.30"/>
+        <rect x="47.20" y="17.84" width="1.90" height="0.30"/>
+        <rect x="47.20" y="18.46" width="1.90" height="0.30"/>
+        <rect x="47.20" y="19.08" width="1.90" height="0.30"/>
+        <rect x="47.20" y="19.70" width="1.90" height="0.30"/>
+        <rect x="47.20" y="20.32" width="1.90" height="0.30"/>
+        <rect x="47.20" y="20.94" width="1.90" height="0.30"/>
+        <rect x="47.20" y="21.56" width="1.90" height="0.30"/>
+        <rect x="47.20" y="22.18" width="1.90" height="0.30"/>
+        <rect x="47.20" y="22.80" width="1.90" height="0.30"/>
+        <rect x="47.20" y="23.42" width="1.90" height="0.30"/>
+        <rect x="47.20" y="24.04" width="1.90" height="0.30"/>
+      </g>
+      <!-- Carcasa metálica principal HDMI (12.20 x 15.00 mm) -->
+      <rect x="49.10" y="11.50" width="12.20" height="15.00" rx="0.45"
+            fill="url(#metal-h)" stroke="#64748B" stroke-width="0.22"/>
+      <!-- Reborde frontal derecho del puerto -->
+      <rect x="60.10" y="11.80" width="1.20" height="14.40" rx="0.18"
+            fill="#94A3B8" stroke="#64748B" stroke-width="0.12"/>
+      <!-- Resortes / lengüetas de retención del blindaje HDMI -->
+      <rect x="54.20" y="13.45" width="4.40" height="1.80" rx="0.25" fill="#475569" opacity="0.55"/>
+      <rect x="54.20" y="22.75" width="4.40" height="1.80" rx="0.25" fill="#475569" opacity="0.55"/>
+      <rect x="50.10" y="12.30" width="1.40" height="13.40" rx="0.15" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.12"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (2x20 en grilla exacta 2.54 mm, sep. 20.32 mm / 0.8")   -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- FILA SUPERIOR (20 pines, y = 8.84 mm, x0 = 5.95 mm, paso = 2.54 mm) -->
+    <g id="header-top">
+      <g id="connector0pin"  data-label="5V">   <circle cx="5.95"  cy="8.84" r="0.80" class="pad-gold"/><circle cx="5.95"  cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector1pin"  data-label="GND_T1"><circle cx="8.49"  cy="8.84" r="0.80" class="pad-gold"/><circle cx="8.49"  cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector2pin"  data-label="IO76"> <circle cx="11.03" cy="8.84" r="0.80" class="pad-gold"/><circle cx="11.03" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector3pin"  data-label="IO80"> <circle cx="13.57" cy="8.84" r="0.80" class="pad-gold"/><circle cx="13.57" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector4pin"  data-label="IO42"> <circle cx="16.11" cy="8.84" r="0.80" class="pad-gold"/><circle cx="16.11" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector5pin"  data-label="IO41"> <circle cx="18.65" cy="8.84" r="0.80" class="pad-gold"/><circle cx="18.65" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector6pin"  data-label="IO56"> <circle cx="21.19" cy="8.84" r="0.80" class="pad-gold"/><circle cx="21.19" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector7pin"  data-label="IO54"> <circle cx="23.73" cy="8.84" r="0.80" class="pad-gold"/><circle cx="23.73" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector8pin"  data-label="IO51"> <circle cx="26.27" cy="8.84" r="0.80" class="pad-gold"/><circle cx="26.27" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector9pin"  data-label="IO48"> <circle cx="28.81" cy="8.84" r="0.80" class="pad-gold"/><circle cx="28.81" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector10pin" data-label="IO55"> <circle cx="31.35" cy="8.84" r="0.80" class="pad-gold"/><circle cx="31.35" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector11pin" data-label="IO49"> <circle cx="33.89" cy="8.84" r="0.80" class="pad-gold"/><circle cx="33.89" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector12pin" data-label="IO86"> <circle cx="36.43" cy="8.84" r="0.80" class="pad-gold"/><circle cx="36.43" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector13pin" data-label="IO79"> <circle cx="38.97" cy="8.84" r="0.80" class="pad-gold"/><circle cx="38.97" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector14pin" data-label="GND_T2"><circle cx="41.51" cy="8.84" r="0.80" class="pad-gold"/><circle cx="41.51" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector15pin" data-label="3V3_T"><circle cx="44.05" cy="8.84" r="0.80" class="pad-gold"/><circle cx="44.05" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector16pin" data-label="IO72"> <circle cx="46.59" cy="8.84" r="0.80" class="pad-gold"/><circle cx="46.59" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector17pin" data-label="IO71"> <circle cx="49.13" cy="8.84" r="0.80" class="pad-gold"/><circle cx="49.13" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector18pin" data-label="IO53"> <circle cx="51.67" cy="8.84" r="0.80" class="pad-gold"/><circle cx="51.67" cy="8.84" r="0.44" class="pad-hole"/></g>
+      <g id="connector19pin" data-label="IO52"> <circle cx="54.21" cy="8.84" r="0.80" class="pad-gold"/><circle cx="54.21" cy="8.84" r="0.44" class="pad-hole"/></g>
+    </g>
+
+    <!-- FILA INFERIOR (20 pines, y = 29.16 mm, x0 = 5.95 mm, paso = 2.54 mm) -->
+    <g id="header-bottom">
+      <g id="connector20pin" data-label="IO73"> <circle cx="5.95"  cy="29.16" r="0.80" class="pad-gold"/><circle cx="5.95"  cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector21pin" data-label="IO74"> <circle cx="8.49"  cy="29.16" r="0.80" class="pad-gold"/><circle cx="8.49"  cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector22pin" data-label="IO75"> <circle cx="11.03" cy="29.16" r="0.80" class="pad-gold"/><circle cx="11.03" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector23pin" data-label="IO85"> <circle cx="13.57" cy="29.16" r="0.80" class="pad-gold"/><circle cx="13.57" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector24pin" data-label="IO77"> <circle cx="16.11" cy="29.16" r="0.80" class="pad-gold"/><circle cx="16.11" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector25pin" data-label="IO15"> <circle cx="18.65" cy="29.16" r="0.80" class="pad-gold"/><circle cx="18.65" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector26pin" data-label="IO16"> <circle cx="21.19" cy="29.16" r="0.80" class="pad-gold"/><circle cx="21.19" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector27pin" data-label="IO27"> <circle cx="23.73" cy="29.16" r="0.80" class="pad-gold"/><circle cx="23.73" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector28pin" data-label="IO28"> <circle cx="26.27" cy="29.16" r="0.80" class="pad-gold"/><circle cx="26.27" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector29pin" data-label="IO26"> <circle cx="28.81" cy="29.16" r="0.80" class="pad-gold"/><circle cx="28.81" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector30pin" data-label="IO25"> <circle cx="31.35" cy="29.16" r="0.80" class="pad-gold"/><circle cx="31.35" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector31pin" data-label="IO29"> <circle cx="33.89" cy="29.16" r="0.80" class="pad-gold"/><circle cx="33.89" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector32pin" data-label="IO30"> <circle cx="36.43" cy="29.16" r="0.80" class="pad-gold"/><circle cx="36.43" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector33pin" data-label="IO31"> <circle cx="38.97" cy="29.16" r="0.80" class="pad-gold"/><circle cx="38.97" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector34pin" data-label="IO17"> <circle cx="41.51" cy="29.16" r="0.80" class="pad-gold"/><circle cx="41.51" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector35pin" data-label="IO20"> <circle cx="44.05" cy="29.16" r="0.80" class="pad-gold"/><circle cx="44.05" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector36pin" data-label="IO19"> <circle cx="46.59" cy="29.16" r="0.80" class="pad-gold"/><circle cx="46.59" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector37pin" data-label="IO18"> <circle cx="49.13" cy="29.16" r="0.80" class="pad-gold"/><circle cx="49.13" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector38pin" data-label="3V3_B"><circle cx="51.67" cy="29.16" r="0.80" class="pad-gold"/><circle cx="51.67" cy="29.16" r="0.44" class="pad-hole"/></g>
+      <g id="connector39pin" data-label="GND_B"><circle cx="54.21" cy="29.16" r="0.80" class="pad-gold"/><circle cx="54.21" cy="29.16" r="0.44" class="pad-hole"/></g>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Serigrafía PCB + 40 cápsulas verticales de pines)  -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- 4.1 Serigrafía blanca original sobre la PCB -->
+    <g id="labels-pcb-silk">
+      <text x="11.20" y="12.10" class="board-brand">SiPEED</text>
+      <text x="25.20" y="12.10" class="board-brand">TANG NANO [20K]</text>
+
+      <text x="9.75"  y="12.00" class="comp-silk" transform="rotate(-90, 9.75, 12.00)">S2</text>
+      <text x="9.75"  y="26.00" class="comp-silk" transform="rotate(-90, 9.75, 26.00)">S1</text>
+      <text x="21.95" y="25.75" class="comp-silk" style="font-size:0.95px;" transform="rotate(-90, 21.95, 25.75)">LEDS</text>
+      <text x="44.30" y="18.15" class="comp-silk" style="font-size:0.92px;" transform="rotate(-90, 44.30, 18.15)">UPDATE</text>
+      <text x="45.25" y="21.45" class="comp-silk">1</text>
+
+      <!-- Grabados sobre los ICs -->
+      <text x="16.90" y="17.55" class="ic-label">GW2AR-18</text>
+      <text x="16.90" y="19.10" class="ic-label">FPGA</text>
+      <text x="27.40" y="18.45" class="ic-label-sm">BL616</text>
+      <text x="36.05" y="18.45" class="ic-label-sm">64M QSPI</text>
+    </g>
+
+    <!-- 4.2 Cápsulas Fila Superior (20 pines, y = 1.55 .. 6.15 mm) -->
+    <g id="labels-top">
+      <rect x="4.93"  y="1.55" width="2.04" height="4.60" rx="0.32" fill="#B91C1C"/><text x="6.37"  y="3.85" class="badge-text" transform="rotate(-90, 6.37, 3.85)">5V</text>
+      <rect x="7.47"  y="1.55" width="2.04" height="4.60" rx="0.32" fill="#0F172A"/><text x="8.91"  y="3.85" class="badge-text" transform="rotate(-90, 8.91, 3.85)">GND</text>
+      <rect x="10.01" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="11.45" y="3.85" class="badge-text" transform="rotate(-90, 11.45, 3.85)">76</text>
+      <rect x="12.55" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="13.99" y="3.85" class="badge-text" transform="rotate(-90, 13.99, 3.85)">80</text>
+      <rect x="15.09" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="16.53" y="3.85" class="badge-text" transform="rotate(-90, 16.53, 3.85)">42</text>
+      <rect x="17.63" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="19.07" y="3.85" class="badge-text" transform="rotate(-90, 19.07, 3.85)">41</text>
+      <rect x="20.17" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="21.61" y="3.85" class="badge-text" transform="rotate(-90, 21.61, 3.85)">56</text>
+      <rect x="22.71" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="24.15" y="3.85" class="badge-text" transform="rotate(-90, 24.15, 3.85)">54</text>
+      <rect x="25.25" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="26.69" y="3.85" class="badge-text" transform="rotate(-90, 26.69, 3.85)">51</text>
+      <rect x="27.79" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="29.23" y="3.85" class="badge-text" transform="rotate(-90, 29.23, 3.85)">48</text>
+      <rect x="30.33" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="31.77" y="3.85" class="badge-text" transform="rotate(-90, 31.77, 3.85)">55</text>
+      <rect x="32.87" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="34.31" y="3.85" class="badge-text" transform="rotate(-90, 34.31, 3.85)">49</text>
+      <rect x="35.41" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="36.85" y="3.85" class="badge-text" transform="rotate(-90, 36.85, 3.85)">86</text>
+      <rect x="37.95" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="39.39" y="3.85" class="badge-text" transform="rotate(-90, 39.39, 3.85)">79</text>
+      <rect x="40.49" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#0F172A"/><text x="41.93" y="3.85" class="badge-text" transform="rotate(-90, 41.93, 3.85)">GND</text>
+      <rect x="43.03" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#B45309"/><text x="44.47" y="3.85" class="badge-text" transform="rotate(-90, 44.47, 3.85)">3V3</text>
+      <rect x="45.57" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="47.01" y="3.85" class="badge-text" transform="rotate(-90, 47.01, 3.85)">72</text>
+      <rect x="48.11" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="49.55" y="3.85" class="badge-text" transform="rotate(-90, 49.55, 3.85)">71</text>
+      <rect x="50.65" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="52.09" y="3.85" class="badge-text" transform="rotate(-90, 52.09, 3.85)">53</text>
+      <rect x="53.19" y="1.55" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="54.63" y="3.85" class="badge-text" transform="rotate(-90, 54.63, 3.85)">52</text>
+    </g>
+
+    <!-- 4.3 Cápsulas Fila Inferior (20 pines, y = 31.85 .. 36.45 mm) -->
+    <g id="labels-bottom">
+      <rect x="4.93"  y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="6.37"  y="34.15" class="badge-text" transform="rotate(-90, 6.37, 34.15)">73</text>
+      <rect x="7.47"  y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="8.91"  y="34.15" class="badge-text" transform="rotate(-90, 8.91, 34.15)">74</text>
+      <rect x="10.01" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="11.45" y="34.15" class="badge-text" transform="rotate(-90, 11.45, 34.15)">75</text>
+      <rect x="12.55" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="13.99" y="34.15" class="badge-text" transform="rotate(-90, 13.99, 34.15)">85</text>
+      <rect x="15.09" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="16.53" y="34.15" class="badge-text" transform="rotate(-90, 16.53, 34.15)">77</text>
+      <rect x="17.63" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="19.07" y="34.15" class="badge-text" transform="rotate(-90, 19.07, 34.15)">15</text>
+      <rect x="20.17" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="21.61" y="34.15" class="badge-text" transform="rotate(-90, 21.61, 34.15)">16</text>
+      <rect x="22.71" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="24.15" y="34.15" class="badge-text" transform="rotate(-90, 24.15, 34.15)">27</text>
+      <rect x="25.25" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="26.69" y="34.15" class="badge-text" transform="rotate(-90, 26.69, 34.15)">28</text>
+      <rect x="27.79" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="29.23" y="34.15" class="badge-text" transform="rotate(-90, 29.23, 34.15)">26</text>
+      <rect x="30.33" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="31.77" y="34.15" class="badge-text" transform="rotate(-90, 31.77, 34.15)">25</text>
+      <rect x="32.87" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="34.31" y="34.15" class="badge-text" transform="rotate(-90, 34.31, 34.15)">29</text>
+      <rect x="35.41" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="36.85" y="34.15" class="badge-text" transform="rotate(-90, 36.85, 34.15)">30</text>
+      <rect x="37.95" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="39.39" y="34.15" class="badge-text" transform="rotate(-90, 39.39, 34.15)">31</text>
+      <rect x="40.49" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="41.93" y="34.15" class="badge-text" transform="rotate(-90, 41.93, 34.15)">17</text>
+      <rect x="43.03" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="44.47" y="34.15" class="badge-text" transform="rotate(-90, 44.47, 34.15)">20</text>
+      <rect x="45.57" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="47.01" y="34.15" class="badge-text" transform="rotate(-90, 47.01, 34.15)">19</text>
+      <rect x="48.11" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#1E293B"/><text x="49.55" y="34.15" class="badge-text" transform="rotate(-90, 49.55, 34.15)">18</text>
+      <rect x="50.65" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#B45309"/><text x="52.09" y="34.15" class="badge-text" transform="rotate(-90, 52.09, 34.15)">3V3</text>
+      <rect x="53.19" y="31.85" width="2.04" height="4.60" rx="0.32" fill="#0F172A"/><text x="54.63" y="34.15" class="badge-text" transform="rotate(-90, 54.63, 34.15)">GND</text>
+    </g>
+
+  </g>
+
+</svg>

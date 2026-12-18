@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: WeAct Studio STM32WB55 Core Board (STM32WB55CGU6)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones PCB reales: 21.08 mm x 56.06 mm
+  Separación entre columnas de pines: 15.24 mm (0.6" exacto)
+  Estructura por capas:
+    1. layer-pcb         : Silueta de la placa negra, zona keepout FR4 y antena PCB 2.4 GHz
+    2. layer-componentes : USB-C, MCU UFQFPN-48, cristales HSE/LSE, botones NRST/BOOT0, LED E4, LDO y header DEBUG
+    3. layer-pines       : 15 pines izquierda + 20 pines derecha + 4 pines DEBUG (IDs compatibles con Fritzing)
+    4. layer-etiquetas   : Serigrafía vertical de pines y referencias de componentes
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="23mm"
+     height="59mm"
+     viewBox="0 0 23 59"
+     version="1.1">
+
+  <title>WeAct Studio STM32WB55</title>
+
+  <defs>
+    <!-- Gradiente metálico para el conector USB Type-C (orientación vertical) -->
+    <linearGradient id="usbc-metal-v" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C6CFD8"/>
+      <stop offset="20%" stop-color="#F4F7FA"/>
+      <stop offset="50%" stop-color="#D4DCE4"/>
+      <stop offset="82%" stop-color="#9AA5B1"/>
+      <stop offset="100%" stop-color="#BCC6D0"/>
+    </linearGradient>
+
+    <!-- Gradiente sutil para el encapsulado del MCU UFQFPN-48 -->
+    <linearGradient id="mcu-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#353940"/>
+      <stop offset="100%" stop-color="#1B1E22"/>
+    </linearGradient>
+
+    <!-- Gradiente para botones táctiles -->
+    <linearGradient id="btn-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B4048"/>
+      <stop offset="100%" stop-color="#1A1D21"/>
+    </linearGradient>
+
+    <!-- Estilo de texto global para serigrafía nítida -->
+    <style>
+      .pin-label {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.15px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .debug-label {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.05px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .debug-badge-text {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.18px;
+        font-weight: 800;
+        fill: #242422;
+        text-anchor: middle;
+      }
+      .comp-label {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.12px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .mcu-label {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 0.90px;
+        font-weight: 600;
+        fill: #AEB6BF;
+        text-anchor: middle;
+      }
+      .pad-gold {
+        fill: #D4AF37;
+        stroke: #B89328;
+        stroke-width: 0.08;
+      }
+      .pad-hole {
+        fill: #22262B;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB (21.08 mm x 56.06 mm, centrada en x = 11.50 mm)           -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Zona keepout superior FR4 sin máscara de soldadura (para antena 2.4 GHz) -->
+    <rect id="pcb-keepout"
+          x="0.96" y="1.00"
+          width="21.08" height="4.40"
+          rx="0.25" ry="0.25"
+          fill="#C9C7BE"
+          stroke="#9E9C93"
+          stroke-width="0.18"/>
+
+    <!-- Cuerpo principal de la PCB (negro mate / carbón oscuro WeAct) -->
+    <rect id="pcb-outline"
+          x="0.96" y="5.10"
+          width="21.08" height="51.96"
+          rx="0.20" ry="0.20"
+          fill="#262522"
+          stroke="#151513"
+          stroke-width="0.22"/>
+
+    <!-- Antena PCB de meandro 2.4 GHz (pista dorada ENIG) -->
+    <g id="pcb-antenna" fill="none" stroke="#D4AF37" stroke-width="0.28" stroke-linecap="square" stroke-linejoin="miter">
+      <!-- Alimentación y meandro principal -->
+      <path d="M 7.10,5.20 L 7.10,1.70 L 7.80,1.70 L 7.80,4.25
+               L 8.45,4.25 L 8.45,1.70 L 9.10,1.70 L 9.10,4.25
+               L 9.75,4.25 L 9.75,1.70 L 10.40,1.70 L 10.40,4.25
+               L 11.05,4.25 L 11.05,1.70 L 11.70,1.70 L 11.70,4.25
+               L 12.35,4.25 L 12.35,1.70 L 13.00,1.70 L 13.00,4.25
+               L 13.65,4.25 L 13.65,1.70 L 14.30,1.70 L 14.30,4.25
+               L 14.95,4.25 L 14.95,1.70 L 16.50,1.70"/>
+      <!-- Plano de referencia / contrapeso superior de la antena -->
+      <line x1="5.00" y1="4.85" x2="7.10" y2="4.85" stroke-width="0.45"/>
+      <line x1="8.70" y1="4.85" x2="17.80" y2="4.85" stroke-width="0.45"/>
+    </g>
+
+    <!-- Red de adaptación RF (referencia visual sutil hacia el MCU) -->
+    <g id="rf-path" stroke="#3D3B34" stroke-width="0.35" fill="none">
+      <path d="M 7.10,5.20 L 7.10,10.50 L 9.80,13.20 L 9.80,16.90"/>
+    </g>
+
+    <!-- Marcas de serigrafía en las esquinas del MCU y punto Pin 1 -->
+    <g stroke="#FFFFFF" stroke-width="0.20" fill="none">
+      <polyline points="7.55,18.00 7.55,16.65 8.90,16.65"/>
+      <polyline points="14.10,16.65 15.45,16.65 15.45,18.00"/>
+      <polyline points="7.55,23.20 7.55,24.55 8.90,24.55"/>
+      <polyline points="14.10,24.55 15.45,24.55 15.45,23.20"/>
+    </g>
+    <circle cx="15.85" cy="24.25" r="0.34" fill="#FFFFFF"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES                                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Microcontrolador STM32WB55CGU6 (UFQFPN-48, 7.0 x 7.0 mm) -->
+    <g id="comp-mcu" transform="translate(11.50, 20.60)">
+      <!-- Pads laterales dorados (12 por lado) -->
+      <g fill="#D4AF37">
+        <!-- Lado superior -->
+        <rect x="-2.85" y="-3.72" width="0.24" height="0.35"/>
+        <rect x="-2.35" y="-3.72" width="0.24" height="0.35"/>
+        <rect x="-1.85" y="-3.72" width="0.24" height="0.35"/>
+        <rect x="-1.35" y="-3.72" width="0.24" height="0.35"/>
+        <rect x="-0.85" y="-3.72" width="0.24" height="0.35"/>
+        <rect x="-0.35" y="-3.72" width="0.24" height="0.35"/>
+        <rect x="0.15"  y="-3.72" width="0.24" height="0.35"/>
+        <rect x="0.65"  y="-3.72" width="0.24" height="0.35"/>
+        <rect x="1.15"  y="-3.72" width="0.24" height="0.35"/>
+        <rect x="1.65"  y="-3.72" width="0.24" height="0.35"/>
+        <rect x="2.15"  y="-3.72" width="0.24" height="0.35"/>
+        <rect x="2.65"  y="-3.72" width="0.24" height="0.35"/>
+        <!-- Lado inferior -->
+        <rect x="-2.85" y="3.37" width="0.24" height="0.35"/>
+        <rect x="-2.35" y="3.37" width="0.24" height="0.35"/>
+        <rect x="-1.85" y="3.37" width="0.24" height="0.35"/>
+        <rect x="-1.35" y="3.37" width="0.24" height="0.35"/>
+        <rect x="-0.85" y="3.37" width="0.24" height="0.35"/>
+        <rect x="-0.35" y="3.37" width="0.24" height="0.35"/>
+        <rect x="0.15"  y="3.37" width="0.24" height="0.35"/>
+        <rect x="0.65"  y="3.37" width="0.24" height="0.35"/>
+        <rect x="1.15"  y="3.37" width="0.24" height="0.35"/>
+        <rect x="1.65"  y="3.37" width="0.24" height="0.35"/>
+        <rect x="2.15"  y="3.37" width="0.24" height="0.35"/>
+        <rect x="2.65"  y="3.37" width="0.24" height="0.35"/>
+        <!-- Lado izquierdo -->
+        <rect x="-3.72" y="-2.85" width="0.35" height="0.24"/>
+        <rect x="-3.72" y="-2.35" width="0.35" height="0.24"/>
+        <rect x="-3.72" y="-1.85" width="0.35" height="0.24"/>
+        <rect x="-3.72" y="-1.35" width="0.35" height="0.24"/>
+        <rect x="-3.72" y="-0.85" width="0.35" height="0.24"/>
+        <rect x="-3.72" y="-0.35" width="0.35" height="0.24"/>
+        <rect x="-3.72" y="0.15"  width="0.35" height="0.24"/>
+        <rect x="-3.72" y="0.65"  width="0.35" height="0.24"/>
+        <rect x="-3.72" y="1.15"  width="0.35" height="0.24"/>
+        <rect x="-3.72" y="1.65"  width="0.35" height="0.24"/>
+        <rect x="-3.72" y="2.15"  width="0.35" height="0.24"/>
+        <rect x="-3.72" y="2.65"  width="0.35" height="0.24"/>
+        <!-- Lado derecho -->
+        <rect x="3.37" y="-2.85" width="0.35" height="0.24"/>
+        <rect x="3.37" y="-2.35" width="0.35" height="0.24"/>
+        <rect x="3.37" y="-1.85" width="0.35" height="0.24"/>
+        <rect x="3.37" y="-1.35" width="0.35" height="0.24"/>
+        <rect x="3.37" y="-0.85" width="0.35" height="0.24"/>
+        <rect x="3.37" y="-0.35" width="0.35" height="0.24"/>
+        <rect x="3.37" y="0.15"  width="0.35" height="0.24"/>
+        <rect x="3.37" y="0.65"  width="0.35" height="0.24"/>
+        <rect x="3.37" y="1.15"  width="0.35" height="0.24"/>
+        <rect x="3.37" y="1.65"  width="0.35" height="0.24"/>
+        <rect x="3.37" y="2.15"  width="0.35" height="0.24"/>
+        <rect x="3.37" y="2.65"  width="0.35" height="0.24"/>
+      </g>
+      <!-- Cuerpo del chip -->
+      <rect x="-3.50" y="-3.50" width="7.00" height="7.00" rx="0.25"
+            fill="url(#mcu-body)" stroke="#111316" stroke-width="0.16"/>
+      <!-- Marca Pin 1 en esquina inferior derecha -->
+      <circle cx="2.65" cy="2.65" r="0.30" fill="#AEB6BF"/>
+    </g>
+
+    <!-- 2.2 Cristales de cuarzo (32 MHz HSE arriba-izq y 32.768 kHz LSE abajo-der) -->
+    <g id="comp-crystals">
+      <!-- Cristal HSE 32 MHz -->
+      <rect x="5.20" y="15.30" width="2.00" height="2.20" rx="0.22"
+            fill="#E8ECF0" stroke="#9AA3AC" stroke-width="0.16"/>
+      <!-- Cristal LSE 32.768 kHz -->
+      <rect x="13.80" y="26.20" width="3.30" height="1.75" rx="0.22"
+            fill="#C9CED4" stroke="#8C949C" stroke-width="0.16"/>
+      <rect x="13.50" y="26.40" width="0.35" height="1.35" fill="#D4AF37"/>
+      <rect x="17.05" y="26.40" width="0.35" height="1.35" fill="#D4AF37"/>
+    </g>
+
+    <!-- 2.3 LED de usuario E4 (Azul, orientación vertical) -->
+    <g id="comp-led-e4" transform="translate(6.65, 25.00)">
+      <rect x="0.00" y="0.00" width="1.10" height="2.00" rx="0.12"
+            fill="#E8EDF2" stroke="#8A94A0" stroke-width="0.10"/>
+      <rect x="0.12" y="0.12" width="0.86" height="0.38" fill="#D4AF37"/>
+      <rect x="0.12" y="1.50" width="0.86" height="0.38" fill="#D4AF37"/>
+      <rect x="0.18" y="0.56" width="0.74" height="0.88" rx="0.10" fill="#2563EB"/>
+    </g>
+
+    <!-- 2.4 Base plástica del header DEBUG (4 pines horizontales) -->
+    <g id="comp-debug-shroud">
+      <rect x="6.42" y="28.93" width="10.16" height="2.54" rx="0.25"
+            fill="#141517" stroke="#36383D" stroke-width="0.14"/>
+    </g>
+
+    <!-- 2.5 Botón NRST (izquierda, orientación vertical) -->
+    <g id="comp-btn-nrst" transform="translate(7.45, 35.85)">
+      <rect x="0.35" y="-0.40" width="0.55" height="0.50" fill="#D4AF37"/>
+      <rect x="2.10" y="-0.40" width="0.55" height="0.50" fill="#D4AF37"/>
+      <rect x="0.35" y="4.10"  width="0.55" height="0.50" fill="#D4AF37"/>
+      <rect x="2.10" y="4.10"  width="0.55" height="0.50" fill="#D4AF37"/>
+      <rect x="0.00" y="0.00" width="3.00" height="4.20" rx="0.28"
+            fill="#E2E8F0" stroke="#7A8694" stroke-width="0.16"/>
+      <rect x="0.55" y="0.95" width="1.90" height="2.30" rx="0.75"
+            fill="url(#btn-cap)" stroke="#111317" stroke-width="0.12"/>
+    </g>
+
+    <!-- 2.6 Botón BOOT0 (derecha, orientación vertical) -->
+    <g id="comp-btn-boot0" transform="translate(12.55, 35.85)">
+      <rect x="0.35" y="-0.40" width="0.55" height="0.50" fill="#D4AF37"/>
+      <rect x="2.10" y="-0.40" width="0.55" height="0.50" fill="#D4AF37"/>
+      <rect x="0.35" y="4.10"  width="0.55" height="0.50" fill="#D4AF37"/>
+      <rect x="2.10" y="4.10"  width="0.55" height="0.50" fill="#D4AF37"/>
+      <rect x="0.00" y="0.00" width="3.00" height="4.20" rx="0.28"
+            fill="#E2E8F0" stroke="#7A8694" stroke-width="0.16"/>
+      <rect x="0.55" y="0.95" width="1.90" height="2.30" rx="0.75"
+            fill="url(#btn-cap)" stroke="#111317" stroke-width="0.12"/>
+    </g>
+
+    <!-- 2.7 Etapa de alimentación (reguladores LDO SOT-23 y protección) -->
+    <g id="comp-power-stage">
+      <!-- SOT-23 izquierda -->
+      <rect x="6.90" y="42.40" width="2.40" height="1.40" rx="0.12" fill="#2E3238" stroke="#141619" stroke-width="0.10"/>
+      <!-- Regulador central -->
+      <rect x="10.75" y="42.10" width="1.50" height="2.60" rx="0.12" fill="#2E3238" stroke="#141619" stroke-width="0.10"/>
+      <!-- SOT-23 derecha -->
+      <rect x="13.70" y="42.40" width="2.40" height="1.40" rx="0.12" fill="#2E3238" stroke="#141619" stroke-width="0.10"/>
+      <!-- Diodo Schottky / Fusible SMD -->
+      <rect x="13.60" y="45.60" width="1.15" height="2.10" rx="0.12" fill="#32363C" stroke="#D4AF37" stroke-width="0.12"/>
+      <rect x="15.20" y="45.55" width="1.15" height="2.20" rx="0.12" fill="#E8EDF2" stroke="#D4AF37" stroke-width="0.12"/>
+    </g>
+
+    <!-- 2.8 Conector USB Type-C (borde inferior, sobresaliendo 1.04 mm) -->
+    <g id="comp-usbc">
+      <!-- Pines SMD traseros del USB-C -->
+      <g fill="#D4AF37">
+        <rect x="8.15"  y="49.30" width="0.34" height="0.95"/>
+        <rect x="8.76"  y="49.30" width="0.34" height="0.95"/>
+        <rect x="9.37"  y="49.30" width="0.34" height="0.95"/>
+        <rect x="9.98"  y="49.30" width="0.34" height="0.95"/>
+        <rect x="10.59" y="49.30" width="0.34" height="0.95"/>
+        <rect x="11.20" y="49.30" width="0.34" height="0.95"/>
+        <rect x="11.81" y="49.30" width="0.34" height="0.95"/>
+        <rect x="12.42" y="49.30" width="0.34" height="0.95"/>
+        <rect x="13.03" y="49.30" width="0.34" height="0.95"/>
+        <rect x="13.64" y="49.30" width="0.34" height="0.95"/>
+        <rect x="14.25" y="49.30" width="0.34" height="0.95"/>
+      </g>
+      <!-- Carcasa metálica principal (9.00 x 7.90 mm) -->
+      <rect x="7.00" y="50.20" width="9.00" height="7.90" rx="0.40"
+            fill="url(#usbc-metal-v)" stroke="#606B78" stroke-width="0.18"/>
+      <!-- Muescas superiores del blindaje -->
+      <rect x="8.15"  y="50.20" width="1.15" height="0.70" rx="0.15" fill="#6F7A87"/>
+      <rect x="13.70" y="50.20" width="1.15" height="0.70" rx="0.15" fill="#6F7A87"/>
+      <!-- Reborde frontal del puerto -->
+      <rect x="7.25" y="57.05" width="8.50" height="1.05" rx="0.18"
+            fill="#9AA5B1" stroke="#606B78" stroke-width="0.12"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (Grilla exacta de 2.54 mm, separación 15.24 mm)         -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- COLUMNA IZQUIERDA (15 pines, x = 3.88 mm, de arriba a abajo: G -> G) -->
+    <g id="header-left">
+      <g id="connector0pin" data-label="G">
+        <circle cx="3.88" cy="20.04" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="20.04" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector1pin" data-label="B0">
+        <circle cx="3.88" cy="22.58" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="22.58" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector2pin" data-label="B1">
+        <circle cx="3.88" cy="25.12" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="25.12" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector3pin" data-label="E4">
+        <circle cx="3.88" cy="27.66" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="27.66" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector4pin" data-label="A10">
+        <circle cx="3.88" cy="30.20" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="30.20" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector5pin" data-label="A15">
+        <circle cx="3.88" cy="32.74" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="32.74" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector6pin" data-label="B3">
+        <circle cx="3.88" cy="35.28" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="35.28" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector7pin" data-label="B4">
+        <circle cx="3.88" cy="37.82" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="37.82" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector8pin" data-label="B5">
+        <circle cx="3.88" cy="40.36" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="40.36" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector9pin" data-label="B6">
+        <circle cx="3.88" cy="42.90" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="42.90" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector10pin" data-label="B7">
+        <circle cx="3.88" cy="45.44" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="45.44" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector11pin" data-label="3V3">
+        <circle cx="3.88" cy="47.98" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="47.98" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector12pin" data-label="3V3">
+        <circle cx="3.88" cy="50.52" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="50.52" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector13pin" data-label="G">
+        <circle cx="3.88" cy="53.06" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="53.06" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector14pin" data-label="G">
+        <circle cx="3.88" cy="55.60" r="0.85" class="pad-gold"/>
+        <circle cx="3.88" cy="55.60" r="0.46" class="pad-hole"/>
+      </g>
+    </g>
+
+    <!-- COLUMNA DERECHA (20 pines, x = 19.12 mm, de arriba a abajo: G -> G) -->
+    <g id="header-right">
+      <g id="connector15pin" data-label="G">
+        <circle cx="19.12" cy="7.34" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="7.34" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector16pin" data-label="B2">
+        <circle cx="19.12" cy="9.88" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="9.88" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector17pin" data-label="A9">
+        <circle cx="19.12" cy="12.42" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="12.42" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector18pin" data-label="A8">
+        <circle cx="19.12" cy="14.96" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="14.96" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector19pin" data-label="A7">
+        <circle cx="19.12" cy="17.50" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="17.50" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector20pin" data-label="A6">
+        <circle cx="19.12" cy="20.04" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="20.04" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector21pin" data-label="A5">
+        <circle cx="19.12" cy="22.58" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="22.58" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector22pin" data-label="A4">
+        <circle cx="19.12" cy="25.12" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="25.12" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector23pin" data-label="A3">
+        <circle cx="19.12" cy="27.66" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="27.66" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector24pin" data-label="A2">
+        <circle cx="19.12" cy="30.20" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="30.20" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector25pin" data-label="A1">
+        <circle cx="19.12" cy="32.74" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="32.74" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector26pin" data-label="A0">
+        <circle cx="19.12" cy="35.28" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="35.28" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector27pin" data-label="NR">
+        <circle cx="19.12" cy="37.82" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="37.82" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector28pin" data-label="B8">
+        <circle cx="19.12" cy="40.36" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="40.36" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector29pin" data-label="B9">
+        <circle cx="19.12" cy="42.90" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="42.90" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector30pin" data-label="H3">
+        <circle cx="19.12" cy="45.44" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="45.44" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector31pin" data-label="VB">
+        <circle cx="19.12" cy="47.98" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="47.98" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector32pin" data-label="5V">
+        <circle cx="19.12" cy="50.52" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="50.52" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector33pin" data-label="5V">
+        <circle cx="19.12" cy="53.06" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="53.06" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector34pin" data-label="G">
+        <circle cx="19.12" cy="55.60" r="0.85" class="pad-gold"/>
+        <circle cx="19.12" cy="55.60" r="0.46" class="pad-hole"/>
+      </g>
+    </g>
+
+    <!-- HEADER DEBUG / SWD (4 pines horizontales, y = 30.20 mm, paso = 2.54 mm) -->
+    <g id="header-debug">
+      <g id="connector35pin" data-label="DEBUG_3V3">
+        <rect x="6.95" y="29.46" width="1.48" height="1.48" rx="0.12" class="pad-gold"/>
+        <circle cx="7.69" cy="30.20" r="0.40" class="pad-hole"/>
+      </g>
+      <g id="connector36pin" data-label="DEBUG_DIO">
+        <circle cx="10.23" cy="30.20" r="0.74" class="pad-gold"/>
+        <circle cx="10.23" cy="30.20" r="0.40" class="pad-hole"/>
+      </g>
+      <g id="connector37pin" data-label="DEBUG_CLK">
+        <circle cx="12.77" cy="30.20" r="0.74" class="pad-gold"/>
+        <circle cx="12.77" cy="30.20" r="0.40" class="pad-hole"/>
+      </g>
+      <g id="connector38pin" data-label="DEBUG_G">
+        <circle cx="15.31" cy="30.20" r="0.74" class="pad-gold"/>
+        <circle cx="15.31" cy="30.20" r="0.40" class="pad-hole"/>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Serigrafía vertical de pines y referencias)        -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- Etiquetas Columna Izquierda (rotadas -90°) -->
+    <g id="labels-left">
+      <text x="2.35" y="20.04" class="pin-label" transform="rotate(-90, 2.35, 20.04)">G</text>
+      <text x="2.35" y="22.58" class="pin-label" transform="rotate(-90, 2.35, 22.58)">B0</text>
+      <text x="2.35" y="25.12" class="pin-label" transform="rotate(-90, 2.35, 25.12)">B1</text>
+      <text x="2.35" y="27.66" class="pin-label" transform="rotate(-90, 2.35, 27.66)">E4</text>
+      <text x="2.35" y="30.20" class="pin-label" transform="rotate(-90, 2.35, 30.20)">A10</text>
+      <text x="2.35" y="32.74" class="pin-label" transform="rotate(-90, 2.35, 32.74)">A15</text>
+      <text x="2.35" y="35.28" class="pin-label" transform="rotate(-90, 2.35, 35.28)">B3</text>
+      <text x="2.35" y="37.82" class="pin-label" transform="rotate(-90, 2.35, 37.82)">B4</text>
+      <text x="2.35" y="40.36" class="pin-label" transform="rotate(-90, 2.35, 40.36)">B5</text>
+      <text x="2.35" y="42.90" class="pin-label" transform="rotate(-90, 2.35, 42.90)">B6</text>
+      <text x="2.35" y="45.44" class="pin-label" transform="rotate(-90, 2.35, 45.44)">B7</text>
+      <text x="2.35" y="47.98" class="pin-label" transform="rotate(-90, 2.35, 47.98)">3V3</text>
+      <text x="2.35" y="50.52" class="pin-label" transform="rotate(-90, 2.35, 50.52)">3V3</text>
+      <text x="2.35" y="53.06" class="pin-label" transform="rotate(-90, 2.35, 53.06)">G</text>
+      <text x="2.35" y="55.60" class="pin-label" transform="rotate(-90, 2.35, 55.60)">G</text>
+    </g>
+
+    <!-- Etiquetas Columna Derecha (rotadas -90°) -->
+    <g id="labels-right">
+      <text x="21.25" y="7.34"  class="pin-label" transform="rotate(-90, 21.25, 7.34)">G</text>
+      <text x="21.25" y="9.88"  class="pin-label" transform="rotate(-90, 21.25, 9.88)">B2</text>
+      <text x="21.25" y="12.42" class="pin-label" transform="rotate(-90, 21.25, 12.42)">A9</text>
+      <text x="21.25" y="14.96" class="pin-label" transform="rotate(-90, 21.25, 14.96)">A8</text>
+      <text x="21.25" y="17.50" class="pin-label" transform="rotate(-90, 21.25, 17.50)">A7</text>
+      <text x="21.25" y="20.04" class="pin-label" transform="rotate(-90, 21.25, 20.04)">A6</text>
+      <text x="21.25" y="22.58" class="pin-label" transform="rotate(-90, 21.25, 22.58)">A5</text>
+      <text x="21.25" y="25.12" class="pin-label" transform="rotate(-90, 21.25, 25.12)">A4</text>
+      <text x="21.25" y="27.66" class="pin-label" transform="rotate(-90, 21.25, 27.66)">A3</text>
+      <text x="21.25" y="30.20" class="pin-label" transform="rotate(-90, 21.25, 30.20)">A2</text>
+      <text x="21.25" y="32.74" class="pin-label" transform="rotate(-90, 21.25, 32.74)">A1</text>
+      <text x="21.25" y="35.28" class="pin-label" transform="rotate(-90, 21.25, 35.28)">A0</text>
+      <text x="21.25" y="37.82" class="pin-label" transform="rotate(-90, 21.25, 37.82)">NR</text>
+      <text x="21.25" y="40.36" class="pin-label" transform="rotate(-90, 21.25, 40.36)">B8</text>
+      <text x="21.25" y="42.90" class="pin-label" transform="rotate(-90, 21.25, 42.90)">B9</text>
+      <text x="21.25" y="45.44" class="pin-label" transform="rotate(-90, 21.25, 45.44)">H3</text>
+      <text x="21.25" y="47.98" class="pin-label" transform="rotate(-90, 21.25, 47.98)">VB</text>
+      <text x="21.25" y="50.52" class="pin-label" transform="rotate(-90, 21.25, 50.52)">5V</text>
+      <text x="21.25" y="53.06" class="pin-label" transform="rotate(-90, 21.25, 53.06)">5V</text>
+      <text x="21.25" y="55.60" class="pin-label" transform="rotate(-90, 21.25, 55.60)">G</text>
+    </g>
+
+    <!-- Etiquetas Header DEBUG y badge invertido -->
+    <g id="labels-debug">
+      <text x="7.69"  y="32.65" class="debug-label">3V3</text>
+      <text x="10.23" y="32.65" class="debug-label">DIO</text>
+      <text x="12.77" y="32.65" class="debug-label">CLK</text>
+      <text x="15.31" y="32.65" class="debug-label">G</text>
+      <!-- Badge blanco DEBUG -->
+      <rect x="8.85" y="33.20" width="5.30" height="1.65" rx="0.15" fill="#FFFFFF"/>
+      <text x="11.50" y="34.45" class="debug-badge-text">DEBUG</text>
+    </g>
+
+    <!-- Etiquetas de componentes clave -->
+    <g id="labels-components">
+      <text x="7.20"  y="28.30" class="comp-label" transform="rotate(-90, 7.20, 28.30)">E4</text>
+      <text x="6.60"  y="37.95" class="comp-label" transform="rotate(-90, 6.60, 37.95)">NRST</text>
+      <text x="16.85" y="37.95" class="comp-label" transform="rotate(-90, 16.85, 37.95)">BOOT0</text>
+      <!-- Grabado láser sobre el MCU -->
+      <text x="11.50" y="20.30" class="mcu-label">STM32</text>
+      <text x="11.50" y="21.45" class="mcu-label">WB55CG</text>
+    </g>
+
+  </g>
+
+</svg>

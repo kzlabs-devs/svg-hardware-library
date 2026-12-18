@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: WeAct Studio 2.9" E-Paper Display Module (296x128, Negro/Blanco/Rojo)
+  Vista: Frontal (lado de pantalla, ideal para diagramas de conexión)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones PCB reales: 91.80 mm x 37.50 mm
+  Geometría exacta verificada del plano:
+    - 4 taladros de montaje M3 (R = 1.50 mm): separación 86.20 mm (H) x 31.90 mm (V)
+    - Panel E-Paper 2.9": 79.00 mm x 36.70 mm (área activa: 66.90 mm x 29.06 mm)
+    - Muesca del cable flex FPC en borde izquierdo (vista frontal)
+    - Cabezal SPI 2x4 en borde derecho (espejado correctamente respecto a la vista trasera):
+        Columna Interna (x = 89.33 mm): RES (2), CS (4), SDA (6), VCC (8)
+        Columna Externa (x = 91.87 mm): BUSY (1), D/C (3), SCL (5), GND (7)
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB negro mate (91.80 x 37.50 mm), muesca FPC izquierda y 4 taladros M3
+    2. layer-componentes : Cable flex FPC ámbar, marco blanco del panel, vidrio y área activa E-Ink
+    3. layer-pines       : 8 pines SPI (2x4) en grilla exacta 2.54 mm (connector0pin - connector7pin)
+    4. layer-etiquetas   : Cápsulas de 2 columnas (INT / EXT) codificadas por color y vista previa tricolor B/W/R
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="111.5mm"
+     height="41.5mm"
+     viewBox="0 0 111.5 41.5"
+     version="1.1">
+
+  <title>WeAct Studio 2.9" E-Paper Module (B/W/R)</title>
+
+  <defs>
+    <!-- Gradiente sutil de tinta electrónica mate (efecto papel) -->
+    <linearGradient id="eink-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6E8EB"/>
+      <stop offset="50%" stop-color="#DCDFE3"/>
+      <stop offset="100%" stop-color="#D2D6DC"/>
+    </linearGradient>
+
+    <!-- Gradiente para el marco blanco rígido del panel E-Paper -->
+    <linearGradient id="epaper-bezel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="88%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+
+    <!-- Gradiente para el cable flex FPC ámbar -->
+    <linearGradient id="fpc-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="45%" stop-color="#B45309"/>
+      <stop offset="80%" stop-color="#78350F"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+
+    <!-- Estilos globales de texto, pads y cápsulas -->
+    <style>
+      .badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.32px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .col-header {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.15px;
+        font-weight: 800;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .eink-title {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 3.10px;
+        font-weight: 700;
+        fill: #111827;
+      }
+      .eink-sub {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 2.05px;
+        font-weight: 600;
+        fill: #1F2937;
+      }
+      .eink-red {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 2.35px;
+        font-weight: 700;
+        fill: #B91C1C;
+      }
+      .pad-gold {
+        fill: #D4AF37;
+        stroke: #B59124;
+        stroke-width: 0.08;
+      }
+      .pad-hole {
+        fill: #1C1B18;
+      }
+      .mount-ring {
+        fill: none;
+        stroke: #E2E8F0;
+        stroke-width: 0.25;
+      }
+      .mount-hole {
+        fill: #FFFFFF;
+        stroke: #94A3B8;
+        stroke-width: 0.16;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB NEGRA MATE (91.80 mm x 37.50 mm, origen en x=2.00, y=2.00)-->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno de PCB con esquinas redondeadas (r = 2.80 mm) y muesca izquierda para FPC -->
+    <path id="pcb-outline"
+          d="M 4.80,2.00
+             L 91.00,2.00
+             A 2.80,2.80 0 0 1 93.80,4.80
+             L 93.80,36.70
+             A 2.80,2.80 0 0 1 91.00,39.50
+             L 4.80,39.50
+             A 2.80,2.80 0 0 1 2.00,36.70
+             L 2.00,31.20
+             L 5.20,28.00
+             L 5.20,13.50
+             L 2.00,10.30
+             L 2.00,4.80
+             A 2.80,2.80 0 0 1 4.80,2.00 Z"
+          fill="#1D1B17"
+          stroke="#0F0E0C"
+          stroke-width="0.24"/>
+
+    <!-- 4 Taladros de montaje M3 (R = 1.50 mm, separación 86.20 x 31.90 mm) -->
+    <g id="mounting-holes">
+      <!-- Superior izquierdo (x = 4.80, y = 4.80) -->
+      <circle cx="4.80" cy="4.80" r="2.25" class="mount-ring"/>
+      <circle cx="4.80" cy="4.80" r="1.50" class="mount-hole"/>
+      <!-- Superior derecho (x = 91.00, y = 4.80) -->
+      <circle cx="91.00" cy="4.80" r="2.25" class="mount-ring"/>
+      <circle cx="91.00" cy="4.80" r="1.50" class="mount-hole"/>
+      <!-- Inferior izquierdo (x = 4.80, y = 36.70) -->
+      <circle cx="4.80" cy="36.70" r="2.25" class="mount-ring"/>
+      <circle cx="4.80" cy="36.70" r="1.50" class="mount-hole"/>
+      <!-- Inferior derecho (x = 91.00, y = 36.70) -->
+      <circle cx="91.00" cy="36.70" r="2.25" class="mount-ring"/>
+      <circle cx="91.00" cy="36.70" r="1.50" class="mount-hole"/>
+    </g>
+
+    <!-- Guía sutil de agrupación para las etiquetas 2x4 del lado derecho -->
+    <rect x="95.00" y="14.20" width="15.30" height="12.60" rx="0.45"
+          fill="#F8FAFC" fill-opacity="0.75" stroke="#CBD5E1" stroke-width="0.18" stroke-dasharray="0.6,0.35"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES (Flex FPC y Panel E-Paper 2.9")       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Cable flex FPC ámbar (dobla por la muesca izquierda hacia el dorso) -->
+    <g id="comp-fpc">
+      <rect x="2.95" y="13.80" width="5.60" height="13.90" rx="0.35"
+            fill="url(#fpc-amber)" stroke="#78350F" stroke-width="0.16"/>
+      <!-- Líneas sutiles de pistas en el cable flex -->
+      <line x1="4.40" y1="14.20" x2="4.40" y2="27.30" stroke="#F59E0B" stroke-width="0.22" opacity="0.45"/>
+      <line x1="5.60" y1="14.20" x2="5.60" y2="27.30" stroke="#F59E0B" stroke-width="0.22" opacity="0.35"/>
+    </g>
+
+    <!-- 2.2 Panel E-Paper 2.9" (79.00 mm x 36.70 mm, x = 8.40 .. 87.40 mm) -->
+    <g id="comp-epaper-panel">
+      <!-- Marco blanco exterior del módulo E-Ink -->
+      <rect x="8.40" y="2.40" width="79.00" height="36.70" rx="0.65"
+            fill="url(#epaper-bezel)" stroke="#CBD5E1" stroke-width="0.24"/>
+
+      <!-- Ranura característica izquierda del encapsulado COG -->
+      <rect x="9.70" y="16.20" width="1.15" height="9.10" rx="0.25" fill="#CBD5E1"/>
+
+      <!-- Sustrato interno con recorte superior izquierdo (típico de paneles 2.9") -->
+      <path d="M 12.10,4.20
+               L 85.40,4.20
+               A 0.40,0.40 0 0 1 85.80,4.60
+               L 85.80,36.90
+               A 0.40,0.40 0 0 1 85.40,37.30
+               L 15.60,37.30
+               A 0.40,0.40 0 0 1 15.20,36.90
+               L 15.20,12.20
+               A 1.20,1.20 0 0 0 14.00,11.00
+               L 12.10,11.00
+               A 0.40,0.40 0 0 1 11.70,10.60
+               L 11.70,4.60
+               A 0.40,0.40 0 0 1 12.10,4.20 Z"
+            fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.18"/>
+
+      <!-- Punto de alineación / marca óptica superior izquierda del vidrio -->
+      <rect x="12.50" y="5.10" width="2.50" height="3.20" rx="0.20" fill="#475569"/>
+      <circle cx="13.75" cy="6.70" r="0.65" fill="#CBD5E1"/>
+
+      <!-- Área activa real 296x128 (66.90 mm x 29.06 mm) -->
+      <rect x="17.10" y="6.22" width="66.90" height="29.06" rx="0.20"
+            fill="url(#eink-surface)" stroke="#94A3B8" stroke-width="0.18"/>
+
+      <!-- Franja roja característica indicando pantalla tricolor (B/W/R) -->
+      <rect x="19.60" y="27.80" width="61.90" height="2.40" rx="0.15" fill="#B91C1C"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (Header SPI 2x4 en borde derecho, grilla 2.54 mm)       -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+    <!--
+      Coordenadas verificadas (espejadas para vista frontal):
+        Columna Externa (impares 1,3,5,7): x = 93.80 - 1.93 = 91.87 mm
+        Columna Interna (pares   2,4,6,8): x = 91.87 - 2.54 = 89.33 mm
+        Filas (centradas verticalmente en y = 20.75 mm):
+          Fila 1: y = 16.94 mm | Fila 2: y = 19.48 mm | Fila 3: y = 22.02 mm | Fila 4: y = 24.56 mm
+    -->
+    <g id="header-spi-2x4">
+      <!-- Fila 1 (y = 16.94 mm): Pin 2 RES (izq/int) | Pin 1 BUSY (der/ext) -->
+      <g id="connector1pin" data-label="RES">
+        <circle cx="89.33" cy="16.94" r="0.82" class="pad-gold"/>
+        <circle cx="89.33" cy="16.94" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector0pin" data-label="BUSY">
+        <rect x="91.05" y="16.12" width="1.64" height="1.64" rx="0.14" class="pad-gold"/>
+        <circle cx="91.87" cy="16.94" r="0.44" class="pad-hole"/>
+      </g>
+
+      <!-- Fila 2 (y = 19.48 mm): Pin 4 CS (izq/int) | Pin 3 D/C (der/ext) -->
+      <g id="connector3pin" data-label="CS">
+        <circle cx="89.33" cy="19.48" r="0.82" class="pad-gold"/>
+        <circle cx="89.33" cy="19.48" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector2pin" data-label="DC">
+        <circle cx="91.87" cy="19.48" r="0.82" class="pad-gold"/>
+        <circle cx="91.87" cy="19.48" r="0.44" class="pad-hole"/>
+      </g>
+
+      <!-- Fila 3 (y = 22.02 mm): Pin 6 SDA (izq/int) | Pin 5 SCL (der/ext) -->
+      <g id="connector5pin" data-label="SDA">
+        <circle cx="89.33" cy="22.02" r="0.82" class="pad-gold"/>
+        <circle cx="89.33" cy="22.02" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector4pin" data-label="SCL">
+        <circle cx="91.87" cy="22.02" r="0.82" class="pad-gold"/>
+        <circle cx="91.87" cy="22.02" r="0.44" class="pad-hole"/>
+      </g>
+
+      <!-- Fila 4 (y = 24.56 mm): Pin 8 VCC (izq/int) | Pin 7 GND (der/ext) -->
+      <g id="connector7pin" data-label="VCC">
+        <circle cx="89.33" cy="24.56" r="0.82" class="pad-gold"/>
+        <circle cx="89.33" cy="24.56" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector6pin" data-label="GND">
+        <circle cx="91.87" cy="24.56" r="0.82" class="pad-gold"/>
+        <circle cx="91.87" cy="24.56" r="0.44" class="pad-hole"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Cápsulas 2x4 y texto de referencia en pantalla)    -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- Encabezados de columnas (INT = pines pares 2,4,6,8 | EXT = pines impares 1,3,5,7) -->
+    <text x="99.00"  y="13.55" class="col-header">INT</text>
+    <text x="106.30" y="13.55" class="col-header">EXT</text>
+
+    <!-- Columna Interna (RES, CS, SDA, VCC) -->
+    <g id="labels-spi-inner">
+      <rect x="95.75" y="15.94" width="6.50" height="2.00" rx="0.35" fill="#475569"/>
+      <text x="99.00" y="17.39" class="badge-text">RES</text>
+
+      <rect x="95.75" y="18.48" width="6.50" height="2.00" rx="0.35" fill="#6D28D9"/>
+      <text x="99.00" y="19.93" class="badge-text">CS</text>
+
+      <rect x="95.75" y="21.02" width="6.50" height="2.00" rx="0.35" fill="#6D28D9"/>
+      <text x="99.00" y="22.47" class="badge-text">SDA</text>
+
+      <rect x="95.75" y="23.56" width="6.50" height="2.00" rx="0.35" fill="#B91C1C"/>
+      <text x="99.00" y="25.01" class="badge-text">VCC</text>
+    </g>
+
+    <!-- Columna Externa (BUSY, D/C, SCL, GND) -->
+    <g id="labels-spi-outer">
+      <rect x="103.05" y="15.94" width="6.50" height="2.00" rx="0.35" fill="#475569"/>
+      <text x="106.30" y="17.39" class="badge-text">BUSY</text>
+
+      <rect x="103.05" y="18.48" width="6.50" height="2.00" rx="0.35" fill="#475569"/>
+      <text x="106.30" y="19.93" class="badge-text">D/C</text>
+
+      <rect x="103.05" y="21.02" width="6.50" height="2.00" rx="0.35" fill="#6D28D9"/>
+      <text x="106.30" y="22.47" class="badge-text">SCL</text>
+
+      <rect x="103.05" y="23.56" width="6.50" height="2.00" rx="0.35" fill="#0F172A"/>
+      <text x="106.30" y="25.01" class="badge-text">GND</text>
+    </g>
+
+    <!-- Texto de demostración sobre el área activa E-Ink (editable u ocultable) -->
+    <g id="labels-screen">
+      <text x="19.60" y="12.20" class="eink-title">2.9" E-Paper B/W/R</text>
+      <text x="19.60" y="16.80" class="eink-sub">WeAct Studio • 296 x 128</text>
+      <text x="19.60" y="20.60" class="eink-sub">SPI Interface (3.3V-5V)</text>
+      <text x="19.60" y="25.60" class="eink-red">&gt;&gt; Black / White / Red</text>
+    </g>
+
+  </g>
+
+</svg>

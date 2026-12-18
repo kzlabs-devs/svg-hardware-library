@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: STMicroelectronics NUCLEO-F401RE (Placa MB1136 rev C)
+  Vista: Superior (Top)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones PCB reales: 70.00 mm x 82.50 mm (ST-LINK superior + Nucleo inferior con pestaña 33 mm)
+  Geometría exacta de conectores:
+    - Morpho CN7 (izq., 2x19) y CN10 (der., 2x19): separación columnas externas = 63.50 mm
+    - Arduino CN6/CN8 (izq., 8+6) y CN5/CN9 (der., 10+8): separación = 48.26 mm
+    - Brecha Arduino CN8->CN6 = 5.08 mm | Brecha Arduino CN9->CN5 = 4.06 mm
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB blanco ST con ranura de corte ST-LINK, pestaña inferior y 3 taladros
+    2. layer-componentes : USB Mini-B, MCU ST-LINK (U2), MCU STM32F401RET6 (U5), botones B1/B2, cristales, LDO, LEDs y headers
+    3. layer-pines       : 76 pines Morpho (CN7/CN10) + 32 pines Arduino (CN5/CN6/CN8/CN9) con IDs Fritzing
+    4. layer-etiquetas   : Serigrafía azul ST interna (Arduino) + cápsulas laterales codificadas por color (Morpho)
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="104mm"
+     height="87mm"
+     viewBox="0 0 104 87"
+     version="1.1">
+
+  <title>STM32 Nucleo-64 F401RE (MB1136 rev C)</title>
+
+  <defs>
+    <!-- Gradiente metálico para el conector USB Mini-B -->
+    <linearGradient id="miniusb-metal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8C2CC"/>
+      <stop offset="20%" stop-color="#F1F5F9"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="80%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#BCC6D0"/>
+    </linearGradient>
+
+    <!-- Gradiente para encapsulados LQFP (U2 y U5) -->
+    <linearGradient id="ic-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#363B42"/>
+      <stop offset="100%" stop-color="#191C20"/>
+    </linearGradient>
+
+    <!-- Gradiente metálico para cristal 8 MHz (X1) -->
+    <linearGradient id="xtal-metal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="40%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+
+    <!-- Estilos globales de serigrafía, pines y cápsulas -->
+    <style>
+      .st-silk {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.45px;
+        font-weight: 700;
+        fill: #1D4ED8;
+      }
+      .st-silk-sm {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.25px;
+        font-weight: 700;
+        fill: #1D4ED8;
+      }
+      .st-url {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.85px;
+        font-weight: 600;
+        fill: #1D4ED8;
+        text-anchor: middle;
+      }
+      .mcu-text {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 1.15px;
+        font-weight: 700;
+        fill: #CBD5E1;
+        text-anchor: middle;
+      }
+      .badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.38px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .col-head {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.30px;
+        font-weight: 800;
+        fill: #334155;
+        text-anchor: middle;
+      }
+      .morpho-pin {
+        fill: #D4AF37;
+        stroke: #8A6914;
+        stroke-width: 0.10;
+      }
+      .ard-socket {
+        fill: #0F172A;
+        stroke: #475569;
+        stroke-width: 0.12;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB BLANCA ST (70.00 mm x 82.50 mm, origen en x=17, y=2.50)   -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Cuerpo principal de la PCB (incluye ranura de corte ST-LINK y pestaña inferior 33 mm) -->
+    <path id="pcb-outline"
+          d="M 18.80,2.50
+             L 85.20,2.50
+             A 1.80,1.80 0 0 1 87.00,4.30
+             L 87.00,26.60
+             L 86.20,26.60
+             L 86.20,28.10
+             L 87.00,28.10
+             L 87.00,82.60
+             A 1.80,1.80 0 0 1 85.20,84.40
+             L 70.00,84.40
+             L 68.50,85.00
+             L 35.50,85.00
+             L 34.00,84.40
+             L 18.80,84.40
+             A 1.80,1.80 0 0 1 17.00,82.60
+             L 17.00,28.10
+             L 17.80,28.10
+             L 17.80,26.60
+             L 17.00,26.60
+             L 17.00,4.30
+             A 1.80,1.80 0 0 1 18.80,2.50 Z"
+          fill="#F4F6F9"
+          stroke="#94A3B8"
+          stroke-width="0.28"/>
+
+    <!-- Ranuras fresadas de separación entre ST-LINK/V2-1 y sección Nucleo -->
+    <rect x="20.00" y="26.75" width="16.50" height="1.20" rx="0.55" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.16"/>
+    <rect x="39.50" y="26.75" width="25.00" height="1.20" rx="0.55" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.16"/>
+    <rect x="67.50" y="26.75" width="16.50" height="1.20" rx="0.55" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.16"/>
+
+    <!-- 3 Agujeros de montaje mecánico (diámetro 3.2 mm) -->
+    <circle cx="28.10" cy="31.50" r="1.60" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.22"/>
+    <circle cx="75.90" cy="32.70" r="1.60" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.22"/>
+    <circle cx="60.89" cy="82.70" r="1.60" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.22"/>
+
+    <!-- Logo estilizado de STMicroelectronics (esquina inferior derecha) -->
+    <g id="st-logo" transform="translate(59.00, 74.20)" fill="#1D4ED8">
+      <polygon points="1.4,0 5.4,0 4.6,1.6 2.0,1.6 1.7,2.3 4.3,2.3 3.1,5.0 0.0,5.0 0.8,3.4 2.3,3.4 2.6,2.8 0.2,2.8"/>
+      <polygon points="6.1,0 11.4,0 10.6,1.6 8.8,1.6 7.3,5.0 5.4,5.0 6.9,1.6 5.3,1.6"/>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES                                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- ===== SECCIÓN SUPERIOR: ST-LINK / V2-1 ===== -->
+
+    <!-- 2.1 Conector USB Mini-B (CN1, parte superior) -->
+    <g id="comp-miniusb">
+      <rect x="60.15" y="1.00" width="7.70" height="9.20" rx="0.35"
+            fill="url(#miniusb-metal)" stroke="#64748B" stroke-width="0.22"/>
+      <rect x="61.00" y="1.00" width="6.00" height="1.30" fill="#94A3B8"/>
+      <rect x="61.60" y="3.80" width="4.80" height="4.40" rx="0.25" fill="#475569" opacity="0.25"/>
+      <!-- Pestañas metálicas laterales -->
+      <rect x="59.00" y="2.40" width="1.15" height="2.20" rx="0.15" fill="#94A3B8"/>
+      <rect x="67.85" y="2.40" width="1.15" height="2.20" rx="0.15" fill="#94A3B8"/>
+      <rect x="59.00" y="6.80" width="1.15" height="2.20" rx="0.15" fill="#94A3B8"/>
+      <rect x="67.85" y="6.80" width="1.15" height="2.20" rx="0.15" fill="#94A3B8"/>
+    </g>
+
+    <!-- 2.2 MCU del programador ST-LINK (U2: STM32F103CBT6, LQFP-48) -->
+    <g id="comp-u2-stlink" transform="translate(51.50, 17.80)">
+      <rect x="-4.40" y="-3.20" width="8.80" height="6.40" fill="#CBD5E1"/>
+      <rect x="-3.20" y="-4.40" width="6.40" height="8.80" fill="#CBD5E1"/>
+      <rect x="-3.50" y="-3.50" width="7.00" height="7.00" rx="0.30"
+            fill="url(#ic-body)" stroke="#0F172A" stroke-width="0.20"/>
+      <circle cx="-2.40" cy="-2.40" r="0.35" fill="#94A3B8"/>
+    </g>
+
+    <!-- 2.3 Cristal 8 MHz del ST-LINK (X1) -->
+    <g id="comp-x1">
+      <rect x="40.50" y="15.20" width="3.80" height="9.20" rx="1.75"
+            fill="url(#xtal-metal)" stroke="#64748B" stroke-width="0.22"/>
+    </g>
+
+    <!-- 2.4 Headers y Jumpers del ST-LINK (CN4 SWD, CN2 Jumpers, JP1, CN11, CN12) -->
+    <g id="comp-stlink-headers">
+      <!-- CN4: Header SWD 6 pines -->
+      <rect x="24.20" y="9.80" width="2.54" height="15.24" rx="0.20" fill="#1E293B"/>
+      <circle cx="25.47" cy="11.07" r="0.48" fill="#D4AF37"/>
+      <circle cx="25.47" cy="13.61" r="0.48" fill="#D4AF37"/>
+      <circle cx="25.47" cy="16.15" r="0.48" fill="#D4AF37"/>
+      <circle cx="25.47" cy="18.69" r="0.48" fill="#D4AF37"/>
+      <circle cx="25.47" cy="21.23" r="0.48" fill="#D4AF37"/>
+      <circle cx="25.47" cy="23.77" r="0.48" fill="#D4AF37"/>
+
+      <!-- CN2: Jumpers ST-LINK / NUCLEO (2 pares) -->
+      <rect x="38.20" y="4.00" width="2.54" height="10.16" rx="0.20" fill="#1E293B"/>
+      <rect x="38.45" y="4.35" width="2.04" height="4.40" rx="0.15" fill="#334155" stroke="#64748B" stroke-width="0.15"/>
+      <rect x="38.45" y="9.45" width="2.04" height="4.40" rx="0.15" fill="#334155" stroke="#64748B" stroke-width="0.15"/>
+
+      <!-- JP1, CN12 (GND izq), CN11 (GND der) -->
+      <rect x="49.20" y="4.20" width="5.08" height="2.54" rx="0.20" fill="#1E293B"/>
+      <rect x="19.30" y="5.00" width="2.54" height="5.08" rx="0.20" fill="#1E293B"/>
+      <rect x="82.10" y="5.00" width="2.54" height="5.08" rx="0.20" fill="#1E293B"/>
+
+      <!-- LED LD1 (COM, bicolor rojo/verde) -->
+      <rect x="75.50" y="6.80" width="3.00" height="3.00" rx="0.30" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.18"/>
+      <circle cx="77.00" cy="8.30" r="0.85" fill="#EF4444" opacity="0.85"/>
+    </g>
+
+    <!-- ===== SECCIÓN INFERIOR: NUCLEO STM32F401RE ===== -->
+
+    <!-- 2.5 Botón B1 (USER - Azul) -->
+    <g id="comp-btn-user" transform="translate(41.20, 29.80)">
+      <rect x="0.00" y="0.00" width="6.00" height="6.00" rx="0.45"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.22"/>
+      <circle cx="3.00" cy="3.00" r="1.85" fill="#2563EB" stroke="#1E40AF" stroke-width="0.20"/>
+    </g>
+
+    <!-- 2.6 Botón B2 (RESET - Negro) -->
+    <g id="comp-btn-reset" transform="translate(56.80, 29.80)">
+      <rect x="0.00" y="0.00" width="6.00" height="6.00" rx="0.45"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.22"/>
+      <circle cx="3.00" cy="3.00" r="1.85" fill="#1E293B" stroke="#0F172A" stroke-width="0.20"/>
+    </g>
+
+    <!-- 2.7 Etapa de alimentación (LDO U3 SOT-223, JP5 selector E5V/U5V, JP6 IDD) -->
+    <g id="comp-power">
+      <!-- LDO U3 (LD1117S50TR) -->
+      <rect x="44.20" y="38.20" width="4.40" height="6.20" rx="0.25" fill="#24272C" stroke="#0F172A" stroke-width="0.18"/>
+      <rect x="48.60" y="39.50" width="1.20" height="3.60" fill="#CBD5E1"/>
+      <!-- Capacitor tantalio C16 -->
+      <rect x="38.50" y="40.50" width="3.20" height="2.40" rx="0.25" fill="#F59E0B" stroke="#B45309" stroke-width="0.16"/>
+      <!-- JP5 (3 pines selector E5V / U5V) -->
+      <rect x="59.00" y="37.20" width="7.62" height="2.54" rx="0.20" fill="#1E293B"/>
+      <rect x="61.60" y="37.45" width="4.70" height="2.04" rx="0.15" fill="#334155" stroke="#64748B" stroke-width="0.15"/>
+      <!-- JP6 (2 pines IDD) -->
+      <rect x="50.50" y="44.20" width="5.08" height="2.54" rx="0.20" fill="#1E293B"/>
+      <!-- LEDs LD2 (USER Verde) y LD3 (PWR Rojo) -->
+      <g transform="translate(61.00, 45.20)">
+        <rect x="0" y="0" width="1.80" height="0.95" rx="0.12" fill="#E2E8F0"/>
+        <rect x="0.45" y="0.12" width="0.90" height="0.71" fill="#22C55E"/>
+      </g>
+      <g transform="translate(41.50, 46.80)">
+        <rect x="0" y="0" width="1.80" height="0.95" rx="0.12" fill="#E2E8F0"/>
+        <rect x="0.45" y="0.12" width="0.90" height="0.71" fill="#EF4444"/>
+      </g>
+    </g>
+
+    <!-- 2.8 Microcontrolador Principal U5 (STM32F401RET6, LQFP-64, 10x10 mm) -->
+    <g id="comp-u5-mcu" transform="translate(50.20, 61.50)">
+      <!-- Pines metálicos (16 por lado representados con alta nitidez) -->
+      <g fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.06">
+        <rect x="-6.35" y="-4.10" width="12.70" height="8.20"/>
+        <rect x="-4.10" y="-6.35" width="8.20" height="12.70"/>
+      </g>
+      <!-- Encapsulado principal LQFP-64 (10.0 x 10.0 mm) -->
+      <rect x="-5.00" y="-5.00" width="10.00" height="10.00" rx="0.45"
+            fill="url(#ic-body)" stroke="#0F172A" stroke-width="0.22"/>
+      <!-- Marca Pin 1 (esquina superior izquierda) -->
+      <circle cx="-3.60" cy="-3.60" r="0.48" fill="#CBD5E1"/>
+    </g>
+
+    <!-- 2.9 Cristal LSE 32.768 kHz (X2) y huella cristal HSE (X3) -->
+    <g id="comp-crystals-main">
+      <rect x="35.20" y="75.80" width="6.80" height="2.40" rx="0.25"
+            fill="#1E293B" stroke="#475569" stroke-width="0.18"/>
+      <rect x="44.80" y="75.00" width="10.20" height="4.00" rx="1.90"
+            fill="none" stroke="#94A3B8" stroke-width="0.22"/>
+      <circle cx="47.40" cy="77.00" r="0.65" fill="#D4AF37"/>
+      <circle cx="52.40" cy="77.00" r="0.65" fill="#D4AF37"/>
+    </g>
+
+    <!-- 2.10 Cuerpos plásticos de los encabezados Morpho y Arduino -->
+    <g id="comp-headers-shrouds">
+      <!-- Morpho CN7 (izq., 2x19) -->
+      <rect x="18.98" y="34.97" width="5.08" height="48.26" rx="0.25" fill="#181A1F" stroke="#334155" stroke-width="0.16"/>
+      <!-- Morpho CN10 (der., 2x19) -->
+      <rect x="79.94" y="34.97" width="5.08" height="48.26" rx="0.25" fill="#181A1F" stroke="#334155" stroke-width="0.16"/>
+      <!-- Arduino CN6 (izq. sup., 8 pines) -->
+      <rect x="26.60" y="45.13" width="2.54" height="20.32" rx="0.20" fill="#181A1F" stroke="#334155" stroke-width="0.14"/>
+      <!-- Arduino CN8 (izq. inf., 6 pines) -->
+      <rect x="26.60" y="67.99" width="2.54" height="15.24" rx="0.20" fill="#181A1F" stroke="#334155" stroke-width="0.14"/>
+      <!-- Arduino CN5 (der. sup., 10 pines) -->
+      <rect x="74.86" y="35.99" width="2.54" height="25.40" rx="0.20" fill="#181A1F" stroke="#334155" stroke-width="0.14"/>
+      <!-- Arduino CN9 (der. inf., 8 pines) -->
+      <rect x="74.86" y="62.91" width="2.54" height="20.32" rx="0.20" fill="#181A1F" stroke="#334155" stroke-width="0.14"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (76 Morpho + 32 Arduino en grilla exacta 2.54 mm)       -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- 3.1 MORPHO CN7 IZQUIERDA (2x19 = 38 pines, y = 36.24 .. 81.96 mm) -->
+    <g id="header-cn7-morpho-left">
+      <!-- Fila 1 (y = 36.24) -->
+      <rect id="connector0pin"  data-label="CN7_1_PC10"  x="19.80" y="35.79" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector1pin"  data-label="CN7_2_PC11"  x="22.34" y="35.79" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 2 (y = 38.78) -->
+      <rect id="connector2pin"  data-label="CN7_3_PC12"  x="19.80" y="38.33" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector3pin"  data-label="CN7_4_PD2"   x="22.34" y="38.33" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 3 (y = 41.32) -->
+      <rect id="connector4pin"  data-label="CN7_5_VDD"   x="19.80" y="40.87" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector5pin"  data-label="CN7_6_E5V"   x="22.34" y="40.87" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 4 (y = 43.86) -->
+      <rect id="connector6pin"  data-label="CN7_7_BOOT0" x="19.80" y="43.41" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector7pin"  data-label="CN7_8_GND"   x="22.34" y="43.41" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 5 (y = 46.40) -->
+      <rect id="connector8pin"  data-label="CN7_9_NC"    x="19.80" y="45.95" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector9pin"  data-label="CN7_10_NC"   x="22.34" y="45.95" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 6 (y = 48.94) -->
+      <rect id="connector10pin" data-label="CN7_11_NC"   x="19.80" y="48.49" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector11pin" data-label="CN7_12_IOREF" x="22.34" y="48.49" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 7 (y = 51.48) -->
+      <rect id="connector12pin" data-label="CN7_13_PA13" x="19.80" y="51.03" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector13pin" data-label="CN7_14_NRST" x="22.34" y="51.03" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 8 (y = 54.02) -->
+      <rect id="connector14pin" data-label="CN7_15_PA14" x="19.80" y="53.57" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector15pin" data-label="CN7_16_3V3"  x="22.34" y="53.57" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 9 (y = 56.56) -->
+      <rect id="connector16pin" data-label="CN7_17_PA15" x="19.80" y="56.11" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector17pin" data-label="CN7_18_5V"   x="22.34" y="56.11" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 10 (y = 59.10) -->
+      <rect id="connector18pin" data-label="CN7_19_GND"  x="19.80" y="58.65" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector19pin" data-label="CN7_20_GND"  x="22.34" y="58.65" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 11 (y = 61.64) -->
+      <rect id="connector20pin" data-label="CN7_21_PB7"  x="19.80" y="61.19" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector21pin" data-label="CN7_22_GND"  x="22.34" y="61.19" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 12 (y = 64.18) -->
+      <rect id="connector22pin" data-label="CN7_23_PC13" x="19.80" y="63.73" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector23pin" data-label="CN7_24_VIN"  x="22.34" y="63.73" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 13 (y = 66.72) -->
+      <rect id="connector24pin" data-label="CN7_25_PC14" x="19.80" y="66.27" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector25pin" data-label="CN7_26_NC"   x="22.34" y="66.27" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 14 (y = 69.26) -->
+      <rect id="connector26pin" data-label="CN7_27_PC15" x="19.80" y="68.81" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector27pin" data-label="CN7_28_PA0"  x="22.34" y="68.81" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 15 (y = 71.80) -->
+      <rect id="connector28pin" data-label="CN7_29_PH0"  x="19.80" y="71.35" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector29pin" data-label="CN7_30_PA1"  x="22.34" y="71.35" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 16 (y = 74.34) -->
+      <rect id="connector30pin" data-label="CN7_31_PH1"  x="19.80" y="73.89" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector31pin" data-label="CN7_32_PA4"  x="22.34" y="73.89" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 17 (y = 76.88) -->
+      <rect id="connector32pin" data-label="CN7_33_VBAT" x="19.80" y="76.43" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector33pin" data-label="CN7_34_PB0"  x="22.34" y="76.43" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 18 (y = 79.42) -->
+      <rect id="connector34pin" data-label="CN7_35_PC2"  x="19.80" y="78.97" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector35pin" data-label="CN7_36_PC1"  x="22.34" y="78.97" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 19 (y = 81.96) -->
+      <rect id="connector36pin" data-label="CN7_37_PC3"  x="19.80" y="81.51" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector37pin" data-label="CN7_38_PC0"  x="22.34" y="81.51" width="0.90" height="0.90" class="morpho-pin"/>
+    </g>
+
+    <!-- 3.2 MORPHO CN10 DERECHA (2x19 = 38 pines, y = 36.24 .. 81.96 mm) -->
+    <g id="header-cn10-morpho-right">
+      <!-- Fila 1 (y = 36.24) -->
+      <rect id="connector38pin" data-label="CN10_1_PC9"   x="80.76" y="35.79" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector39pin" data-label="CN10_2_PC8"   x="83.30" y="35.79" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 2 (y = 38.78) -->
+      <rect id="connector40pin" data-label="CN10_3_PB8"   x="80.76" y="38.33" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector41pin" data-label="CN10_4_PC6"   x="83.30" y="38.33" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 3 (y = 41.32) -->
+      <rect id="connector42pin" data-label="CN10_5_PB9"   x="80.76" y="40.87" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector43pin" data-label="CN10_6_PC5"   x="83.30" y="40.87" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 4 (y = 43.86) -->
+      <rect id="connector44pin" data-label="CN10_7_AVDD"  x="80.76" y="43.41" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector45pin" data-label="CN10_8_U5V"   x="83.30" y="43.41" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 5 (y = 46.40) -->
+      <rect id="connector46pin" data-label="CN10_9_GND"   x="80.76" y="45.95" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector47pin" data-label="CN10_10_NC"   x="83.30" y="45.95" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 6 (y = 48.94) -->
+      <rect id="connector48pin" data-label="CN10_11_PA5"  x="80.76" y="48.49" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector49pin" data-label="CN10_12_PA12" x="83.30" y="48.49" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 7 (y = 51.48) -->
+      <rect id="connector50pin" data-label="CN10_13_PA6"  x="80.76" y="51.03" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector51pin" data-label="CN10_14_PA11" x="83.30" y="51.03" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 8 (y = 54.02) -->
+      <rect id="connector52pin" data-label="CN10_15_PA7"  x="80.76" y="53.57" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector53pin" data-label="CN10_16_PB12" x="83.30" y="53.57" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 9 (y = 56.56) -->
+      <rect id="connector54pin" data-label="CN10_17_PB6"  x="80.76" y="56.11" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector55pin" data-label="CN10_18_NC"   x="83.30" y="56.11" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 10 (y = 59.10) -->
+      <rect id="connector56pin" data-label="CN10_19_PC7"  x="80.76" y="58.65" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector57pin" data-label="CN10_20_GND"  x="83.30" y="58.65" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 11 (y = 61.64) -->
+      <rect id="connector58pin" data-label="CN10_21_PA9"  x="80.76" y="61.19" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector59pin" data-label="CN10_22_PB2"  x="83.30" y="61.19" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 12 (y = 64.18) -->
+      <rect id="connector60pin" data-label="CN10_23_PA8"  x="80.76" y="63.73" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector61pin" data-label="CN10_24_PB1"  x="83.30" y="63.73" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 13 (y = 66.72) -->
+      <rect id="connector62pin" data-label="CN10_25_PB10" x="80.76" y="66.27" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector63pin" data-label="CN10_26_PB15" x="83.30" y="66.27" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 14 (y = 69.26) -->
+      <rect id="connector64pin" data-label="CN10_27_PB4"  x="80.76" y="68.81" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector65pin" data-label="CN10_28_PB14" x="83.30" y="68.81" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 15 (y = 71.80) -->
+      <rect id="connector66pin" data-label="CN10_29_PB5"  x="80.76" y="71.35" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector67pin" data-label="CN10_30_PB13" x="83.30" y="71.35" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 16 (y = 74.34) -->
+      <rect id="connector68pin" data-label="CN10_31_PB3"  x="80.76" y="73.89" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector69pin" data-label="CN10_32_AGND" x="83.30" y="73.89" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 17 (y = 76.88) -->
+      <rect id="connector70pin" data-label="CN10_33_PA10" x="80.76" y="76.43" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector71pin" data-label="CN10_34_PC4"  x="83.30" y="76.43" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 18 (y = 79.42) -->
+      <rect id="connector72pin" data-label="CN10_35_PA2"  x="80.76" y="78.97" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector73pin" data-label="CN10_36_NC"   x="83.30" y="78.97" width="0.90" height="0.90" class="morpho-pin"/>
+      <!-- Fila 19 (y = 81.96) -->
+      <rect id="connector74pin" data-label="CN10_37_PA3"  x="80.76" y="81.51" width="0.90" height="0.90" class="morpho-pin"/>
+      <rect id="connector75pin" data-label="CN10_38_NC"   x="83.30" y="81.51" width="0.90" height="0.90" class="morpho-pin"/>
+    </g>
+
+    <!-- 3.3 ARDUINO CN6 POWER (izq. sup., 8 pines, x = 27.87 mm) -->
+    <g id="header-cn6-arduino">
+      <rect id="connector76pin" data-label="ARD_NC"    x="27.27" y="45.80" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector77pin" data-label="ARD_IOREF" x="27.27" y="48.34" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector78pin" data-label="ARD_NRST"  x="27.27" y="50.88" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector79pin" data-label="ARD_3V3"   x="27.27" y="53.42" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector80pin" data-label="ARD_5V"    x="27.27" y="55.96" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector81pin" data-label="ARD_GND1"  x="27.27" y="58.50" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector82pin" data-label="ARD_GND2"  x="27.27" y="61.04" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector83pin" data-label="ARD_VIN"   x="27.27" y="63.58" width="1.20" height="1.20" class="ard-socket"/>
+    </g>
+
+    <!-- 3.4 ARDUINO CN8 ANALOG (izq. inf., 6 pines, x = 27.87 mm) -->
+    <g id="header-cn8-arduino">
+      <rect id="connector84pin" data-label="ARD_A0" x="27.27" y="68.66" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector85pin" data-label="ARD_A1" x="27.27" y="71.20" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector86pin" data-label="ARD_A2" x="27.27" y="73.74" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector87pin" data-label="ARD_A3" x="27.27" y="76.28" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector88pin" data-label="ARD_A4" x="27.27" y="78.82" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector89pin" data-label="ARD_A5" x="27.27" y="81.36" width="1.20" height="1.20" class="ard-socket"/>
+    </g>
+
+    <!-- 3.5 ARDUINO CN5 DIGITAL HIGH (der. sup., 10 pines, x = 76.13 mm) -->
+    <g id="header-cn5-arduino">
+      <rect id="connector90pin" data-label="ARD_D15_SCL"  x="75.53" y="36.66" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector91pin" data-label="ARD_D14_SDA"  x="75.53" y="39.20" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector92pin" data-label="ARD_AVDD"     x="75.53" y="41.74" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector93pin" data-label="ARD_GND"      x="75.53" y="44.28" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector94pin" data-label="ARD_D13_SCK"  x="75.53" y="46.82" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector95pin" data-label="ARD_D12_MISO" x="75.53" y="49.36" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector96pin" data-label="ARD_D11_MOSI" x="75.53" y="51.90" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector97pin" data-label="ARD_D10_CS"   x="75.53" y="54.44" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector98pin" data-label="ARD_D9_PWM"   x="75.53" y="56.98" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector99pin" data-label="ARD_D8"       x="75.53" y="59.52" width="1.20" height="1.20" class="ard-socket"/>
+    </g>
+
+    <!-- 3.6 ARDUINO CN9 DIGITAL LOW (der. inf., 8 pines, x = 76.13 mm, brecha 4.06 mm desde D8) -->
+    <g id="header-cn9-arduino">
+      <rect id="connector100pin" data-label="ARD_D7"     x="75.53" y="63.58" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector101pin" data-label="ARD_D6_PWM" x="75.53" y="66.12" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector102pin" data-label="ARD_D5_PWM" x="75.53" y="68.66" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector103pin" data-label="ARD_D4"     x="75.53" y="71.20" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector104pin" data-label="ARD_D3_PWM" x="75.53" y="73.74" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector105pin" data-label="ARD_D2"     x="75.53" y="76.28" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector106pin" data-label="ARD_D1_TX"  x="75.53" y="78.82" width="1.20" height="1.20" class="ard-socket"/>
+      <rect id="connector107pin" data-label="ARD_D0_RX"  x="75.53" y="81.36" width="1.20" height="1.20" class="ard-socket"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Serigrafía interna ST + Cápsulas Morpho externas)  -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- 4.1 Serigrafía azul ST sobre la PCB -->
+    <g id="labels-pcb-silk">
+      <!-- Sección ST-LINK -->
+      <text x="25.47" y="9.10"  class="st-silk-sm" text-anchor="middle">SWD</text>
+      <text x="36.90" y="9.50"  class="st-silk-sm" text-anchor="middle" transform="rotate(-90, 36.90, 9.50)">ST-LINK</text>
+      <text x="42.10" y="9.50"  class="st-silk-sm" text-anchor="middle" transform="rotate(-90, 42.10, 9.50)">NUCLEO</text>
+      <text x="77.00" y="11.40" class="st-silk-sm" text-anchor="middle">LD1</text>
+
+      <!-- Sección Nucleo -->
+      <text x="26.00" y="36.00" class="st-silk">MB1136</text>
+      <text x="26.00" y="37.80" class="st-silk">rev C</text>
+      <text x="39.80" y="31.30" class="st-silk-sm" text-anchor="end">USER</text>
+      <text x="39.80" y="33.50" class="st-silk-sm" text-anchor="end">B1</text>
+      <text x="64.20" y="31.30" class="st-silk-sm" text-anchor="start">RESET</text>
+      <text x="64.20" y="33.50" class="st-silk-sm" text-anchor="start">B2</text>
+      <text x="62.80" y="41.40" class="st-silk-sm" text-anchor="middle">JP5</text>
+      <text x="53.00" y="48.10" class="st-silk-sm" text-anchor="middle">IDD</text>
+      <text x="61.90" y="47.50" class="st-silk-sm" text-anchor="middle">LD2</text>
+      <text x="42.40" y="49.10" class="st-silk-sm" text-anchor="middle">LD3</text>
+      <text x="46.00" y="83.80" class="st-url">www.st.com/stm32nucleo</text>
+
+      <!-- Grabado láser sobre los MCUs -->
+      <text x="51.50" y="17.50" class="mcu-text" style="font-size:0.85px;">STM32</text>
+      <text x="51.50" y="18.70" class="mcu-text" style="font-size:0.85px;">F103CB</text>
+      <text x="50.20" y="61.00" class="mcu-text">STM32</text>
+      <text x="50.20" y="62.60" class="mcu-text">F401RE</text>
+
+      <!-- Etiquetas Arduino Izquierda (CN6 y CN8) -->
+      <g text-anchor="start">
+        <text x="29.80" y="49.45" class="st-silk-sm">IOREF</text>
+        <text x="29.80" y="51.99" class="st-silk-sm">NRST</text>
+        <text x="29.80" y="54.53" class="st-silk-sm">3V3</text>
+        <text x="29.80" y="57.07" class="st-silk-sm">5V</text>
+        <text x="29.80" y="59.61" class="st-silk-sm">GND</text>
+        <text x="29.80" y="62.15" class="st-silk-sm">GND</text>
+        <text x="29.80" y="64.69" class="st-silk-sm">VIN</text>
+
+        <text x="29.80" y="69.77" class="st-silk-sm">A0</text>
+        <text x="29.80" y="72.31" class="st-silk-sm">A1</text>
+        <text x="29.80" y="74.85" class="st-silk-sm">A2</text>
+        <text x="29.80" y="77.39" class="st-silk-sm">A3</text>
+        <text x="29.80" y="79.93" class="st-silk-sm">A4</text>
+        <text x="29.80" y="82.47" class="st-silk-sm">A5</text>
+      </g>
+
+      <!-- Etiquetas Arduino Derecha (CN5 y CN9) -->
+      <g text-anchor="end">
+        <text x="74.10" y="37.77" class="st-silk-sm">SCL/D15</text>
+        <text x="74.10" y="40.31" class="st-silk-sm">SDA/D14</text>
+        <text x="74.10" y="42.85" class="st-silk-sm">AVDD</text>
+        <text x="74.10" y="45.39" class="st-silk-sm">GND</text>
+        <text x="74.10" y="47.93" class="st-silk-sm">SCK/D13</text>
+        <text x="74.10" y="50.47" class="st-silk-sm">MISO/D12</text>
+        <text x="74.10" y="53.01" class="st-silk-sm">MOSI/D11</text>
+        <text x="74.10" y="55.55" class="st-silk-sm">CS/D10</text>
+        <text x="74.10" y="58.09" class="st-silk-sm">PWM/D9</text>
+        <text x="74.10" y="60.63" class="st-silk-sm">D8</text>
+
+        <text x="74.10" y="64.69" class="st-silk-sm">D7</text>
+        <text x="74.10" y="67.23" class="st-silk-sm">PWM/D6</text>
+        <text x="74.10" y="69.77" class="st-silk-sm">PWM/D5</text>
+        <text x="74.10" y="72.31" class="st-silk-sm">D4</text>
+        <text x="74.10" y="74.85" class="st-silk-sm">PWM/D3</text>
+        <text x="74.10" y="77.39" class="st-silk-sm">D2</text>
+        <text x="74.10" y="79.93" class="st-silk-sm">TX/D1</text>
+        <text x="74.10" y="82.47" class="st-silk-sm">RX/D0</text>
+      </g>
+    </g>
+
+    <!-- 4.2 Cápsulas externas MORPHO CN7 (Izquierda: Col Ext x=0.8..7.8, Col Int x=8.4..15.4) -->
+    <g id="labels-morpho-cn7">
+      <text x="4.30"  y="34.20" class="col-head">CN7-O</text>
+      <text x="11.90" y="34.20" class="col-head">CN7-E</text>
+
+      <!-- Columna Externa (Impares: 1,3..37) -->
+      <rect x="0.80" y="35.14" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="36.74" class="badge-text">PC10</text>
+      <rect x="0.80" y="37.68" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="39.28" class="badge-text">PC12</text>
+      <rect x="0.80" y="40.22" width="7.00" height="2.20" rx="0.35" fill="#B91C1C"/><text x="4.30" y="41.82" class="badge-text">VDD</text>
+      <rect x="0.80" y="42.76" width="7.00" height="2.20" rx="0.35" fill="#B45309"/><text x="4.30" y="44.36" class="badge-text">BOOT0</text>
+      <rect x="0.80" y="45.30" width="7.00" height="2.20" rx="0.35" fill="#64748B"/><text x="4.30" y="46.90" class="badge-text">NC</text>
+      <rect x="0.80" y="47.84" width="7.00" height="2.20" rx="0.35" fill="#64748B"/><text x="4.30" y="49.44" class="badge-text">NC</text>
+      <rect x="0.80" y="50.38" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="51.98" class="badge-text">PA13</text>
+      <rect x="0.80" y="52.92" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="54.52" class="badge-text">PA14</text>
+      <rect x="0.80" y="55.46" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="57.06" class="badge-text">PA15</text>
+      <rect x="0.80" y="58.00" width="7.00" height="2.20" rx="0.35" fill="#0F172A"/><text x="4.30" y="59.60" class="badge-text">GND</text>
+      <rect x="0.80" y="60.54" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="62.14" class="badge-text">PB7</text>
+      <rect x="0.80" y="63.08" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="64.68" class="badge-text">PC13</text>
+      <rect x="0.80" y="65.62" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="67.22" class="badge-text">PC14</text>
+      <rect x="0.80" y="68.16" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="69.76" class="badge-text">PC15</text>
+      <rect x="0.80" y="70.70" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="72.30" class="badge-text">PH0</text>
+      <rect x="0.80" y="73.24" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="74.84" class="badge-text">PH1</text>
+      <rect x="0.80" y="75.78" width="7.00" height="2.20" rx="0.35" fill="#B91C1C"/><text x="4.30" y="77.38" class="badge-text">VBAT</text>
+      <rect x="0.80" y="78.32" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="79.92" class="badge-text">PC2</text>
+      <rect x="0.80" y="80.86" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="4.30" y="82.46" class="badge-text">PC3</text>
+
+      <!-- Columna Interna (Pares: 2,4..38) -->
+      <rect x="8.40" y="35.14" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="11.90" y="36.74" class="badge-text">PC11</text>
+      <rect x="8.40" y="37.68" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="11.90" y="39.28" class="badge-text">PD2</text>
+      <rect x="8.40" y="40.22" width="7.00" height="2.20" rx="0.35" fill="#B91C1C"/><text x="11.90" y="41.82" class="badge-text">E5V</text>
+      <rect x="8.40" y="42.76" width="7.00" height="2.20" rx="0.35" fill="#0F172A"/><text x="11.90" y="44.36" class="badge-text">GND</text>
+      <rect x="8.40" y="45.30" width="7.00" height="2.20" rx="0.35" fill="#64748B"/><text x="11.90" y="46.90" class="badge-text">NC</text>
+      <rect x="8.40" y="47.84" width="7.00" height="2.20" rx="0.35" fill="#475569"/><text x="11.90" y="49.44" class="badge-text">IOREF</text>
+      <rect x="8.40" y="50.38" width="7.00" height="2.20" rx="0.35" fill="#475569"/><text x="11.90" y="51.98" class="badge-text">NRST</text>
+      <rect x="8.40" y="52.92" width="7.00" height="2.20" rx="0.35" fill="#B45309"/><text x="11.90" y="54.52" class="badge-text">3V3</text>
+      <rect x="8.40" y="55.46" width="7.00" height="2.20" rx="0.35" fill="#B91C1C"/><text x="11.90" y="57.06" class="badge-text">5V</text>
+      <rect x="8.40" y="58.00" width="7.00" height="2.20" rx="0.35" fill="#0F172A"/><text x="11.90" y="59.60" class="badge-text">GND</text>
+      <rect x="8.40" y="60.54" width="7.00" height="2.20" rx="0.35" fill="#0F172A"/><text x="11.90" y="62.14" class="badge-text">GND</text>
+      <rect x="8.40" y="63.08" width="7.00" height="2.20" rx="0.35" fill="#B91C1C"/><text x="11.90" y="64.68" class="badge-text">VIN</text>
+      <rect x="8.40" y="65.62" width="7.00" height="2.20" rx="0.35" fill="#64748B"/><text x="11.90" y="67.22" class="badge-text">NC</text>
+      <rect x="8.40" y="68.16" width="7.00" height="2.20" rx="0.35" fill="#D97706"/><text x="11.90" y="69.76" class="badge-text">PA0</text>
+      <rect x="8.40" y="70.70" width="7.00" height="2.20" rx="0.35" fill="#D97706"/><text x="11.90" y="72.30" class="badge-text">PA1</text>
+      <rect x="8.40" y="73.24" width="7.00" height="2.20" rx="0.35" fill="#D97706"/><text x="11.90" y="74.84" class="badge-text">PA4</text>
+      <rect x="8.40" y="75.78" width="7.00" height="2.20" rx="0.35" fill="#D97706"/><text x="11.90" y="77.38" class="badge-text">PB0</text>
+      <rect x="8.40" y="78.32" width="7.00" height="2.20" rx="0.35" fill="#D97706"/><text x="11.90" y="79.92" class="badge-text">PC1</text>
+      <rect x="8.40" y="80.86" width="7.00" height="2.20" rx="0.35" fill="#D97706"/><text x="11.90" y="82.46" class="badge-text">PC0</text>
+    </g>
+
+    <!-- 4.3 Cápsulas externas MORPHO CN10 (Derecha: Col Int x=88.6..95.6, Col Ext x=96.2..103.2) -->
+    <g id="labels-morpho-cn10">
+      <text x="92.10" y="34.20" class="col-head">CN10-O</text>
+      <text x="99.70" y="34.20" class="col-head">CN10-E</text>
+
+      <!-- Columna Interna (Impares: 1,3..37) -->
+      <rect x="88.60" y="35.14" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="92.10" y="36.74" class="badge-text">PC9</text>
+      <rect x="88.60" y="37.68" width="7.00" height="2.20" rx="0.35" fill="#15803D"/><text x="92.10" y="39.28" class="badge-text">PB8</text>
+      <rect x="88.60" y="40.22" width="7.00" height="2.20" rx="0.35" fill="#15803D"/><text x="92.10" y="41.82" class="badge-text">PB9</text>
+      <rect x="88.60" y="42.76" width="7.00" height="2.20" rx="0.35" fill="#B91C1C"/><text x="92.10" y="44.36" class="badge-text">AVDD</text>
+      <rect x="88.60" y="45.30" width="7.00" height="2.20" rx="0.35" fill="#0F172A"/><text x="92.10" y="46.90" class="badge-text">GND</text>
+      <rect x="88.60" y="47.84" width="7.00" height="2.20" rx="0.35" fill="#6D28D9"/><text x="92.10" y="49.44" class="badge-text">PA5</text>
+      <rect x="88.60" y="50.38" width="7.00" height="2.20" rx="0.35" fill="#6D28D9"/><text x="92.10" y="51.98" class="badge-text">PA6</text>
+      <rect x="88.60" y="52.92" width="7.00" height="2.20" rx="0.35" fill="#6D28D9"/><text x="92.10" y="54.52" class="badge-text">PA7</text>
+      <rect x="88.60" y="55.46" width="7.00" height="2.20" rx="0.35" fill="#6D28D9"/><text x="92.10" y="57.06" class="badge-text">PB6</text>
+      <rect x="88.60" y="58.00" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="92.10" y="59.60" class="badge-text">PC7</text>
+      <rect x="88.60" y="60.54" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="92.10" y="62.14" class="badge-text">PA9</text>
+      <rect x="88.60" y="63.08" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="92.10" y="64.68" class="badge-text">PA8</text>
+      <rect x="88.60" y="65.62" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="92.10" y="67.22" class="badge-text">PB10</text>
+      <rect x="88.60" y="68.16" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="92.10" y="69.76" class="badge-text">PB4</text>
+      <rect x="88.60" y="70.70" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="92.10" y="72.30" class="badge-text">PB5</text>
+      <rect x="88.60" y="73.24" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="92.10" y="74.84" class="badge-text">PB3</text>
+      <rect x="88.60" y="75.78" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="92.10" y="77.38" class="badge-text">PA10</text>
+      <rect x="88.60" y="78.32" width="7.00" height="2.20" rx="0.35" fill="#0F766E"/><text x="92.10" y="79.92" class="badge-text">PA2</text>
+      <rect x="88.60" y="80.86" width="7.00" height="2.20" rx="0.35" fill="#0F766E"/><text x="92.10" y="82.46" class="badge-text">PA3</text>
+
+      <!-- Columna Externa (Pares: 2,4..38) -->
+      <rect x="96.20" y="35.14" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="36.74" class="badge-text">PC8</text>
+      <rect x="96.20" y="37.68" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="39.28" class="badge-text">PC6</text>
+      <rect x="96.20" y="40.22" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="41.82" class="badge-text">PC5</text>
+      <rect x="96.20" y="42.76" width="7.00" height="2.20" rx="0.35" fill="#B91C1C"/><text x="99.70" y="44.36" class="badge-text">U5V</text>
+      <rect x="96.20" y="45.30" width="7.00" height="2.20" rx="0.35" fill="#64748B"/><text x="99.70" y="46.90" class="badge-text">NC</text>
+      <rect x="96.20" y="47.84" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="49.44" class="badge-text">PA12</text>
+      <rect x="96.20" y="50.38" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="51.98" class="badge-text">PA11</text>
+      <rect x="96.20" y="52.92" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="54.52" class="badge-text">PB12</text>
+      <rect x="96.20" y="55.46" width="7.00" height="2.20" rx="0.35" fill="#64748B"/><text x="99.70" y="57.06" class="badge-text">NC</text>
+      <rect x="96.20" y="58.00" width="7.00" height="2.20" rx="0.35" fill="#0F172A"/><text x="99.70" y="59.60" class="badge-text">GND</text>
+      <rect x="96.20" y="60.54" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="62.14" class="badge-text">PB2</text>
+      <rect x="96.20" y="63.08" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="64.68" class="badge-text">PB1</text>
+      <rect x="96.20" y="65.62" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="67.22" class="badge-text">PB15</text>
+      <rect x="96.20" y="68.16" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="69.76" class="badge-text">PB14</text>
+      <rect x="96.20" y="70.70" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="72.30" class="badge-text">PB13</text>
+      <rect x="96.20" y="73.24" width="7.00" height="2.20" rx="0.35" fill="#0F172A"/><text x="99.70" y="74.84" class="badge-text">AGND</text>
+      <rect x="96.20" y="75.78" width="7.00" height="2.20" rx="0.35" fill="#334155"/><text x="99.70" y="77.38" class="badge-text">PC4</text>
+      <rect x="96.20" y="78.32" width="7.00" height="2.20" rx="0.35" fill="#64748B"/><text x="99.70" y="79.92" class="badge-text">NC</text>
+      <rect x="96.20" y="80.86" width="7.00" height="2.20" rx="0.35" fill="#64748B"/><text x="99.70" y="82.46" class="badge-text">NC</text>
+    </g>
+
+  </g>
+
+</svg>

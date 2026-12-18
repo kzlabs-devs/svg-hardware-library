@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: WeAct Studio USB2UART (CH343P, 6 Mbps Max.)
+  Vista: Superior (Top) con cabezal 2x5 desplegado para cablear ambas caras en 2D
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones PCB reales: 26.06 mm x 12.70 mm (exactamente 5 x 2.54 mm de alto)
+  Mapeo exacto de pines (verificado frente/dorso):
+    - Fila TOP (columna interna, x = 31.45 mm): TX, RX, GND, 3V3, 5V
+    - Fila BOT (columna externa, x = 33.99 mm): DTR, RTS, 3V3, VIO, 5V
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB burdeos/púrpura WeAct y marcas base
+    2. layer-componentes : USB-C, IC CH343P (QFN-16), LDO, fusible PTC, diodo SOD-323, LEDs y bloque del header
+    3. layer-pines       : 10 pines (2x5) en grilla exacta 2.54 mm (connector0pin - connector9pin)
+    4. layer-etiquetas   : Serigrafía TOP en PCB + cápsulas de alto contraste para fila BOT
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="43.5mm"
+     height="16.5mm"
+     viewBox="0 0 43.5 16.5"
+     version="1.1">
+
+  <title>WeAct Studio USB2UART CH343P (2x5)</title>
+
+  <defs>
+    <!-- Gradiente metálico para el conector USB Type-C -->
+    <linearGradient id="usbc-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9DFE6"/>
+      <stop offset="22%" stop-color="#F6F8FA"/>
+      <stop offset="52%" stop-color="#C4CDD6"/>
+      <stop offset="85%" stop-color="#96A1AD"/>
+      <stop offset="100%" stop-color="#CFD6DE"/>
+    </linearGradient>
+
+    <!-- Gradiente para el encapsulado del IC CH343P (QFN-16) -->
+    <linearGradient id="ic-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#353940"/>
+      <stop offset="100%" stop-color="#191C20"/>
+    </linearGradient>
+
+    <!-- Gradiente dorado para los nodos del cabezal 2x5 -->
+    <linearGradient id="gold-pin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5DC82"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A6821C"/>
+    </linearGradient>
+
+    <!-- Estilos globales de texto y pads -->
+    <style>
+      .pin-label {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.25px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .pin-label-bot {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.18px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .col-header {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 0.92px;
+        font-weight: 800;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .board-title {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.22px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .comp-label {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.10px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .ic-label {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 0.62px;
+        font-weight: 600;
+        fill: #AEB6BF;
+        text-anchor: middle;
+      }
+      .smd-pad {
+        fill: #EFE3B8;
+        stroke: #C9B26B;
+        stroke-width: 0.08;
+      }
+      .pin-node {
+        fill: url(#gold-pin);
+        stroke: #8A6914;
+        stroke-width: 0.12;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB (26.06 mm x 12.70 mm, origen en x = 1.50, y = 2.40)       -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno de PCB burdeos/púrpura oscuro (esquinas izquierdas r = 1.60 mm) -->
+    <path id="pcb-outline"
+          d="M 3.10,2.40
+             L 27.56,2.40
+             L 27.56,15.10
+             L 3.10,15.10
+             A 1.60,1.60 0 0 1 1.50,13.50
+             L 1.50,4.00
+             A 1.60,1.60 0 0 1 3.10,2.40 Z"
+          fill="#632647"
+          stroke="#42162E"
+          stroke-width="0.22"/>
+
+    <!-- Marcas de serigrafía en las esquinas del CH343P y punto Pin 1 -->
+    <g stroke="#FFFFFF" stroke-width="0.18" fill="none">
+      <polyline points="11.65,7.85 11.65,6.95 12.55,6.95"/>
+      <polyline points="14.25,6.95 15.15,6.95 15.15,7.85"/>
+      <polyline points="11.65,9.65 11.65,10.55 12.55,10.55"/>
+      <polyline points="14.25,10.55 15.15,10.55 15.15,9.65"/>
+    </g>
+    <circle cx="15.35" cy="6.80" r="0.22" fill="#FFFFFF"/>
+
+    <!-- Recuadro de serigrafía destacado para la etiqueta RX -->
+    <rect x="21.25" y="5.18" width="1.62" height="2.06" rx="0.10"
+          fill="none" stroke="#FFFFFF" stroke-width="0.18"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES                                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Conector USB Type-C (lado izquierdo, centrado en y = 8.75 mm) -->
+    <g id="comp-usbc">
+      <!-- Pads de anclaje visibles del blindaje USB-C -->
+      <rect x="3.20" y="3.75"  width="1.80" height="0.70" rx="0.30" fill="#EFE3B8"/>
+      <rect x="6.95" y="3.75"  width="1.80" height="0.70" rx="0.30" fill="#EFE3B8"/>
+      <rect x="3.20" y="13.05" width="1.80" height="0.70" rx="0.30" fill="#EFE3B8"/>
+      <rect x="6.95" y="13.05" width="1.80" height="0.70" rx="0.30" fill="#EFE3B8"/>
+
+      <!-- Pines SMD traseros del USB-C -->
+      <g fill="#D4AF37">
+        <rect x="8.20" y="5.15"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="5.77"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="6.39"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="7.01"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="7.63"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="8.25"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="8.87"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="9.49"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="10.11" width="0.95" height="0.30"/>
+        <rect x="8.20" y="10.73" width="0.95" height="0.30"/>
+        <rect x="8.20" y="11.35" width="0.95" height="0.30"/>
+        <rect x="8.20" y="11.97" width="0.95" height="0.30"/>
+      </g>
+
+      <!-- Carcasa metálica principal (7.50 x 8.94 mm) -->
+      <rect x="0.70" y="4.28" width="7.50" height="8.94" rx="0.38"
+            fill="url(#usbc-metal)" stroke="#68737E" stroke-width="0.18"/>
+      <!-- Muescas laterales del blindaje -->
+      <rect x="7.10" y="5.75"  width="1.10" height="1.10" rx="0.15" fill="#4B525A"/>
+      <rect x="7.10" y="10.65" width="1.10" height="1.10" rx="0.15" fill="#4B525A"/>
+    </g>
+
+    <!-- 2.2 Chip puente USB-UART CH343P (QFN-16, 3.0 x 3.0 mm) -->
+    <g id="comp-ch343p" transform="translate(13.40, 8.75)">
+      <!-- Pads laterales (4 por lado) -->
+      <g fill="#EFE3B8">
+        <!-- Arriba -->
+        <rect x="-0.87" y="-1.70" width="0.24" height="0.28"/>
+        <rect x="-0.37" y="-1.70" width="0.24" height="0.28"/>
+        <rect x="0.13"  y="-1.70" width="0.24" height="0.28"/>
+        <rect x="0.63"  y="-1.70" width="0.24" height="0.28"/>
+        <!-- Abajo -->
+        <rect x="-0.87" y="1.42" width="0.24" height="0.28"/>
+        <rect x="-0.37" y="1.42" width="0.24" height="0.28"/>
+        <rect x="0.13"  y="1.42" width="0.24" height="0.28"/>
+        <rect x="0.63"  y="1.42" width="0.24" height="0.28"/>
+        <!-- Izquierda -->
+        <rect x="-1.70" y="-0.87" width="0.28" height="0.24"/>
+        <rect x="-1.70" y="-0.37" width="0.28" height="0.24"/>
+        <rect x="-1.70" y="0.13"  width="0.28" height="0.24"/>
+        <rect x="-1.70" y="0.63"  width="0.28" height="0.24"/>
+        <!-- Derecha -->
+        <rect x="1.42" y="-0.87" width="0.28" height="0.24"/>
+        <rect x="1.42" y="-0.37" width="0.28" height="0.24"/>
+        <rect x="1.42" y="0.13"  width="0.28" height="0.24"/>
+        <rect x="1.42" y="0.63"  width="0.28" height="0.24"/>
+      </g>
+      <!-- Encapsulado QFN-16 -->
+      <rect x="-1.50" y="-1.50" width="3.00" height="3.00" rx="0.16"
+            fill="url(#ic-body)" stroke="#111316" stroke-width="0.14"/>
+      <!-- Marca Pin 1 en esquina superior derecha -->
+      <circle cx="0.98" cy="-0.98" r="0.24" fill="#FFFFFF"/>
+    </g>
+
+    <!-- 2.3 LEDs indicadores SMD (TX, RX y READY) -->
+    <g id="comp-leds">
+      <!-- LED TX -->
+      <g id="comp-led-tx" transform="translate(14.70, 4.70)">
+        <rect x="0.00" y="0.00" width="1.55" height="0.72" rx="0.08" fill="#F0EDE4"/>
+        <rect x="0.38" y="0.08" width="0.79" height="0.56" rx="0.06" fill="#DC2626"/>
+      </g>
+      <!-- LED RX -->
+      <g id="comp-led-rx" transform="translate(14.70, 6.05)">
+        <rect x="0.00" y="0.00" width="1.55" height="0.72" rx="0.08" fill="#F0EDE4"/>
+        <rect x="0.38" y="0.08" width="0.79" height="0.56" rx="0.06" fill="#DC2626"/>
+      </g>
+      <!-- LED READY -->
+      <g id="comp-led-ready" transform="translate(11.30, 13.05)">
+        <rect x="0.00" y="0.00" width="1.55" height="0.72" rx="0.08" fill="#F0EDE4"/>
+        <rect x="0.38" y="0.08" width="0.79" height="0.56" rx="0.06" fill="#22C55E"/>
+      </g>
+    </g>
+
+    <!-- 2.4 Fusible rearmable PTC (protección USB) -->
+    <g id="comp-fuse" transform="translate(10.00, 11.35)">
+      <rect x="0.00" y="0.00" width="2.75" height="1.25" rx="0.12"
+            fill="#F4F1EA" stroke="#B8B2A6" stroke-width="0.10"/>
+      <rect x="0.80" y="0.12" width="1.15" height="1.01" fill="#D4D8DC"/>
+    </g>
+
+    <!-- 2.5 Regulador LDO 3.3V (SOT-23-3) -->
+    <g id="comp-ldo" transform="translate(16.15, 10.85)">
+      <rect x="-0.85" y="1.15" width="0.90" height="0.60" fill="#EFE3B8"/>
+      <rect x="1.80"  y="0.28" width="0.90" height="0.60" fill="#EFE3B8"/>
+      <rect x="1.80"  y="2.02" width="0.90" height="0.60" fill="#EFE3B8"/>
+      <rect x="0.00"  y="0.00" width="1.85" height="2.90" rx="0.15"
+            fill="#24272C" stroke="#121417" stroke-width="0.12"/>
+    </g>
+
+    <!-- 2.6 Diodo Schottky de protección (SOD-323) -->
+    <g id="comp-diode" transform="translate(19.65, 10.65)">
+      <rect x="0.25" y="-0.45" width="0.80" height="0.55" fill="#EFE3B8"/>
+      <rect x="0.25" y="1.95"  width="0.80" height="0.55" fill="#EFE3B8"/>
+      <rect x="0.00" y="0.00"  width="1.30" height="2.05" rx="0.12"
+            fill="#2A2E34" stroke="#FFFFFF" stroke-width="0.12"/>
+      <!-- Banda de cátodo -->
+      <rect x="0.10" y="1.45" width="1.10" height="0.32" fill="#D4D8DC"/>
+    </g>
+
+    <!-- 2.7 Base plástica del cabezal doble 2x5 (borde derecho) -->
+    <g id="comp-header-shroud">
+      <rect x="27.56" y="2.40" width="2.44" height="12.70" rx="0.12"
+            fill="#141517" stroke="#2D3035" stroke-width="0.12"/>
+      <!-- Marco punteado que agrupa el bloque 2x5 desplegado para cableado -->
+      <rect x="30.20" y="2.40" width="5.24" height="12.70" rx="0.30"
+            fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="0.18" stroke-dasharray="0.5,0.3"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES 2x5 DESPLEGADOS (Grilla exacta 2.54 mm x 2.54 mm)       -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- Pads SMD visibles en la PCB (cara superior) -->
+    <g id="pcb-edge-pads">
+      <rect x="23.85" y="2.97"  width="3.50" height="1.40" rx="0.32" class="smd-pad"/>
+      <rect x="23.85" y="5.51"  width="3.50" height="1.40" rx="0.32" class="smd-pad"/>
+      <rect x="23.85" y="8.05"  width="3.50" height="1.40" rx="0.32" class="smd-pad"/>
+      <rect x="23.85" y="10.59" width="3.50" height="1.40" rx="0.32" class="smd-pad"/>
+      <rect x="23.85" y="13.13" width="3.50" height="1.40" rx="0.32" class="smd-pad"/>
+    </g>
+
+    <!-- COLUMNA INTERNA = FILA SUPERIOR / TOP (x = 31.45 mm, paso 2.54 mm) -->
+    <g id="header-top-row">
+      <g id="connector0pin" data-label="TX">
+        <rect x="30.83" y="3.05" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="31.45" cy="3.67" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector1pin" data-label="RX">
+        <rect x="30.83" y="5.59" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="31.45" cy="6.21" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector2pin" data-label="GND">
+        <rect x="30.83" y="8.13" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="31.45" cy="8.75" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector3pin" data-label="3V3">
+        <rect x="30.83" y="10.67" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="31.45" cy="11.29" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector4pin" data-label="5V">
+        <rect x="30.83" y="13.21" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="31.45" cy="13.83" r="0.26" fill="#785A10"/>
+      </g>
+    </g>
+
+    <!-- COLUMNA EXTERNA = FILA INFERIOR / BOT (x = 33.99 mm, paso 2.54 mm) -->
+    <g id="header-bottom-row">
+      <g id="connector5pin" data-label="DTR">
+        <rect x="33.37" y="3.05" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="33.99" cy="3.67" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector6pin" data-label="RTS">
+        <rect x="33.37" y="5.59" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="33.99" cy="6.21" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector7pin" data-label="3V3_BOT">
+        <rect x="33.37" y="8.13" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="33.99" cy="8.75" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector8pin" data-label="VIO">
+        <rect x="33.37" y="10.67" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="33.99" cy="11.29" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector9pin" data-label="5V_BOT">
+        <rect x="33.37" y="13.21" width="1.24" height="1.24" rx="0.15" class="pin-node"/>
+        <circle cx="33.99" cy="13.83" r="0.26" fill="#785A10"/>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Serigrafía TOP + Cápsulas legibles fila BOT)       -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- Encabezados de columna TOP / BOT -->
+    <text x="31.45" y="1.85" class="col-header">TOP</text>
+    <text x="33.99" y="1.85" class="col-header">BOT</text>
+
+    <!-- Etiquetas Fila TOP (sobre la PCB burdeos, rotadas -90° junto a los pads) -->
+    <g id="labels-top-row">
+      <text x="22.52" y="3.67"  class="pin-label" transform="rotate(-90, 22.52, 3.67)">TX</text>
+      <text x="22.52" y="6.21"  class="pin-label" transform="rotate(-90, 22.52, 6.21)">RX</text>
+      <text x="22.52" y="8.75"  class="pin-label" transform="rotate(-90, 22.52, 8.75)">GND</text>
+      <text x="22.52" y="11.29" class="pin-label" transform="rotate(-90, 22.52, 11.29)">3V3</text>
+      <text x="22.52" y="13.83" class="pin-label" transform="rotate(-90, 22.52, 13.83)">5V</text>
+    </g>
+
+    <!-- Etiquetas Fila BOT (cápsulas de alto contraste al costado derecho) -->
+    <g id="labels-bottom-row">
+      <!-- DTR -->
+      <rect x="36.05" y="2.77" width="6.20" height="1.80" rx="0.35" fill="#1E293B"/>
+      <text x="39.15" y="4.08" class="pin-label-bot">DTR</text>
+      <!-- RTS -->
+      <rect x="36.05" y="5.31" width="6.20" height="1.80" rx="0.35" fill="#1E293B"/>
+      <text x="39.15" y="6.62" class="pin-label-bot">RTS</text>
+      <!-- 3V3 (TTL selector) -->
+      <rect x="36.05" y="7.85" width="6.20" height="1.80" rx="0.35" fill="#B45309"/>
+      <text x="39.15" y="9.16" class="pin-label-bot">3V3</text>
+      <!-- VIO (Nivel lógico común) -->
+      <rect x="36.05" y="10.39" width="6.20" height="1.80" rx="0.35" fill="#0F766E"/>
+      <text x="39.15" y="11.70" class="pin-label-bot">VIO</text>
+      <!-- 5V (TTL selector) -->
+      <rect x="36.05" y="12.93" width="6.20" height="1.80" rx="0.35" fill="#B91C1C"/>
+      <text x="39.15" y="14.24" class="pin-label-bot">5V</text>
+    </g>
+
+    <!-- Etiquetas de estado y nombre de la placa -->
+    <g id="labels-board">
+      <text x="17.85" y="4.15"  class="board-title">USB2UART</text>
+      <text x="12.90" y="4.15"  class="comp-label">TX &gt;</text>
+      <text x="12.90" y="5.45"  class="comp-label">RX &lt;</text>
+      <text x="12.75" y="14.68" class="comp-label">READY</text>
+      <!-- Grabado láser sobre el CH343P -->
+      <text x="13.40" y="9.00"  class="ic-label">CH343P</text>
+    </g>
+
+  </g>
+
+</svg>

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: WeAct Studio Mini Debugger (DAPLink / STLink V2 - STM32F103CBT6)
+  Vista: Superior (Top) con salida dual cableable (SWD 2.54 mm + SH1.0 10 pines)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar SWD: 2.54 mm / 0.1")
+  Dimensiones PCB reales: 36.60 mm x 13.50 mm
+  Conectores y mapeo verificado (arriba a abajo):
+    - Header SWD 4 pines (2.54 mm, pads pasantes): GND, CLK, DIO, 3V3 (connector0pin - connector3pin)
+    - Conector SH1.0 10 pines (SWD + UART): 3V3, SWDIO, SWCLK, GND, SWO, NRST, TXD, RXD, GND, 5V (connector4pin - connector13pin)
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB burdeos WeAct (36.60 x 13.50 mm) y marcas de polaridad
+    2. layer-componentes : USB-C, MCU STM32F103CBT6 (LQFP-48), cristal 8 MHz, LDOs, fusible, diodos, LEDs y conector SH1.0
+    3. layer-pines       : 4 pads SWD en grilla 2.54 mm + 10 nodos SH1.0 con IDs compatibles con Fritzing
+    4. layer-etiquetas   : Cápsulas codificadas por color para SWD y SH1.0, más grabado del MCU
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="57mm"
+     height="19.5mm"
+     viewBox="0 0 57 19.5"
+     version="1.1">
+
+  <title>WeAct Studio Mini Debugger (STLink V2 / DAPLink)</title>
+
+  <defs>
+    <!-- Gradiente metálico para el conector USB Type-C -->
+    <linearGradient id="usbc-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9DFE6"/>
+      <stop offset="22%" stop-color="#F6F8FA"/>
+      <stop offset="52%" stop-color="#C4CDD6"/>
+      <stop offset="85%" stop-color="#96A1AD"/>
+      <stop offset="100%" stop-color="#CFD6DE"/>
+    </linearGradient>
+
+    <!-- Gradiente para el encapsulado del MCU LQFP-48 -->
+    <linearGradient id="ic-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#353940"/>
+      <stop offset="100%" stop-color="#191C20"/>
+    </linearGradient>
+
+    <!-- Gradiente dorado para nodos de conexión -->
+    <linearGradient id="gold-pin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5DC82"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A6821C"/>
+    </linearGradient>
+
+    <!-- Estilos globales de serigrafía, pads y cápsulas -->
+    <style>
+      .badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.08px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .col-header {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 0.92px;
+        font-weight: 800;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .mcu-label {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 0.92px;
+        font-weight: 700;
+        fill: #AEB6BF;
+        text-anchor: middle;
+      }
+      .silk-mark {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.15px;
+        font-weight: 800;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .pad-gold {
+        fill: #D4AF37;
+        stroke: #B59124;
+        stroke-width: 0.08;
+      }
+      .pad-hole {
+        fill: #42162E;
+      }
+      .sh-node {
+        fill: url(#gold-pin);
+        stroke: #8A6914;
+        stroke-width: 0.10;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB (36.60 mm x 13.50 mm, origen en x = 1.50, y = 3.00)       -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno PCB burdeos WeAct (esquinas izquierdas r = 2.10 mm, derechas rectas) -->
+    <path id="pcb-outline"
+          d="M 3.60,3.00
+             L 38.10,3.00
+             L 38.10,16.50
+             L 3.60,16.50
+             A 2.10,2.10 0 0 1 1.50,14.40
+             L 1.50,5.10
+             A 2.10,2.10 0 0 1 3.60,3.00 Z"
+          fill="#632647"
+          stroke="#42162E"
+          stroke-width="0.22"/>
+
+    <!-- Marcas de referencia Pin 1 del MCU y Pin 1 (5V) del conector SH1.0 -->
+    <circle cx="17.85" cy="5.75" r="0.26" fill="#FFFFFF"/>
+    <circle cx="30.65" cy="15.30" r="0.30" fill="#FFFFFF"/>
+
+    <!-- Guías sutiles de agrupación en la zona derecha de etiquetas -->
+    <rect x="38.80" y="2.00" width="6.90" height="15.50" rx="0.35"
+          fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="0.16" stroke-dasharray="0.5,0.3"/>
+    <rect x="46.40" y="2.00" width="9.80" height="16.40" rx="0.35"
+          fill="#F8FAFC" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="0.16" stroke-dasharray="0.5,0.3"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES                                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Conector USB Type-C (lado izquierdo, centrado en y = 9.75 mm) -->
+    <g id="comp-usbc">
+      <!-- Pads de anclaje visibles del blindaje USB-C -->
+      <rect x="3.20" y="4.75"  width="1.80" height="0.72" rx="0.30" fill="#EFE3B8"/>
+      <rect x="6.95" y="4.75"  width="1.80" height="0.72" rx="0.30" fill="#EFE3B8"/>
+      <rect x="3.20" y="14.03" width="1.80" height="0.72" rx="0.30" fill="#EFE3B8"/>
+      <rect x="6.95" y="14.03" width="1.80" height="0.72" rx="0.30" fill="#EFE3B8"/>
+
+      <!-- Pines SMD traseros del USB-C -->
+      <g fill="#D4AF37">
+        <rect x="8.20" y="6.15"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="6.77"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="7.39"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="8.01"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="8.63"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="9.25"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="9.87"  width="0.95" height="0.30"/>
+        <rect x="8.20" y="10.49" width="0.95" height="0.30"/>
+        <rect x="8.20" y="11.11" width="0.95" height="0.30"/>
+        <rect x="8.20" y="11.73" width="0.95" height="0.30"/>
+        <rect x="8.20" y="12.35" width="0.95" height="0.30"/>
+        <rect x="8.20" y="12.97" width="0.95" height="0.30"/>
+      </g>
+
+      <!-- Carcasa metálica principal (7.50 x 8.94 mm) -->
+      <rect x="0.70" y="5.28" width="7.50" height="8.94" rx="0.38"
+            fill="url(#usbc-metal)" stroke="#68737E" stroke-width="0.18"/>
+      <!-- Muescas laterales del blindaje -->
+      <rect x="7.10" y="6.75"  width="1.10" height="1.10" rx="0.15" fill="#4B525A"/>
+      <rect x="7.10" y="11.65" width="1.10" height="1.10" rx="0.15" fill="#4B525A"/>
+    </g>
+
+    <!-- 2.2 Etapa de alimentación y reloj (LDOs, cristal 8 MHz, fusible PTC, diodos) -->
+    <g id="comp-power-clock">
+      <!-- LDO superior (SOT-23) -->
+      <rect x="9.75" y="4.95" width="2.55" height="1.55" rx="0.14" fill="#24272C" stroke="#111316" stroke-width="0.12"/>
+      <!-- Cristal 8 MHz (3225 SMD) -->
+      <rect x="13.20" y="7.15" width="2.45" height="3.10" rx="0.35" fill="#D4D2CC" stroke="#8C8980" stroke-width="0.16"/>
+      <!-- Fusible PTC vertical -->
+      <rect x="11.75" y="11.10" width="1.20" height="2.65" rx="0.12" fill="#F4F1EA" stroke="#B8B2A6" stroke-width="0.10"/>
+      <!-- Diodo SOD-323 inferior izquierdo -->
+      <rect x="9.95" y="14.25" width="1.95" height="1.25" rx="0.12" fill="#2A2E34" stroke="#FFFFFF" stroke-width="0.10"/>
+      <!-- LDO / Transistor inferior -->
+      <rect x="13.15" y="13.40" width="2.55" height="1.55" rx="0.14" fill="#24272C" stroke="#111316" stroke-width="0.12"/>
+      <!-- Diodo SOD-323 superior derecho (protección 5V) -->
+      <rect x="28.60" y="3.85" width="1.30" height="2.00" rx="0.12" fill="#2A2E34" stroke="#FFFFFF" stroke-width="0.10"/>
+    </g>
+
+    <!-- 2.3 Microcontrolador U2 (STM32F103CBT6 / APM32F103CBT6, LQFP-48, 7.0 x 7.0 mm) -->
+    <g id="comp-mcu" transform="translate(22.25, 9.75)">
+      <!-- Pines metálicos (12 por lado) -->
+      <g fill="#D8E0E8" stroke="#94A3B8" stroke-width="0.04">
+        <!-- Arriba -->
+        <rect x="-2.87" y="-4.55" width="0.24" height="1.10"/>
+        <rect x="-2.37" y="-4.55" width="0.24" height="1.10"/>
+        <rect x="-1.87" y="-4.55" width="0.24" height="1.10"/>
+        <rect x="-1.37" y="-4.55" width="0.24" height="1.10"/>
+        <rect x="-0.87" y="-4.55" width="0.24" height="1.10"/>
+        <rect x="-0.37" y="-4.55" width="0.24" height="1.10"/>
+        <rect x="0.13"  y="-4.55" width="0.24" height="1.10"/>
+        <rect x="0.63"  y="-4.55" width="0.24" height="1.10"/>
+        <rect x="1.13"  y="-4.55" width="0.24" height="1.10"/>
+        <rect x="1.63"  y="-4.55" width="0.24" height="1.10"/>
+        <rect x="2.13"  y="-4.55" width="0.24" height="1.10"/>
+        <rect x="2.63"  y="-4.55" width="0.24" height="1.10"/>
+        <!-- Abajo -->
+        <rect x="-2.87" y="3.45" width="0.24" height="1.10"/>
+        <rect x="-2.37" y="3.45" width="0.24" height="1.10"/>
+        <rect x="-1.87" y="3.45" width="0.24" height="1.10"/>
+        <rect x="-1.37" y="3.45" width="0.24" height="1.10"/>
+        <rect x="-0.87" y="3.45" width="0.24" height="1.10"/>
+        <rect x="-0.37" y="3.45" width="0.24" height="1.10"/>
+        <rect x="0.13"  y="3.45" width="0.24" height="1.10"/>
+        <rect x="0.63"  y="3.45" width="0.24" height="1.10"/>
+        <rect x="1.13"  y="3.45" width="0.24" height="1.10"/>
+        <rect x="1.63"  y="3.45" width="0.24" height="1.10"/>
+        <rect x="2.13"  y="3.45" width="0.24" height="1.10"/>
+        <rect x="2.63"  y="3.45" width="0.24" height="1.10"/>
+        <!-- Izquierda -->
+        <rect x="-4.55" y="-2.87" width="1.10" height="0.24"/>
+        <rect x="-4.55" y="-2.37" width="1.10" height="0.24"/>
+        <rect x="-4.55" y="-1.87" width="1.10" height="0.24"/>
+        <rect x="-4.55" y="-1.37" width="1.10" height="0.24"/>
+        <rect x="-4.55" y="-0.87" width="1.10" height="0.24"/>
+        <rect x="-4.55" y="-0.37" width="1.10" height="0.24"/>
+        <rect x="-4.55" y="0.13"  width="1.10" height="0.24"/>
+        <rect x="-4.55" y="0.63"  width="1.10" height="0.24"/>
+        <rect x="-4.55" y="1.13"  width="1.10" height="0.24"/>
+        <rect x="-4.55" y="1.63"  width="1.10" height="0.24"/>
+        <rect x="-4.55" y="2.13"  width="1.10" height="0.24"/>
+        <rect x="-4.55" y="2.63"  width="1.10" height="0.24"/>
+        <!-- Derecha -->
+        <rect x="3.45" y="-2.87" width="1.10" height="0.24"/>
+        <rect x="3.45" y="-2.37" width="1.10" height="0.24"/>
+        <rect x="3.45" y="-1.87" width="1.10" height="0.24"/>
+        <rect x="3.45" y="-1.37" width="1.10" height="0.24"/>
+        <rect x="3.45" y="-0.87" width="1.10" height="0.24"/>
+        <rect x="3.45" y="-0.37" width="1.10" height="0.24"/>
+        <rect x="3.45" y="0.13"  width="1.10" height="0.24"/>
+        <rect x="3.45" y="0.63"  width="1.10" height="0.24"/>
+        <rect x="3.45" y="1.13"  width="1.10" height="0.24"/>
+        <rect x="3.45" y="1.63"  width="1.10" height="0.24"/>
+        <rect x="3.45" y="2.13"  width="1.10" height="0.24"/>
+        <rect x="3.45" y="2.63"  width="1.10" height="0.24"/>
+      </g>
+      <!-- Encapsulado LQFP-48 -->
+      <rect x="-3.50" y="-3.50" width="7.00" height="7.00" rx="0.28"
+            fill="url(#ic-body)" stroke="#111316" stroke-width="0.16"/>
+      <!-- Marca Pin 1 (esquina superior izquierda) -->
+      <circle cx="-2.55" cy="-2.55" r="0.34" fill="#E2E8F0"/>
+    </g>
+
+    <!-- 2.4 LEDs de estado (azul/rojo verticales junto al conector) -->
+    <g id="comp-leds">
+      <g transform="translate(27.75, 8.65)">
+        <rect x="0.00" y="0.00" width="0.78" height="1.55" rx="0.08" fill="#F1F5F9"/>
+        <rect x="0.10" y="0.35" width="0.58" height="0.85" rx="0.06" fill="#2563EB"/>
+      </g>
+      <g transform="translate(28.80, 8.65)">
+        <rect x="0.00" y="0.00" width="0.78" height="1.55" rx="0.08" fill="#F1F5F9"/>
+        <rect x="0.10" y="0.35" width="0.58" height="0.85" rx="0.06" fill="#3B82F6"/>
+      </g>
+    </g>
+
+    <!-- 2.5 Conector SMD JST SH 1.0 mm de 10 pines (carcasa blanca) -->
+    <g id="comp-jst-sh10">
+      <!-- 10 pads SMD del conector SH1.0 (paso 1.00 mm) -->
+      <g fill="#EFE3B8">
+        <rect x="31.25" y="5.05"  width="1.25" height="0.44"/>
+        <rect x="31.25" y="6.05"  width="1.25" height="0.44"/>
+        <rect x="31.25" y="7.05"  width="1.25" height="0.44"/>
+        <rect x="31.25" y="8.05"  width="1.25" height="0.44"/>
+        <rect x="31.25" y="9.05"  width="1.25" height="0.44"/>
+        <rect x="31.25" y="10.05" width="1.25" height="0.44"/>
+        <rect x="31.25" y="11.05" width="1.25" height="0.44"/>
+        <rect x="31.25" y="12.05" width="1.25" height="0.44"/>
+        <rect x="31.25" y="13.05" width="1.25" height="0.44"/>
+        <rect x="31.25" y="14.05" width="1.25" height="0.44"/>
+      </g>
+      <!-- Carcasa blanca del conector JST SH 1.0 mm -->
+      <rect x="32.45" y="3.55" width="3.15" height="12.40" rx="0.18"
+            fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.18"/>
+      <!-- Detalle de pestañas de retención -->
+      <rect x="32.45" y="3.55" width="0.60" height="1.15" fill="#E2E8F0"/>
+      <rect x="32.45" y="14.80" width="0.60" height="1.15" fill="#E2E8F0"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (4 SWD en grilla 2.54 mm + 10 nodos SH1.0 cableables)   -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- 3.1 HEADER SWD 4 PINES (2.54 mm exacto, borde derecho de la PCB, cx = 36.85 mm) -->
+    <g id="header-swd-254">
+      <g id="connector0pin" data-label="SWD_GND">
+        <circle cx="36.85" cy="5.94" r="0.80" class="pad-gold"/>
+        <circle cx="36.85" cy="5.94" r="0.42" class="pad-hole"/>
+      </g>
+      <g id="connector1pin" data-label="SWD_CLK">
+        <circle cx="36.85" cy="8.48" r="0.80" class="pad-gold"/>
+        <circle cx="36.85" cy="8.48" r="0.42" class="pad-hole"/>
+      </g>
+      <g id="connector2pin" data-label="SWD_DIO">
+        <circle cx="36.85" cy="11.02" r="0.80" class="pad-gold"/>
+        <circle cx="36.85" cy="11.02" r="0.42" class="pad-hole"/>
+      </g>
+      <g id="connector3pin" data-label="SWD_3V3">
+        <circle cx="36.85" cy="13.56" r="0.80" class="pad-gold"/>
+        <circle cx="36.85" cy="13.56" r="0.42" class="pad-hole"/>
+      </g>
+    </g>
+
+    <!-- 3.2 CONECTOR SH1.0 10 PINES DESPLEGADO (nodos dorados cableables, cx = 47.45 mm) -->
+    <g id="header-sh10-breakout">
+      <g id="connector4pin"  data-label="SH_3V3">
+        <rect x="46.95" y="2.65"  width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+      <g id="connector5pin"  data-label="SH_SWDIO">
+        <rect x="46.95" y="4.20"  width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+      <g id="connector6pin"  data-label="SH_SWCLK">
+        <rect x="46.95" y="5.75"  width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+      <g id="connector7pin"  data-label="SH_GND1">
+        <rect x="46.95" y="7.30"  width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+      <g id="connector8pin"  data-label="SH_SWO">
+        <rect x="46.95" y="8.85"  width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+      <g id="connector9pin"  data-label="SH_NRST">
+        <rect x="46.95" y="10.40" width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+      <g id="connector10pin" data-label="SH_TXD">
+        <rect x="46.95" y="11.95" width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+      <g id="connector11pin" data-label="SH_RXD">
+        <rect x="46.95" y="13.50" width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+      <g id="connector12pin" data-label="SH_GND2">
+        <rect x="46.95" y="15.05" width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+      <g id="connector13pin" data-label="SH_5V">
+        <rect x="46.95" y="16.60" width="1.00" height="1.00" rx="0.15" class="sh-node"/>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Cápsulas SWD 2.54 mm + Cápsulas SH1.0 10 pines)    -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- Encabezados de columnas -->
+    <text x="42.25" y="1.45" class="col-header">SWD</text>
+    <text x="51.30" y="1.45" class="col-header">SH1.0 (10P)</text>
+
+    <!-- Etiquetas SWD 4 pines (2.54 mm) -->
+    <g id="labels-swd-254">
+      <rect x="39.35" y="5.12"  width="5.80" height="1.64" rx="0.30" fill="#0F172A"/>
+      <text x="42.25" y="6.30"  class="badge-text">GND</text>
+
+      <rect x="39.35" y="7.66"  width="5.80" height="1.64" rx="0.30" fill="#1E293B"/>
+      <text x="42.25" y="8.84"  class="badge-text">CLK</text>
+
+      <rect x="39.35" y="10.20" width="5.80" height="1.64" rx="0.30" fill="#1E293B"/>
+      <text x="42.25" y="11.38" class="badge-text">DIO</text>
+
+      <rect x="39.35" y="12.74" width="5.80" height="1.64" rx="0.30" fill="#B45309"/>
+      <text x="42.25" y="13.92" class="badge-text">3V3</text>
+    </g>
+
+    <!-- Etiquetas SH1.0 10 pines (SWD + UART) -->
+    <g id="labels-sh10">
+      <rect x="48.55" y="2.45"  width="7.10" height="1.40" rx="0.28" fill="#B45309"/>
+      <text x="52.10" y="3.52"  class="badge-text">3V3</text>
+
+      <rect x="48.55" y="4.00"  width="7.10" height="1.40" rx="0.28" fill="#1E293B"/>
+      <text x="52.10" y="5.07"  class="badge-text">SWDIO</text>
+
+      <rect x="48.55" y="5.55"  width="7.10" height="1.40" rx="0.28" fill="#1E293B"/>
+      <text x="52.10" y="6.62"  class="badge-text">SWCLK</text>
+
+      <rect x="48.55" y="7.10"  width="7.10" height="1.40" rx="0.28" fill="#0F172A"/>
+      <text x="52.10" y="8.17"  class="badge-text">GND</text>
+
+      <rect x="48.55" y="8.65"  width="7.10" height="1.40" rx="0.28" fill="#475569"/>
+      <text x="52.10" y="9.72"  class="badge-text">SWO</text>
+
+      <rect x="48.55" y="10.20" width="7.10" height="1.40" rx="0.28" fill="#475569"/>
+      <text x="52.10" y="11.27" class="badge-text">NRST</text>
+
+      <rect x="48.55" y="11.75" width="7.10" height="1.40" rx="0.28" fill="#0F766E"/>
+      <text x="52.10" y="12.82" class="badge-text">TXD</text>
+
+      <rect x="48.55" y="13.30" width="7.10" height="1.40" rx="0.28" fill="#0F766E"/>
+      <text x="52.10" y="14.37" class="badge-text">RXD</text>
+
+      <rect x="48.55" y="14.85" width="7.10" height="1.40" rx="0.28" fill="#0F172A"/>
+      <text x="52.10" y="15.92" class="badge-text">GND</text>
+
+      <rect x="48.55" y="16.40" width="7.10" height="1.40" rx="0.28" fill="#B91C1C"/>
+      <text x="52.10" y="17.47" class="badge-text">5V</text>
+    </g>
+
+    <!-- Serigrafía sobre la PCB y grabado del MCU -->
+    <g id="labels-board">
+      <text x="30.65" y="4.95"  class="silk-mark">+</text>
+      <text x="22.25" y="9.45"  class="mcu-label">STM32</text>
+      <text x="22.25" y="10.60" class="mcu-label">F103CB</text>
+    </g>
+
+  </g>
+
+</svg>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: WeAct Studio 0.96 Inch OLED Display Module (128x64 I2C, SSD1306/SSD1315)
+  Vista: Frontal (lado de pantalla, ideal para diagramas de conexión)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones PCB reales: 24.94 mm x 27.00 mm
+  Geometría exacta:
+    - Agujeros de montaje (4 esquinas): separación 20.54 mm (H) x 23.00 mm (V)
+    - Header I2C superior (4 pines): margen superior 1.50 mm, margen izq. 8.66 mm, paso 2.54 mm
+    - Orden de pines frontal (izq. a der.): GND, VCC, SCL, SDA
+  Estructura por capas:
+    1. layer-pcb         : Silueta de la PCB negra con muesca inferior FPC y 4 taladros de montaje
+    2. layer-componentes : Panel de vidrio OLED, área activa 128x64, franja COG y cable flex FPC
+    3. layer-pines       : 4 pines I2C con IDs compatibles con Fritzing (connector0pin - connector3pin)
+    4. layer-etiquetas   : Serigrafía frontal de pines y referencia sutil en pantalla
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="27mm"
+     height="29mm"
+     viewBox="0 0 27 29"
+     version="1.1">
+
+  <title>WeAct Studio 0.96 Inch OLED 128x64</title>
+
+  <defs>
+    <!-- Gradiente sutil de vidrio para el panel OLED -->
+    <linearGradient id="oled-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A3140"/>
+      <stop offset="45%" stop-color="#1A1F2B"/>
+      <stop offset="100%" stop-color="#11151E"/>
+    </linearGradient>
+
+    <!-- Gradiente para el área activa de la pantalla -->
+    <linearGradient id="oled-active" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#151C28"/>
+      <stop offset="100%" stop-color="#0E131C"/>
+    </linearGradient>
+
+    <!-- Gradiente para el cable flex (FPC ámbar / negro) -->
+    <linearGradient id="fpc-ribbon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22252A"/>
+      <stop offset="28%" stop-color="#181A1E"/>
+      <stop offset="72%" stop-color="#2B2E34"/>
+      <stop offset="88%" stop-color="#B86B1A"/>
+      <stop offset="100%" stop-color="#8F4F10"/>
+    </linearGradient>
+
+    <!-- Estilo de texto global para serigrafía nítida -->
+    <style>
+      .pin-label {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.15px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .screen-title {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 1.35px;
+        font-weight: 700;
+        fill: #5E7694;
+        text-anchor: middle;
+      }
+      .screen-sub {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 1.05px;
+        font-weight: 600;
+        fill: #475B75;
+        text-anchor: middle;
+      }
+      .pad-gold {
+        fill: #D4AF37;
+        stroke: #B89328;
+        stroke-width: 0.08;
+      }
+      .pad-hole {
+        fill: #1C1B18;
+      }
+      .mount-ring {
+        fill: #D4AF37;
+        stroke: #B59124;
+        stroke-width: 0.10;
+      }
+      .mount-hole {
+        fill: #FFFFFF;
+        stroke: #7A7870;
+        stroke-width: 0.12;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB (24.94 mm x 27.00 mm, origen en x = 1.03, y = 1.00)       -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno de la PCB negro mate con esquinas redondeadas (r = 2.0 mm) y muesca inferior FPC -->
+    <path id="pcb-outline"
+          d="M 3.03,1.00
+             L 23.97,1.00
+             A 2.00,2.00 0 0 1 25.97,3.00
+             L 25.97,26.00
+             A 2.00,2.00 0 0 1 23.97,28.00
+             L 17.50,28.00
+             A 0.45,0.45 0 0 1 17.05,27.55
+             L 17.05,26.85
+             L 9.95,26.85
+             L 9.95,27.55
+             A 0.45,0.45 0 0 1 9.50,28.00
+             L 3.03,28.00
+             A 2.00,2.00 0 0 1 1.03,26.00
+             L 1.03,3.00
+             A 2.00,2.00 0 0 1 3.03,1.00 Z"
+          fill="#201E1A"
+          stroke="#12110E"
+          stroke-width="0.22"/>
+
+    <!-- Agujeros de montaje M2 (separación exacta 20.54 mm x 23.00 mm) -->
+    <g id="mounting-holes">
+      <!-- Superior izquierdo (x = 3.23, y = 3.00) -->
+      <circle cx="3.23" cy="3.00" r="1.75" class="mount-ring"/>
+      <circle cx="3.23" cy="3.00" r="1.05" class="mount-hole"/>
+      <!-- Superior derecho (x = 23.77, y = 3.00) -->
+      <circle cx="23.77" cy="3.00" r="1.75" class="mount-ring"/>
+      <circle cx="23.77" cy="3.00" r="1.05" class="mount-hole"/>
+      <!-- Inferior izquierdo (x = 3.23, y = 26.00) -->
+      <circle cx="3.23" cy="26.00" r="1.75" class="mount-ring"/>
+      <circle cx="3.23" cy="26.00" r="1.05" class="mount-hole"/>
+      <!-- Inferior derecho (x = 23.77, y = 26.00) -->
+      <circle cx="23.77" cy="26.00" r="1.75" class="mount-ring"/>
+      <circle cx="23.77" cy="26.00" r="1.05" class="mount-hole"/>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES (Panel OLED 0.96" y cable FPC)        -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Cable flex FPC (pasa por la muesca inferior de la PCB) -->
+    <g id="comp-fpc">
+      <!-- Borde de poliimida ámbar -->
+      <rect x="9.65" y="22.10" width="7.70" height="5.55" rx="0.25"
+            fill="#C87D28" stroke="#7A460E" stroke-width="0.14"/>
+      <!-- Refuerzo central oscuro del flex -->
+      <rect x="10.05" y="22.20" width="6.90" height="4.85" rx="0.18"
+            fill="url(#fpc-ribbon)"/>
+      <!-- Líneas sutiles de pistas sobre el flex -->
+      <line x1="10.20" y1="23.60" x2="16.80" y2="23.60" stroke="#484E57" stroke-width="0.18"/>
+      <line x1="10.20" y1="25.20" x2="16.80" y2="25.20" stroke="#484E57" stroke-width="0.18"/>
+    </g>
+
+    <!-- 2.2 Panel de vidrio OLED (24.74 mm x 17.50 mm, centrado en x = 13.50) -->
+    <g id="comp-oled-panel">
+      <!-- Sustrato principal de vidrio -->
+      <rect x="1.13" y="5.70" width="24.74" height="17.50" rx="0.30"
+            fill="url(#oled-glass)" stroke="#687382" stroke-width="0.22"/>
+
+      <!-- Área activa de píxeles 128x64 (21.74 mm x 10.86 mm reales) -->
+      <rect x="2.63" y="7.15" width="21.74" height="10.86" rx="0.15"
+            fill="url(#oled-active)" stroke="#313B4B" stroke-width="0.14"/>
+
+      <!-- Reflejo diagonal muy sutil sobre el vidrio -->
+      <polygon points="2.63,7.15 11.20,7.15 5.40,18.01 2.63,18.01"
+               fill="#FFFFFF" opacity="0.035"/>
+
+      <!-- Franja inferior del vidrio (controlador COG SSD1306/SSD1315) -->
+      <rect x="1.35" y="19.15" width="24.30" height="3.80" rx="0.10"
+            fill="#141820" stroke="#2B323E" stroke-width="0.10"/>
+      <!-- Encapsulado del IC driver COG sobre el vidrio -->
+      <rect x="6.50" y="19.95" width="14.00" height="1.95" rx="0.15"
+            fill="#0D1016" stroke="#2C3340" stroke-width="0.12"/>
+      <!-- Borde brillante inferior del vidrio (efecto de bisel real) -->
+      <line x1="1.30" y1="23.02" x2="25.70" y2="23.02" stroke="#9AA6B5" stroke-width="0.18" opacity="0.75"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (Header I2C superior, paso 2.54 mm, y = 2.50 mm)        -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+    <g id="header-i2c">
+      <!-- Pin 1: GND (x = 9.69 mm, y = 2.50 mm) -->
+      <g id="connector0pin" data-label="GND">
+        <circle cx="9.69" cy="2.50" r="0.82" class="pad-gold"/>
+        <circle cx="9.69" cy="2.50" r="0.45" class="pad-hole"/>
+      </g>
+      <!-- Pin 2: VCC (x = 12.23 mm, y = 2.50 mm) -->
+      <g id="connector1pin" data-label="VCC">
+        <circle cx="12.23" cy="2.50" r="0.82" class="pad-gold"/>
+        <circle cx="12.23" cy="2.50" r="0.45" class="pad-hole"/>
+      </g>
+      <!-- Pin 3: SCL (x = 14.77 mm, y = 2.50 mm) -->
+      <g id="connector2pin" data-label="SCL">
+        <circle cx="14.77" cy="2.50" r="0.82" class="pad-gold"/>
+        <circle cx="14.77" cy="2.50" r="0.45" class="pad-hole"/>
+      </g>
+      <!-- Pin 4: SDA (x = 17.31 mm, y = 2.50 mm) -->
+      <g id="connector3pin" data-label="SDA">
+        <circle cx="17.31" cy="2.50" r="0.82" class="pad-gold"/>
+        <circle cx="17.31" cy="2.50" r="0.45" class="pad-hole"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Serigrafía de pines e identificación de pantalla)  -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+    <!-- Etiquetas de los 4 pines I2C (vista frontal: GND VCC SCL SDA) -->
+    <g id="labels-i2c">
+      <text x="9.69"  y="4.85" class="pin-label">GND</text>
+      <text x="12.23" y="4.85" class="pin-label">VCC</text>
+      <text x="14.77" y="4.85" class="pin-label">SCL</text>
+      <text x="17.31" y="4.85" class="pin-label">SDA</text>
+    </g>
+
+    <!-- Identificación sutil sobre el área activa (fácil de editar u ocultar) -->
+    <g id="labels-screen">
+      <text x="13.50" y="12.15" class="screen-title">0.96" OLED</text>
+      <text x="13.50" y="13.85" class="screen-sub">128x64 I2C</text>
+    </g>
+  </g>
+
+</svg>

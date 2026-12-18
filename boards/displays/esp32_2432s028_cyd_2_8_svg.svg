@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: TENSTAR / Sunton ESP32-2432S028 (CYD - Cheap Yellow Display, Dual USB)
+  Vista: Frontal (pantalla 2.8" 320x240) con conectores traseros proyectados en sus bordes reales
+  Escala: 1 unidad SVG = 1 mm (Nodos de conexión en paso estándar 2.54 mm para cableado limpio)
+  Dimensiones reales verificadas del plano:
+    - Contorno PCB amarilla: 86.10 mm x 49.90 mm (esquinas redondeadas r = 2.20 mm)
+    - 4 taladros de montaje M3: separación 78.44 mm (H) x 41.95 mm (V)
+    - Pantalla TFT 2.8" táctil (landscape): marco 69.20 x 49.60 mm | área activa 57.60 x 43.20 mm
+    - LDR (GPIO34) frontal en borde superior derecho y antena ESP-WROOM-32 en borde derecho
+  Conectores traseros proyectados (espejados correctamente para vista frontal):
+    - Izquierda (P1 UART/PWR): GND, RX (IO3), TX (IO1), VIN (5V) + indicadores USB-C / Micro-USB
+    - Arriba (CN1 I2C/IO)    : GND, IO22, IO27, 3V3 + indicador ranura MicroSD (TF)
+    - Arriba (P3 EXT IO)     : GND, IO35 (IN), IO22, IO21 (BL)
+    - Abajo  (SPEAK IO26)    : SPK+, SPK- + indicadores traseros de botones BOOT / RST
+  Estructura por capas:
+    1. layer-pcb         : PCB amarilla, 4 taladros M3, recorte antena ESP32 y marcos punteados de puertos traseros
+    2. layer-componentes : Panel TFT 2.8", LDR frontal, silueta trasera de USB-C / Micro-USB / MicroSD / BOOT-RST
+    3. layer-pines       : 14 nodos cableables (P1, CN1, P3, SPEAK) en grilla 2.54 mm (connector0pin - connector13pin)
+    4. layer-etiquetas   : Cápsulas codificadas por función/voltaje y referencia en pantalla
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="106mm"
+     height="79mm"
+     viewBox="0 0 106 79"
+     version="1.1">
+
+  <title>ESP32-2432S028 CYD 2.8" Smart Display</title>
+
+  <defs>
+    <!-- Gradiente metálico para el marco del TFT -->
+    <linearGradient id="tft-bezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+
+    <!-- Gradiente del vidrio frontal oscuro -->
+    <linearGradient id="tft-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252B36"/>
+      <stop offset="50%" stop-color="#171C24"/>
+      <stop offset="100%" stop-color="#0E1218"/>
+    </linearGradient>
+
+    <!-- Gradiente del área activa 320x240 -->
+    <linearGradient id="tft-active" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B2433"/>
+      <stop offset="100%" stop-color="#111722"/>
+    </linearGradient>
+
+    <!-- Gradiente dorado para los nodos proyectados -->
+    <linearGradient id="gold-pin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5DC82"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A6821C"/>
+    </linearGradient>
+
+    <!-- Estilos globales de texto, pads y cápsulas -->
+    <style>
+      .badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.24px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .group-title {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.15px;
+        font-weight: 800;
+        fill: #334155;
+        text-anchor: middle;
+      }
+      .rear-hint {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.10px;
+        font-weight: 700;
+        fill: #64748B;
+        text-anchor: middle;
+      }
+      .screen-title {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 3.30px;
+        font-weight: 700;
+        fill: #64748B;
+        text-anchor: middle;
+      }
+      .screen-sub {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 2.05px;
+        font-weight: 600;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .pin-node {
+        fill: url(#gold-pin);
+        stroke: #8A6914;
+        stroke-width: 0.12;
+      }
+      .mount-ring {
+        fill: #E2E8F0;
+        stroke: #94A3B8;
+        stroke-width: 0.16;
+      }
+      .mount-hole {
+        fill: #FFFFFF;
+        stroke: #64748B;
+        stroke-width: 0.18;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB AMARILLA (86.10 mm x 49.90 mm, origen en x=16.0, y=16.0)  -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno PCB amarilla característica (CYD) -->
+    <rect id="pcb-outline"
+          x="16.00" y="16.00"
+          width="86.10" height="49.90"
+          rx="2.20" ry="2.20"
+          fill="#C99228"
+          stroke="#8F6314"
+          stroke-width="0.26"/>
+
+    <!-- Recorte / zona negra de la antena del módulo ESP32-WROOM-32 (borde derecho) -->
+    <rect id="esp32-antenna-tab"
+          x="95.40" y="30.80"
+          width="6.70" height="19.60"
+          rx="0.25"
+          fill="#1E2126"
+          stroke="#0F1114"
+          stroke-width="0.18"/>
+    <!-- Pista sutil de antena 2.4 GHz sobre el sustrato negro -->
+    <path d="M 96.60,46.00 L 100.40,46.00 L 100.40,41.50 L 97.60,41.50 L 97.60,36.20 L 100.40,36.20"
+          fill="none" stroke="#475569" stroke-width="0.45" stroke-linecap="square"/>
+
+    <!-- 4 Taladros de montaje M3 (separación exacta 78.44 x 41.95 mm) -->
+    <g id="mounting-holes">
+      <!-- Superior izquierdo (x = 19.83, y = 19.98) -->
+      <circle cx="19.83" cy="19.98" r="2.55" class="mount-ring"/>
+      <circle cx="19.83" cy="19.98" r="1.60" class="mount-hole"/>
+      <!-- Superior derecho (x = 98.27, y = 19.98) -->
+      <circle cx="98.27" cy="19.98" r="2.55" class="mount-ring"/>
+      <circle cx="98.27" cy="19.98" r="1.60" class="mount-hole"/>
+      <!-- Inferior izquierdo (x = 19.83, y = 61.93) -->
+      <circle cx="19.83" cy="61.93" r="2.55" class="mount-ring"/>
+      <circle cx="19.83" cy="61.93" r="1.60" class="mount-hole"/>
+      <!-- Inferior derecho (x = 98.27, y = 61.93) -->
+      <circle cx="98.27" cy="61.93" r="2.55" class="mount-ring"/>
+      <circle cx="98.27" cy="61.93" r="1.60" class="mount-hole"/>
+    </g>
+
+    <!-- Marcos punteados que proyectan los conectores traseros en sus bordes exactos -->
+    <g id="rear-breakout-frames" fill="#F8FAFC" fill-opacity="0.80" stroke="#94A3B8" stroke-width="0.18" stroke-dasharray="0.65,0.35">
+      <!-- Borde izquierdo: P1 (UART / 5V) -->
+      <rect x="1.20"  y="42.40" width="13.80" height="13.30" rx="0.50"/>
+      <!-- Borde superior: CN1 (I2C / IO) -->
+      <rect x="63.50" y="1.00"  width="11.60" height="14.10" rx="0.50"/>
+      <!-- Borde superior: P3 (EXT IO) -->
+      <rect x="78.50" y="1.00"  width="11.60" height="14.10" rx="0.50"/>
+      <!-- Borde inferior: SPEAK (Audio) -->
+      <rect x="40.60" y="66.80" width="7.34"  height="11.40" rx="0.50"/>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES (Pantalla 2.8", LDR y siluetas USB)   -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Indicadores de puertos traseros que asoman por los bordes (USB, MicroSD, Botones) -->
+    <g id="comp-rear-ports">
+      <!-- Micro-USB (borde izquierdo superior, cara trasera) -->
+      <rect x="14.60" y="25.00" width="1.40" height="7.40" rx="0.20"
+            fill="#CBD5E1" stroke="#64748B" stroke-width="0.16" stroke-dasharray="0.45,0.25"/>
+      <!-- USB Type-C (borde izquierdo central, cara trasera) -->
+      <rect x="14.30" y="33.40" width="1.70" height="8.94" rx="0.25"
+            fill="#CBD5E1" stroke="#64748B" stroke-width="0.16" stroke-dasharray="0.45,0.25"/>
+      <!-- Ranura MicroSD / TF (borde superior centro-izquierda, cara trasera) -->
+      <rect x="46.00" y="14.20" width="14.00" height="1.80" rx="0.20"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.16" stroke-dasharray="0.50,0.25"/>
+      <!-- Botones traseros BOOT y RST (borde inferior derecho) -->
+      <rect x="84.50" y="66.80" width="4.40" height="2.20" rx="0.25"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.14" stroke-dasharray="0.45,0.25"/>
+      <rect x="89.80" y="66.80" width="4.40" height="2.20" rx="0.25"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.14" stroke-dasharray="0.45,0.25"/>
+    </g>
+
+    <!-- 2.2 Sensor de luz LDR frontal (GPIO34, esquina superior derecha) -->
+    <g id="comp-ldr" transform="translate(96.60, 24.40)">
+      <rect x="0.00" y="0.00" width="3.30" height="4.40" rx="0.30"
+            fill="#F1F5F9" stroke="#64748B" stroke-width="0.16"/>
+      <rect x="0.45" y="0.90" width="2.40" height="2.60" rx="0.20" fill="#B45309" opacity="0.80"/>
+      <path d="M 0.65,1.45 L 2.65,1.45 L 2.65,2.20 L 0.65,2.20 L 0.65,2.95 L 2.65,2.95"
+            fill="none" stroke="#FDE68A" stroke-width="0.20"/>
+    </g>
+
+    <!-- 2.3 Módulo Pantalla TFT 2.8" táctil resistiva (Landscape, 69.20 x 49.60 mm) -->
+    <g id="comp-tft-panel">
+      <!-- Chasis metálico exterior -->
+      <rect x="24.50" y="16.15" width="69.20" height="49.60" rx="0.55"
+            fill="url(#tft-bezel)" stroke="#64748B" stroke-width="0.24"/>
+
+      <!-- Vidrio frontal oscuro con capa táctil -->
+      <rect x="25.50" y="17.15" width="67.20" height="47.60" rx="0.30"
+            fill="url(#tft-glass)" stroke="#334155" stroke-width="0.20"/>
+
+      <!-- Franja izquierda del controlador COG / flex bajo el vidrio -->
+      <rect x="26.20" y="18.20" width="4.40" height="45.50" rx="0.18"
+            fill="#12161E" stroke="#28313E" stroke-width="0.12"/>
+
+      <!-- Área Activa real 320x240 (57.60 x 43.20 mm) -->
+      <rect x="31.80" y="19.35" width="57.60" height="43.20" rx="0.15"
+            fill="url(#tft-active)" stroke="#3B4554" stroke-width="0.18"/>
+
+      <!-- Reflejo diagonal sutil sobre la pantalla -->
+      <polygon points="31.80,19.35 55.00,19.35 38.50,62.55 31.80,62.55"
+               fill="#FFFFFF" opacity="0.035"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES PROYECTADOS (14 nodos en paso 2.54 mm para cableado)    -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- 3.1 PUERTO P1 (Izquierda: UART / 5V, x = 13.50 mm, paso 2.54 mm) -->
+    <g id="header-p1">
+      <g id="connector0pin" data-label="P1_GND">
+        <rect x="12.88" y="45.60" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="13.50" cy="46.22" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector1pin" data-label="P1_RX_IO3">
+        <rect x="12.88" y="48.14" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="13.50" cy="48.76" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector2pin" data-label="P1_TX_IO1">
+        <rect x="12.88" y="50.68" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="13.50" cy="51.30" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector3pin" data-label="P1_VIN_5V">
+        <rect x="12.88" y="53.22" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="13.50" cy="53.84" r="0.26" fill="#785A10"/>
+      </g>
+    </g>
+
+    <!-- 3.2 PUERTO CN1 (Arriba: Extended IO / I2C, y = 13.50 mm, paso 2.54 mm) -->
+    <g id="header-cn1">
+      <g id="connector4pin" data-label="CN1_GND">
+        <rect x="64.87" y="12.88" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="65.49" cy="13.50" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector5pin" data-label="CN1_IO22">
+        <rect x="67.41" y="12.88" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="68.03" cy="13.50" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector6pin" data-label="CN1_IO27">
+        <rect x="69.95" y="12.88" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="70.57" cy="13.50" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector7pin" data-label="CN1_3V3">
+        <rect x="72.49" y="12.88" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="73.11" cy="13.50" r="0.26" fill="#785A10"/>
+      </g>
+    </g>
+
+    <!-- 3.3 PUERTO P3 (Arriba: Extended IO, y = 13.50 mm, paso 2.54 mm) -->
+    <g id="header-p3">
+      <g id="connector8pin" data-label="P3_GND">
+        <rect x="79.87" y="12.88" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="80.49" cy="13.50" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector9pin" data-label="P3_IO35">
+        <rect x="82.41" y="12.88" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="83.03" cy="13.50" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector10pin" data-label="P3_IO22">
+        <rect x="84.95" y="12.88" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="85.57" cy="13.50" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector11pin" data-label="P3_IO21_BL">
+        <rect x="87.49" y="12.88" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="88.11" cy="13.50" r="0.26" fill="#785A10"/>
+      </g>
+    </g>
+
+    <!-- 3.4 PUERTO SPEAK (Abajo: Amplificador de audio IO26, y = 68.40 mm, paso 2.54 mm) -->
+    <g id="header-speak">
+      <g id="connector12pin" data-label="SPEAK_PLUS">
+        <rect x="42.38" y="67.78" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="43.00" cy="68.40" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector13pin" data-label="SPEAK_MINUS">
+        <rect x="44.92" y="67.78" width="1.24" height="1.24" rx="0.16" class="pin-node"/>
+        <circle cx="45.54" cy="68.40" r="0.26" fill="#785A10"/>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Cápsulas de puertos traseros e info en pantalla)   -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- 4.1 Etiquetas P1 (Izquierda) -->
+    <g id="labels-p1">
+      <text x="8.10" y="44.20" class="group-title">P1 (BACK)</text>
+
+      <rect x="2.10" y="45.26" width="9.80" height="1.92" rx="0.35" fill="#0F172A"/>
+      <text x="7.00" y="46.64" class="badge-text">GND</text>
+
+      <rect x="2.10" y="47.80" width="9.80" height="1.92" rx="0.35" fill="#0F766E"/>
+      <text x="7.00" y="49.18" class="badge-text">RX (IO3)</text>
+
+      <rect x="2.10" y="50.34" width="9.80" height="1.92" rx="0.35" fill="#0F766E"/>
+      <text x="7.00" y="51.72" class="badge-text">TX (IO1)</text>
+
+      <rect x="2.10" y="52.88" width="9.80" height="1.92" rx="0.35" fill="#B91C1C"/>
+      <text x="7.00" y="54.26" class="badge-text">VIN (5V)</text>
+    </g>
+
+    <!-- 4.2 Etiquetas CN1 (Arriba centro-derecha) -->
+    <g id="labels-cn1">
+      <text x="69.30" y="2.80" class="group-title">CN1 (I2C/IO)</text>
+
+      <rect x="64.47" y="3.80" width="2.04" height="7.80" rx="0.35" fill="#0F172A"/>
+      <text x="65.92" y="7.70" class="badge-text" transform="rotate(-90, 65.92, 7.70)">GND</text>
+
+      <rect x="67.01" y="3.80" width="2.04" height="7.80" rx="0.35" fill="#0369A1"/>
+      <text x="68.46" y="7.70" class="badge-text" transform="rotate(-90, 68.46, 7.70)">IO22</text>
+
+      <rect x="69.55" y="3.80" width="2.04" height="7.80" rx="0.35" fill="#0369A1"/>
+      <text x="71.00" y="7.70" class="badge-text" transform="rotate(-90, 71.00, 7.70)">IO27</text>
+
+      <rect x="72.09" y="3.80" width="2.04" height="7.80" rx="0.35" fill="#B45309"/>
+      <text x="73.54" y="7.70" class="badge-text" transform="rotate(-90, 73.54, 7.70)">3V3</text>
+    </g>
+
+    <!-- 4.3 Etiquetas P3 (Arriba derecha) -->
+    <g id="labels-p3">
+      <text x="84.30" y="2.80" class="group-title">P3 (EXT IO)</text>
+
+      <rect x="79.47" y="3.80" width="2.04" height="7.80" rx="0.35" fill="#0F172A"/>
+      <text x="80.92" y="7.70" class="badge-text" transform="rotate(-90, 80.92, 7.70)">GND</text>
+
+      <rect x="82.01" y="3.80" width="2.04" height="7.80" rx="0.35" fill="#D97706"/>
+      <text x="83.46" y="7.70" class="badge-text" transform="rotate(-90, 83.46, 7.70)">IO35</text>
+
+      <rect x="84.55" y="3.80" width="2.04" height="7.80" rx="0.35" fill="#334155"/>
+      <text x="86.00" y="7.70" class="badge-text" transform="rotate(-90, 86.00, 7.70)">IO22</text>
+
+      <rect x="87.09" y="3.80" width="2.04" height="7.80" rx="0.35" fill="#475569"/>
+      <text x="88.54" y="7.70" class="badge-text" transform="rotate(-90, 88.54, 7.70)">IO21</text>
+    </g>
+
+    <!-- 4.4 Etiquetas SPEAK (Abajo) -->
+    <g id="labels-speak">
+      <rect x="41.98" y="70.10" width="2.04" height="5.60" rx="0.35" fill="#6D28D9"/>
+      <text x="43.43" y="72.90" class="badge-text" transform="rotate(-90, 43.43, 72.90)">SPK+</text>
+
+      <rect x="44.52" y="70.10" width="2.04" height="5.60" rx="0.35" fill="#475569"/>
+      <text x="45.97" y="72.90" class="badge-text" transform="rotate(-90, 45.97, 72.90)">SPK-</text>
+
+      <text x="44.27" y="77.45" class="group-title">SPEAK</text>
+    </g>
+
+    <!-- 4.5 Referencias discretas de puertos traseros sin pines de protoboard -->
+    <g id="labels-rear-hints">
+      <text x="8.20"  y="29.10" class="rear-hint">Micro-USB</text>
+      <text x="8.20"  y="38.25" class="rear-hint">USB-C</text>
+      <text x="53.00" y="13.20" class="rear-hint">MicroSD (TF)</text>
+      <text x="86.70" y="70.80" class="rear-hint">BOOT</text>
+      <text x="92.00" y="70.80" class="rear-hint">RST</text>
+    </g>
+
+    <!-- 4.6 Identificación sobre el área activa (editable u ocultable) -->
+    <g id="labels-screen">
+      <text x="60.60" y="36.20" class="screen-title">ESP32-2432S028</text>
+      <text x="60.60" y="40.90" class="screen-sub">2.8" 320x240 TFT + Touch</text>
+      <text x="60.60" y="44.80" class="screen-sub">Wi-Fi / BLE • LVGL • CYD</text>
+    </g>
+
+  </g>
+
+</svg>

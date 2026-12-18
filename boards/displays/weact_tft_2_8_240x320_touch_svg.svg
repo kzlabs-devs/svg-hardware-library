@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: WeAct Studio 2.8" TFT-LCD Module (240x320, ST7789V/ILI9341 + XPT2046 Touch)
+  Vista: Frontal (lado de pantalla, ideal para diagramas de conexión)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones PCB reales verificadas del plano:
+    - Contorno PCB: 51.00 mm x 83.20 mm (esquinas redondeadas r = 3.00 mm)
+    - 4 taladros de montaje M3 (r = 1.50 mm): separación 45.00 mm (H) x 77.20 mm (V)
+    - Margen superior e inferior del panel TFT: 7.00 mm (módulo TFT: 50.00 x 69.20 mm, área activa: 43.20 x 57.60 mm)
+    - Cabezal 2x8 (16 pines, paso 2.54 mm) centrado arriba (distancia desde taladro izq.: 13.61 mm)
+  Mapeo de pines en vista frontal (espejado correctamente respecto a la serigrafía trasera, izq. a der.):
+    - Fila Superior (impares 1..15): TPEN, TMOSI, TSCK, CS, D/C, SDO, BL, VCC
+    - Fila Inferior (pares   2..16): GND,  TMISO, TCS,  FM, SCL, SDA, RES, GND
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB negro mate, 4 taladros M3 y huella del fotosensor LDR
+    2. layer-componentes : Marco metálico del panel 2.8", vidrio táctil resistivo, área activa y flex inferior
+    3. layer-pines       : 16 pines (2x8) en grilla exacta 2.54 mm (connector0pin - connector15pin)
+    4. layer-etiquetas   : Cápsulas de 2 filas (TOP / BOT) codificadas por función y texto de referencia en pantalla
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="55mm"
+     height="101mm"
+     viewBox="0 0 55 101"
+     version="1.1">
+
+  <title>WeAct Studio 2.8" TFT-LCD Module (240x320 + Touch)</title>
+
+  <defs>
+    <!-- Gradiente metálico para el bisel exterior del panel TFT -->
+    <linearGradient id="tft-bezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="45%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+
+    <!-- Gradiente de vidrio oscuro para la pantalla TFT -->
+    <linearGradient id="tft-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#282E3A"/>
+      <stop offset="50%" stop-color="#1A1F28"/>
+      <stop offset="100%" stop-color="#11151C"/>
+    </linearGradient>
+
+    <!-- Gradiente para el área activa 240x320 -->
+    <linearGradient id="tft-active" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E2532"/>
+      <stop offset="100%" stop-color="#141923"/>
+    </linearGradient>
+
+    <!-- Gradiente ámbar para el cable flex FPC visible en la base del vidrio -->
+    <linearGradient id="fpc-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+
+    <!-- Estilos globales de texto, pads y cápsulas -->
+    <style>
+      .badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.24px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .row-header {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.15px;
+        font-weight: 800;
+        fill: #475569;
+        text-anchor: end;
+      }
+      .screen-title {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 3.10px;
+        font-weight: 700;
+        fill: #64748B;
+        text-anchor: middle;
+      }
+      .screen-sub {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 2.00px;
+        font-weight: 600;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .pad-gold {
+        fill: #D4AF37;
+        stroke: #B59124;
+        stroke-width: 0.08;
+      }
+      .pad-hole {
+        fill: #1C1B18;
+      }
+      .mount-ring {
+        fill: none;
+        stroke: #E2E8F0;
+        stroke-width: 0.25;
+      }
+      .mount-hole {
+        fill: #FFFFFF;
+        stroke: #94A3B8;
+        stroke-width: 0.16;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB NEGRA MATE (51.00 mm x 83.20 mm, origen en x=2.0, y=15.5) -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno de PCB negro mate (esquinas redondeadas r = 3.00 mm) -->
+    <rect id="pcb-outline"
+          x="2.00" y="15.50"
+          width="51.00" height="83.20"
+          rx="3.00" ry="3.00"
+          fill="#1D1B17"
+          stroke="#0F0E0C"
+          stroke-width="0.24"/>
+
+    <!-- 4 Taladros de montaje M3 (r = 1.50 mm, separación 45.00 x 77.20 mm) -->
+    <g id="mounting-holes">
+      <!-- Superior izquierdo (x = 5.00, y = 18.50) -->
+      <circle cx="5.00" cy="18.50" r="2.20" class="mount-ring"/>
+      <circle cx="5.00" cy="18.50" r="1.50" class="mount-hole"/>
+      <!-- Superior derecho (x = 50.00, y = 18.50) -->
+      <circle cx="50.00" cy="18.50" r="2.20" class="mount-ring"/>
+      <circle cx="50.00" cy="18.50" r="1.50" class="mount-hole"/>
+      <!-- Inferior izquierdo (x = 5.00, y = 95.70) -->
+      <circle cx="5.00" cy="95.70" r="2.20" class="mount-ring"/>
+      <circle cx="5.00" cy="95.70" r="1.50" class="mount-hole"/>
+      <!-- Inferior derecho (x = 50.00, y = 95.70) -->
+      <circle cx="50.00" cy="95.70" r="2.20" class="mount-ring"/>
+      <circle cx="50.00" cy="95.70" r="1.50" class="mount-hole"/>
+    </g>
+
+    <!-- Huella del fotosensor LDR (superior izquierda, junto al cabezal 2x8) -->
+    <g id="footprint-ldr" transform="translate(11.30, 18.95)">
+      <circle cx="-1.10" cy="0.00" r="0.52" class="pad-gold"/>
+      <circle cx="-1.10" cy="0.00" r="0.26" class="pad-hole"/>
+      <circle cx="1.10"  cy="0.00" r="0.52" class="pad-gold"/>
+      <circle cx="1.10"  cy="0.00" r="0.26" class="pad-hole"/>
+      <path d="M -0.45,-0.80 L 0.45,-0.80 L 0.45,-0.28 L -0.45,-0.28 L -0.45,0.28 L 0.45,0.28 L 0.45,0.80 L -0.45,0.80"
+            fill="none" stroke="#E2E8F0" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Marco sutil que agrupa el bloque superior de etiquetas 2x8 -->
+    <rect x="16.95" y="1.05" width="21.10" height="13.40" rx="0.45"
+          fill="#F8FAFC" fill-opacity="0.75" stroke="#CBD5E1" stroke-width="0.18" stroke-dasharray="0.6,0.35"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES (Panel TFT 2.8" + Touch Resistivo)    -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Módulo TFT 2.8" (50.00 x 69.20 mm, margen sup/inf exacto 7.00 mm) -->
+    <g id="comp-tft-panel">
+      <!-- Chasis metálico exterior -->
+      <rect x="2.50" y="22.50" width="50.00" height="69.20" rx="0.60"
+            fill="url(#tft-bezel)" stroke="#64748B" stroke-width="0.24"/>
+
+      <!-- Vidrio frontal con capa táctil resistiva -->
+      <rect x="3.50" y="23.50" width="48.00" height="67.20" rx="0.35"
+            fill="url(#tft-glass)" stroke="#334155" stroke-width="0.20"/>
+
+      <!-- Área activa 2.8" (240x320, medidas reales 43.20 x 57.60 mm) -->
+      <rect x="5.90" y="26.10" width="43.20" height="57.60" rx="0.15"
+            fill="url(#tft-active)" stroke="#3B4554" stroke-width="0.16"/>
+
+      <!-- Reflejo diagonal sutil sobre el panel táctil -->
+      <polygon points="5.90,26.10 24.50,26.10 11.20,83.70 5.90,83.70"
+               fill="#FFFFFF" opacity="0.035"/>
+
+      <!-- Franja inferior del panel (conexión del touch y flex FPC ámbar) -->
+      <rect x="4.60" y="85.80" width="45.80" height="4.20" rx="0.20"
+            fill="#11141B" stroke="#2D3542" stroke-width="0.12"/>
+      <!-- Cinta FPC visible en la base del vidrio -->
+      <rect x="8.80" y="87.80" width="37.40" height="2.40" rx="0.15"
+            fill="url(#fpc-amber)" stroke="#78350F" stroke-width="0.14"/>
+      <line x1="9.20" y1="88.65" x2="45.80" y2="88.65" stroke="#F59E0B" stroke-width="0.20" opacity="0.45"/>
+      <line x1="9.20" y1="89.45" x2="45.80" y2="89.45" stroke="#F59E0B" stroke-width="0.20" opacity="0.35"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (Header 2x8 superior, grilla exacta 2.54 mm)            -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+    <!--
+      Coordenadas verificadas del plano (centradas horizontalmente en x = 27.50 mm):
+        x0 = 2.00 + 3.00 + 13.61 = 18.61 mm, paso = 2.54 mm
+        Fila Superior (impares 1,3..15): y = 17.70 mm
+        Fila Inferior (pares   2,4..16): y = 20.24 mm
+    -->
+
+    <!-- FILA SUPERIOR (impares: TPEN, TMOSI, TSCK, CS, D/C, SDO, BL, VCC) -->
+    <g id="header-top-row">
+      <g id="connector0pin" data-label="TPEN">
+        <rect x="17.81" y="16.90" width="1.60" height="1.60" rx="0.14" class="pad-gold"/>
+        <circle cx="18.61" cy="17.70" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector2pin" data-label="TMOSI">
+        <circle cx="21.15" cy="17.70" r="0.80" class="pad-gold"/>
+        <circle cx="21.15" cy="17.70" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector4pin" data-label="TSCK">
+        <circle cx="23.69" cy="17.70" r="0.80" class="pad-gold"/>
+        <circle cx="23.69" cy="17.70" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector6pin" data-label="CS">
+        <circle cx="26.23" cy="17.70" r="0.80" class="pad-gold"/>
+        <circle cx="26.23" cy="17.70" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector8pin" data-label="DC">
+        <circle cx="28.77" cy="17.70" r="0.80" class="pad-gold"/>
+        <circle cx="28.77" cy="17.70" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector10pin" data-label="SDO">
+        <circle cx="31.31" cy="17.70" r="0.80" class="pad-gold"/>
+        <circle cx="31.31" cy="17.70" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector12pin" data-label="BL">
+        <circle cx="33.85" cy="17.70" r="0.80" class="pad-gold"/>
+        <circle cx="33.85" cy="17.70" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector14pin" data-label="VCC">
+        <circle cx="36.39" cy="17.70" r="0.80" class="pad-gold"/>
+        <circle cx="36.39" cy="17.70" r="0.44" class="pad-hole"/>
+      </g>
+    </g>
+
+    <!-- FILA INFERIOR (pares: GND, TMISO, TCS, FM, SCL, SDA, RES, GND) -->
+    <g id="header-bottom-row">
+      <g id="connector1pin" data-label="GND_TP">
+        <circle cx="18.61" cy="20.24" r="0.80" class="pad-gold"/>
+        <circle cx="18.61" cy="20.24" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector3pin" data-label="TMISO">
+        <circle cx="21.15" cy="20.24" r="0.80" class="pad-gold"/>
+        <circle cx="21.15" cy="20.24" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector5pin" data-label="TCS">
+        <circle cx="23.69" cy="20.24" r="0.80" class="pad-gold"/>
+        <circle cx="23.69" cy="20.24" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector7pin" data-label="FM">
+        <circle cx="26.23" cy="20.24" r="0.80" class="pad-gold"/>
+        <circle cx="26.23" cy="20.24" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector9pin" data-label="SCL">
+        <circle cx="28.77" cy="20.24" r="0.80" class="pad-gold"/>
+        <circle cx="28.77" cy="20.24" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector11pin" data-label="SDA">
+        <circle cx="31.31" cy="20.24" r="0.80" class="pad-gold"/>
+        <circle cx="31.31" cy="20.24" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector13pin" data-label="RES">
+        <circle cx="33.85" cy="20.24" r="0.80" class="pad-gold"/>
+        <circle cx="33.85" cy="20.24" r="0.44" class="pad-hole"/>
+      </g>
+      <g id="connector15pin" data-label="GND_LCD">
+        <circle cx="36.39" cy="20.24" r="0.80" class="pad-gold"/>
+        <circle cx="36.39" cy="20.24" r="0.44" class="pad-hole"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Cápsulas 2x8 alineadas a cada columna + pantalla)  -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- Indicadores de fila (TOP = fila superior de pines, BOT = fila inferior) -->
+    <text x="16.10" y="4.95"  class="row-header">TOP</text>
+    <text x="16.10" y="11.35" class="row-header">BOT</text>
+
+    <!-- Fila Superior de cápsulas (pines impares 1..15: TPEN -> VCC) -->
+    <g id="labels-top-row">
+      <rect x="17.59" y="1.65" width="2.04" height="5.80" rx="0.35" fill="#0F766E"/>
+      <text x="19.04" y="4.55" class="badge-text" transform="rotate(-90, 19.04, 4.55)">TPEN</text>
+
+      <rect x="20.13" y="1.65" width="2.04" height="5.80" rx="0.35" fill="#0F766E"/>
+      <text x="21.58" y="4.55" class="badge-text" transform="rotate(-90, 21.58, 4.55)">TMOSI</text>
+
+      <rect x="22.67" y="1.65" width="2.04" height="5.80" rx="0.35" fill="#0F766E"/>
+      <text x="24.12" y="4.55" class="badge-text" transform="rotate(-90, 24.12, 4.55)">TSCK</text>
+
+      <rect x="25.21" y="1.65" width="2.04" height="5.80" rx="0.35" fill="#6D28D9"/>
+      <text x="26.66" y="4.55" class="badge-text" transform="rotate(-90, 26.66, 4.55)">CS</text>
+
+      <rect x="27.75" y="1.65" width="2.04" height="5.80" rx="0.35" fill="#475569"/>
+      <text x="29.20" y="4.55" class="badge-text" transform="rotate(-90, 29.20, 4.55)">D/C</text>
+
+      <rect x="30.29" y="1.65" width="2.04" height="5.80" rx="0.35" fill="#6D28D9"/>
+      <text x="31.74" y="4.55" class="badge-text" transform="rotate(-90, 31.74, 4.55)">SDO</text>
+
+      <rect x="32.83" y="1.65" width="2.04" height="5.80" rx="0.35" fill="#475569"/>
+      <text x="34.28" y="4.55" class="badge-text" transform="rotate(-90, 34.28, 4.55)">BL</text>
+
+      <rect x="35.37" y="1.65" width="2.04" height="5.80" rx="0.35" fill="#B91C1C"/>
+      <text x="36.82" y="4.55" class="badge-text" transform="rotate(-90, 36.82, 4.55)">VCC</text>
+    </g>
+
+    <!-- Fila Inferior de cápsulas (pines pares 2..16: GND -> GND) -->
+    <g id="labels-bottom-row">
+      <rect x="17.59" y="8.05" width="2.04" height="5.80" rx="0.35" fill="#0F172A"/>
+      <text x="19.04" y="10.95" class="badge-text" transform="rotate(-90, 19.04, 10.95)">GND</text>
+
+      <rect x="20.13" y="8.05" width="2.04" height="5.80" rx="0.35" fill="#0F766E"/>
+      <text x="21.58" y="10.95" class="badge-text" transform="rotate(-90, 21.58, 10.95)">TMISO</text>
+
+      <rect x="22.67" y="8.05" width="2.04" height="5.80" rx="0.35" fill="#0F766E"/>
+      <text x="24.12" y="10.95" class="badge-text" transform="rotate(-90, 24.12, 10.95)">TCS</text>
+
+      <rect x="25.21" y="8.05" width="2.04" height="5.80" rx="0.35" fill="#475569"/>
+      <text x="26.66" y="10.95" class="badge-text" transform="rotate(-90, 26.66, 10.95)">FM</text>
+
+      <rect x="27.75" y="8.05" width="2.04" height="5.80" rx="0.35" fill="#6D28D9"/>
+      <text x="29.20" y="10.95" class="badge-text" transform="rotate(-90, 29.20, 10.95)">SCL</text>
+
+      <rect x="30.29" y="8.05" width="2.04" height="5.80" rx="0.35" fill="#6D28D9"/>
+      <text x="31.74" y="10.95" class="badge-text" transform="rotate(-90, 31.74, 10.95)">SDA</text>
+
+      <rect x="32.83" y="8.05" width="2.04" height="5.80" rx="0.35" fill="#475569"/>
+      <text x="34.28" y="10.95" class="badge-text" transform="rotate(-90, 34.28, 10.95)">RES</text>
+
+      <rect x="35.37" y="8.05" width="2.04" height="5.80" rx="0.35" fill="#0F172A"/>
+      <text x="36.82" y="10.95" class="badge-text" transform="rotate(-90, 36.82, 10.95)">GND</text>
+    </g>
+
+    <!-- Identificación sutil sobre el área activa (editable u ocultable) -->
+    <g id="labels-screen">
+      <text x="27.50" y="51.20" class="screen-title">2.8" TFT LCD</text>
+      <text x="27.50" y="55.60" class="screen-sub">240x320 • 4-Line SPI</text>
+      <text x="27.50" y="59.40" class="screen-sub">ST7789V / XPT2046 TP</text>
+    </g>
+
+  </g>
+
+</svg>

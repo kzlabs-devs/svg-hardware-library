@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: WCH-LinkE / WCH-DAPLink-R0-2v0 (Programador RISC-V / ARM SWD + UART)
+  Vista: Superior (Top) con cabezal 2x5 desplegado para cablear ambas caras en 2D
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones estimadas por proporción real (ancladas a USB-A = 12.0 mm y pitch = 2.54 mm):
+    - Carcasa transparente: 45.0 mm x 20.0 mm
+    - PCB interior verde  : 40.6 mm x 15.5 mm
+    - Conector USB-A macho: 12.5 mm x 12.0 mm
+  Mapeo exacto de pines (verificado frente/dorso):
+    - Fila TOP (columna interna, x = 59.50 mm): RX, TX, TDO, TDI, RST
+    - Fila BOT (columna externa, x = 62.04 mm): SWCLK, SWDIO, GND, 3V3, 5V
+  Estructura por capas:
+    1. layer-pcb         : Carcasa acrílica transparente, PCB verde y marcas base
+    2. layer-componentes : USB-A, MCU CH32V305 (TSSOP-20), botones BOOT/ModeS, LEDs, ICs auxiliares y header
+    3. layer-pines       : 10 pines (2x5) en grilla exacta 2.54 mm (connector0pin - connector9pin)
+    4. layer-etiquetas   : Serigrafía TOP en PCB + cápsulas de alto contraste para fila BOT
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="74mm"
+     height="24mm"
+     viewBox="0 0 74 24"
+     version="1.1">
+
+  <title>WCH-LinkE Programmer</title>
+
+  <defs>
+    <!-- Gradiente metálico para el conector USB-A macho -->
+    <linearGradient id="usba-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4DCE4"/>
+      <stop offset="20%" stop-color="#F5F7FA"/>
+      <stop offset="50%" stop-color="#C2CCD6"/>
+      <stop offset="85%" stop-color="#98A3AF"/>
+      <stop offset="100%" stop-color="#CFD7DF"/>
+    </linearGradient>
+
+    <!-- Gradiente sutil para la carcasa acrílica transparente -->
+    <linearGradient id="shell-clear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.82"/>
+      <stop offset="18%" stop-color="#E2E8F0" stop-opacity="0.45"/>
+      <stop offset="82%" stop-color="#CBD5E1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F1F5F9" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <!-- Gradiente para el encapsulado del MCU (TSSOP-20) -->
+    <linearGradient id="ic-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#353940"/>
+      <stop offset="100%" stop-color="#181B1F"/>
+    </linearGradient>
+
+    <!-- Gradiente dorado para pines del cabezal -->
+    <linearGradient id="gold-pin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5DC82"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A6821C"/>
+    </linearGradient>
+
+    <!-- Estilos globales de texto y pads -->
+    <style>
+      .pin-label-top {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.25px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: end;
+      }
+      .pin-label-bot {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.18px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .col-header {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 0.95px;
+        font-weight: 800;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .comp-label {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.05px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: start;
+      }
+      .board-sub {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 0.95px;
+        font-weight: 700;
+        fill: #E2F5EA;
+        text-anchor: middle;
+      }
+      .mcu-label {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 0.78px;
+        font-weight: 600;
+        fill: #AEB6BF;
+        text-anchor: middle;
+      }
+      .pad-tin {
+        fill: #D8E0E8;
+        stroke: #94A3B8;
+        stroke-width: 0.08;
+      }
+      .pin-node-top {
+        fill: url(#gold-pin);
+        stroke: #8A6914;
+        stroke-width: 0.12;
+      }
+      .pin-node-bot {
+        fill: url(#gold-pin);
+        stroke: #8A6914;
+        stroke-width: 0.12;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: CARCASA TRANSPARENTE Y PCB VERDE (centrada en y = 12.00 mm)   -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Carcasa plástica transparente exterior (45.0 x 20.0 mm) -->
+    <rect id="casing-outer"
+          x="12.80" y="2.00"
+          width="45.00" height="20.00"
+          rx="2.20" ry="2.20"
+          fill="url(#shell-clear)"
+          stroke="#94A3B8"
+          stroke-width="0.28"/>
+
+    <!-- Borde interno del espesor del plástico acrílico -->
+    <rect id="casing-inner"
+          x="13.85" y="3.05"
+          width="42.90" height="17.90"
+          rx="1.50" ry="1.50"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="0.22"
+          opacity="0.75"/>
+
+    <!-- PCB verde clásica WCH-LinkE (40.6 x 15.5 mm) -->
+    <rect id="pcb-outline"
+          x="15.00" y="4.25"
+          width="40.60" height="15.50"
+          rx="0.80" ry="0.80"
+          fill="#117A3E"
+          stroke="#0A5028"
+          stroke-width="0.22"/>
+
+    <!-- Pestañas de sujeción de la carcasa (arriba y abajo) -->
+    <rect x="33.80" y="2.20" width="3.00" height="1.20" rx="0.40" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.14"/>
+    <rect x="33.80" y="20.60" width="3.00" height="1.20" rx="0.40" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.14"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES                                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Conector USB Type-A Macho (lado izquierdo, 12.5 x 12.0 mm) -->
+    <g id="comp-usba">
+      <!-- Cuerpo metálico principal -->
+      <rect x="1.00" y="6.00" width="12.50" height="12.00" rx="0.35"
+            fill="url(#usba-metal)" stroke="#64748B" stroke-width="0.20"/>
+      <!-- Línea central de unión del blindaje -->
+      <line x1="1.00" y1="12.00" x2="13.50" y2="12.00" stroke="#94A3B8" stroke-width="0.14"/>
+      <!-- Ventanas cuadradas características del USB-A -->
+      <rect x="5.40" y="7.55"  width="2.10" height="2.20" rx="0.15" fill="#475569" stroke="#64748B" stroke-width="0.12"/>
+      <rect x="5.40" y="14.25" width="2.10" height="2.20" rx="0.15" fill="#475569" stroke="#64748B" stroke-width="0.12"/>
+      <!-- Reborde interno en la entrada a la carcasa -->
+      <rect x="13.50" y="6.35" width="2.10" height="11.30" rx="0.20"
+            fill="#B8C2CC" stroke="#64748B" stroke-width="0.16"/>
+      <!-- 4 terminales soldados a la PCB -->
+      <rect x="15.60" y="7.80"  width="2.20" height="1.05" rx="0.25" class="pad-tin"/>
+      <rect x="15.60" y="10.25" width="2.20" height="1.05" rx="0.25" class="pad-tin"/>
+      <rect x="15.60" y="12.70" width="2.20" height="1.05" rx="0.25" class="pad-tin"/>
+      <rect x="15.60" y="15.15" width="2.20" height="1.05" rx="0.25" class="pad-tin"/>
+    </g>
+
+    <!-- 2.2 Reguladores / Protecciones ESD (U2, U3, U4 lado izquierdo) -->
+    <g id="comp-aux-ics">
+      <rect x="21.00" y="11.60" width="2.20" height="1.80" rx="0.14" fill="#22262B" stroke="#111316" stroke-width="0.10"/>
+      <rect x="24.50" y="11.60" width="2.20" height="1.80" rx="0.14" fill="#22262B" stroke="#111316" stroke-width="0.10"/>
+      <rect x="21.80" y="15.70" width="2.40" height="1.50" rx="0.14" fill="#22262B" stroke="#111316" stroke-width="0.10"/>
+    </g>
+
+    <!-- 2.3 Botón S0 (BOOT, parte superior central) -->
+    <g id="comp-btn-boot" transform="translate(28.80, 4.95)">
+      <rect x="-0.35" y="0.35" width="0.45" height="0.50" fill="#CBD5E1"/>
+      <rect x="-0.35" y="1.85" width="0.45" height="0.50" fill="#CBD5E1"/>
+      <rect x="3.50"  y="0.35" width="0.45" height="0.50" fill="#CBD5E1"/>
+      <rect x="3.50"  y="1.85" width="0.45" height="0.50" fill="#CBD5E1"/>
+      <rect x="0.00" y="0.00" width="3.60" height="2.70" rx="0.25"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.16"/>
+      <circle cx="1.80" cy="1.35" r="0.88" fill="#272A30" stroke="#0F172A" stroke-width="0.12"/>
+    </g>
+
+    <!-- 2.4 Botón S1 (ModeS, parte inferior central) -->
+    <g id="comp-btn-modes" transform="translate(28.80, 16.35)">
+      <rect x="-0.35" y="0.35" width="0.45" height="0.50" fill="#CBD5E1"/>
+      <rect x="-0.35" y="1.85" width="0.45" height="0.50" fill="#CBD5E1"/>
+      <rect x="3.50"  y="0.35" width="0.45" height="0.50" fill="#CBD5E1"/>
+      <rect x="3.50"  y="1.85" width="0.45" height="0.50" fill="#CBD5E1"/>
+      <rect x="0.00" y="0.00" width="3.60" height="2.70" rx="0.25"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.16"/>
+      <circle cx="1.80" cy="1.35" r="0.88" fill="#272A30" stroke="#0F172A" stroke-width="0.12"/>
+    </g>
+
+    <!-- 2.5 Microcontrolador principal U1 (CH32V305, TSSOP-20 vertical) -->
+    <g id="comp-mcu" transform="translate(36.00, 12.00)">
+      <!-- Pines izquierdos (10) -->
+      <g fill="#CBD5E1">
+        <rect x="-3.15" y="-3.02" width="0.95" height="0.30"/>
+        <rect x="-3.15" y="-2.38" width="0.95" height="0.30"/>
+        <rect x="-3.15" y="-1.74" width="0.95" height="0.30"/>
+        <rect x="-3.15" y="-1.10" width="0.95" height="0.30"/>
+        <rect x="-3.15" y="-0.46" width="0.95" height="0.30"/>
+        <rect x="-3.15" y="0.18"  width="0.95" height="0.30"/>
+        <rect x="-3.15" y="0.82"  width="0.95" height="0.30"/>
+        <rect x="-3.15" y="1.46"  width="0.95" height="0.30"/>
+        <rect x="-3.15" y="2.10"  width="0.95" height="0.30"/>
+        <rect x="-3.15" y="2.74"  width="0.95" height="0.30"/>
+      </g>
+      <!-- Pines derechos (10) -->
+      <g fill="#CBD5E1">
+        <rect x="2.20" y="-3.02" width="0.95" height="0.30"/>
+        <rect x="2.20" y="-2.38" width="0.95" height="0.30"/>
+        <rect x="2.20" y="-1.74" width="0.95" height="0.30"/>
+        <rect x="2.20" y="-1.10" width="0.95" height="0.30"/>
+        <rect x="2.20" y="-0.46" width="0.95" height="0.30"/>
+        <rect x="2.20" y="0.18"  width="0.95" height="0.30"/>
+        <rect x="2.20" y="0.82"  width="0.95" height="0.30"/>
+        <rect x="2.20" y="1.46"  width="0.95" height="0.30"/>
+        <rect x="2.20" y="2.10"  width="0.95" height="0.30"/>
+        <rect x="2.20" y="2.74"  width="0.95" height="0.30"/>
+      </g>
+      <!-- Encapsulado principal -->
+      <rect x="-2.25" y="-3.50" width="4.50" height="7.00" rx="0.22"
+            fill="url(#ic-body)" stroke="#0F1114" stroke-width="0.16"/>
+      <!-- Marca Pin 1 -->
+      <circle cx="-1.40" cy="-2.65" r="0.28" fill="#94A3B8"/>
+    </g>
+
+    <!-- 2.6 LEDs de estado D1 (Rojo) y D2 (Azul) -->
+    <g id="comp-leds">
+      <!-- D1 Rojo (Power/Status) -->
+      <g transform="translate(42.50, 9.20)">
+        <rect x="0.00" y="0.00" width="1.80" height="0.95" rx="0.12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.08"/>
+        <rect x="0.45" y="0.12" width="0.90" height="0.71" rx="0.08" fill="#EF4444"/>
+      </g>
+      <!-- D2 Azul (Modo RISC-V / ARM) -->
+      <g transform="translate(42.50, 13.85)">
+        <rect x="0.00" y="0.00" width="1.80" height="0.95" rx="0.12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.08"/>
+        <rect x="0.45" y="0.12" width="0.90" height="0.71" rx="0.08" fill="#3B82F6"/>
+      </g>
+    </g>
+
+    <!-- 2.7 Base plástica del cabezal doble 2x5 (JP1) -->
+    <g id="comp-header-shroud">
+      <rect x="55.60" y="5.35" width="2.45" height="13.30" rx="0.18"
+            fill="#141517" stroke="#334155" stroke-width="0.14"/>
+      <!-- Marco sutil que agrupa el bloque 2x5 desplegado para cableado -->
+      <rect x="58.25" y="5.35" width="5.25" height="13.30" rx="0.35"
+            fill="#F8FAFC" fill-opacity="0.70" stroke="#CBD5E1" stroke-width="0.18" stroke-dasharray="0.5,0.3"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES 2x5 DESPLEGADOS (Grilla exacta 2.54 mm x 2.54 mm)       -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- Pads SMD visibles en la PCB (cara superior) -->
+    <g id="pcb-edge-pads">
+      <rect x="52.60" y="6.37"  width="2.90" height="1.10" rx="0.22" class="pad-tin"/>
+      <rect x="52.60" y="8.91"  width="2.90" height="1.10" rx="0.22" class="pad-tin"/>
+      <rect x="52.60" y="11.45" width="2.90" height="1.10" rx="0.22" class="pad-tin"/>
+      <rect x="52.60" y="13.99" width="2.90" height="1.10" rx="0.22" class="pad-tin"/>
+      <rect x="52.60" y="16.53" width="2.90" height="1.10" rx="0.22" class="pad-tin"/>
+    </g>
+
+    <!-- COLUMNA INTERNA = FILA SUPERIOR / TOP (x = 59.50 mm, paso 2.54 mm) -->
+    <g id="header-top-row">
+      <g id="connector0pin" data-label="RX">
+        <rect x="58.88" y="6.30" width="1.24" height="1.24" rx="0.15" class="pin-node-top"/>
+        <circle cx="59.50" cy="6.92" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector1pin" data-label="TX">
+        <rect x="58.88" y="8.84" width="1.24" height="1.24" rx="0.15" class="pin-node-top"/>
+        <circle cx="59.50" cy="9.46" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector2pin" data-label="TDO">
+        <rect x="58.88" y="11.38" width="1.24" height="1.24" rx="0.15" class="pin-node-top"/>
+        <circle cx="59.50" cy="12.00" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector3pin" data-label="TDI">
+        <rect x="58.88" y="13.92" width="1.24" height="1.24" rx="0.15" class="pin-node-top"/>
+        <circle cx="59.50" cy="14.54" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector4pin" data-label="RST">
+        <rect x="58.88" y="16.46" width="1.24" height="1.24" rx="0.15" class="pin-node-top"/>
+        <circle cx="59.50" cy="17.08" r="0.26" fill="#785A10"/>
+      </g>
+    </g>
+
+    <!-- COLUMNA EXTERNA = FILA INFERIOR / BOT (x = 62.04 mm, paso 2.54 mm) -->
+    <g id="header-bottom-row">
+      <g id="connector5pin" data-label="SWCLK">
+        <rect x="61.42" y="6.30" width="1.24" height="1.24" rx="0.15" class="pin-node-bot"/>
+        <circle cx="62.04" cy="6.92" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector6pin" data-label="SWDIO">
+        <rect x="61.42" y="8.84" width="1.24" height="1.24" rx="0.15" class="pin-node-bot"/>
+        <circle cx="62.04" cy="9.46" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector7pin" data-label="GND">
+        <rect x="61.42" y="11.38" width="1.24" height="1.24" rx="0.15" class="pin-node-bot"/>
+        <circle cx="62.04" cy="12.00" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector8pin" data-label="3V3">
+        <rect x="61.42" y="13.92" width="1.24" height="1.24" rx="0.15" class="pin-node-bot"/>
+        <circle cx="62.04" cy="14.54" r="0.26" fill="#785A10"/>
+      </g>
+      <g id="connector9pin" data-label="5V">
+        <rect x="61.42" y="16.46" width="1.24" height="1.24" rx="0.15" class="pin-node-bot"/>
+        <circle cx="62.04" cy="17.08" r="0.26" fill="#785A10"/>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Serigrafía TOP + Cápsulas legibles fila BOT)       -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- Encabezados de columna TOP / BOT -->
+    <text x="59.50" y="4.80" class="col-header">TOP</text>
+    <text x="62.04" y="4.80" class="col-header">BOT</text>
+
+    <!-- Etiquetas Fila TOP (sobre la PCB verde, junto a los pads) -->
+    <g id="labels-top-row">
+      <text x="52.00" y="7.35"  class="pin-label-top">RX</text>
+      <text x="52.00" y="9.89"  class="pin-label-top">TX</text>
+      <text x="52.00" y="12.43" class="pin-label-top">TDO</text>
+      <text x="52.00" y="14.97" class="pin-label-top">TDI</text>
+      <text x="52.00" y="17.51" class="pin-label-top">RST</text>
+    </g>
+
+    <!-- Etiquetas Fila BOT (cápsulas de alto contraste al costado derecho) -->
+    <g id="labels-bottom-row">
+      <!-- SWCLK/TCK -->
+      <rect x="64.10" y="6.02" width="8.50" height="1.80" rx="0.35" fill="#1E293B"/>
+      <text x="68.35" y="7.33" class="pin-label-bot">SWCLK</text>
+      <!-- SWDIO/TMS -->
+      <rect x="64.10" y="8.56" width="8.50" height="1.80" rx="0.35" fill="#1E293B"/>
+      <text x="68.35" y="9.87" class="pin-label-bot">SWDIO</text>
+      <!-- GND -->
+      <rect x="64.10" y="11.10" width="8.50" height="1.80" rx="0.35" fill="#0F172A"/>
+      <text x="68.35" y="12.41" class="pin-label-bot">GND</text>
+      <!-- 3V3 -->
+      <rect x="64.10" y="13.64" width="8.50" height="1.80" rx="0.35" fill="#B45309"/>
+      <text x="68.35" y="14.95" class="pin-label-bot">3V3</text>
+      <!-- 5V -->
+      <rect x="64.10" y="16.18" width="8.50" height="1.80" rx="0.35" fill="#B91C1C"/>
+      <text x="68.35" y="17.49" class="pin-label-bot">5V</text>
+    </g>
+
+    <!-- Etiquetas de componentes e identificación de la placa -->
+    <g id="labels-board">
+      <text x="33.10" y="6.70"  class="comp-label">BOOT</text>
+      <text x="33.10" y="18.10" class="comp-label">ModeS</text>
+      <text x="45.20" y="19.15" class="board-sub">WCH-LinkE</text>
+      <!-- Grabado láser sobre el MCU -->
+      <text x="36.00" y="12.25" class="mcu-label" transform="rotate(-90, 36.00, 12.25)">CH32V305</text>
+    </g>
+
+  </g>
+
+</svg>

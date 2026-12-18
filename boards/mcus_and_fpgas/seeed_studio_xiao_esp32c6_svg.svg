@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: Seeed Studio XIAO ESP32C6 (Wi-Fi 6 / BLE 5.3 / Zigbee / Thread)
+  Vista: Frontal (Top)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones PCB reales: 17.80 mm x 21.00 mm
+  Separación entre columnas de pines: 15.24 mm (0.6" exacto para protoboard)
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB negro mate (17.80 x 21.00 mm)
+    2. layer-componentes : USB-C, blindaje RF metálico, botones R/B, LEDs CHG/USER, U.FL y antena cerámica
+    3. layer-pines       : 14 pines almenados (castellated holes) en grilla 2.54 mm (connector0pin - connector13pin)
+    4. layer-etiquetas   : Cápsulas de alto contraste para los 14 pines, marcas R/B y grabado del shield
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="32mm"
+     height="24.5mm"
+     viewBox="0 0 32 24.5"
+     version="1.1">
+
+  <title>Seeed Studio XIAO ESP32C6</title>
+
+  <defs>
+    <!-- Gradiente metálico para el conector USB Type-C (orientación vertical) -->
+    <linearGradient id="usbc-metal-v" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C6CFD8"/>
+      <stop offset="22%" stop-color="#F6F8FA"/>
+      <stop offset="52%" stop-color="#D2DAE2"/>
+      <stop offset="84%" stop-color="#98A3AF"/>
+      <stop offset="100%" stop-color="#BCC6D0"/>
+    </linearGradient>
+
+    <!-- Gradiente metálico satinado para el blindaje RF central -->
+    <linearGradient id="rf-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="48%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+
+    <!-- Gradiente para la antena cerámica 2.4 GHz -->
+    <linearGradient id="ceramic-ant" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B0A88C"/>
+      <stop offset="50%" stop-color="#9A9276"/>
+      <stop offset="100%" stop-color="#7F785F"/>
+    </linearGradient>
+
+    <!-- Estilos globales de texto y pads -->
+    <style>
+      .pin-badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.18px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .comp-label {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.05px;
+        font-weight: 800;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .shield-brand {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.32px;
+        font-weight: 800;
+        fill: #1E293B;
+        text-anchor: middle;
+      }
+      .shield-model {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 0.92px;
+        font-weight: 700;
+        fill: #334155;
+        text-anchor: middle;
+      }
+      .shield-cert {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.45px;
+        font-weight: 800;
+        fill: #1E293B;
+        text-anchor: middle;
+      }
+      .pad-gold {
+        fill: #D4AF37;
+        stroke: #B59124;
+        stroke-width: 0.08;
+      }
+      .pad-hole {
+        fill: #1C1B18;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB (17.80 mm x 21.00 mm, centrada en x = 16.00 mm)           -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Cuerpo principal de la PCB negro mate (esquinas redondeadas r = 1.40 mm) -->
+    <rect id="pcb-outline"
+          x="7.10" y="2.00"
+          width="17.80" height="21.00"
+          rx="1.40" ry="1.40"
+          fill="#1B1B19"
+          stroke="#0E0E0D"
+          stroke-width="0.22"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES                                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Conector USB Type-C (centrado arriba, sobresaliendo 1.30 mm) -->
+    <g id="comp-usbc">
+      <!-- Pines SMD traseros visibles debajo del conector -->
+      <g fill="#D4AF37">
+        <rect x="12.50" y="7.95" width="0.32" height="0.70"/>
+        <rect x="13.10" y="7.95" width="0.32" height="0.70"/>
+        <rect x="13.70" y="7.95" width="0.32" height="0.70"/>
+        <rect x="14.30" y="7.95" width="0.32" height="0.70"/>
+        <rect x="14.90" y="7.95" width="0.32" height="0.70"/>
+        <rect x="15.50" y="7.95" width="0.32" height="0.70"/>
+        <rect x="16.10" y="7.95" width="0.32" height="0.70"/>
+        <rect x="16.70" y="7.95" width="0.32" height="0.70"/>
+        <rect x="17.30" y="7.95" width="0.32" height="0.70"/>
+        <rect x="17.90" y="7.95" width="0.32" height="0.70"/>
+        <rect x="18.50" y="7.95" width="0.32" height="0.70"/>
+        <rect x="19.10" y="7.95" width="0.32" height="0.70"/>
+      </g>
+      <!-- Carcasa metálica principal (8.94 x 7.40 mm) -->
+      <rect x="11.53" y="0.70" width="8.94" height="7.40" rx="0.38"
+            fill="url(#usbc-metal-v)" stroke="#64748B" stroke-width="0.18"/>
+      <!-- Reborde frontal del puerto -->
+      <rect x="11.78" y="0.70" width="8.44" height="0.95" rx="0.16"
+            fill="#94A3B8" stroke="#64748B" stroke-width="0.10"/>
+      <!-- Muescas inferiores de fijación del blindaje -->
+      <rect x="12.75" y="7.15" width="1.15" height="0.95" rx="0.14" fill="#475569"/>
+      <rect x="18.10" y="7.15" width="1.15" height="0.95" rx="0.14" fill="#475569"/>
+    </g>
+
+    <!-- 2.2 Micro-botón R (Reset, esquina superior izquierda) -->
+    <g id="comp-btn-reset" transform="translate(8.75, 2.35)">
+      <rect x="0.00" y="0.00" width="1.85" height="1.75" rx="0.22"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.14"/>
+      <circle cx="0.925" cy="0.875" r="0.48" fill="#1E293B"/>
+    </g>
+
+    <!-- 2.3 Micro-botón B (Boot, esquina superior derecha) -->
+    <g id="comp-btn-boot" transform="translate(21.40, 2.35)">
+      <rect x="0.00" y="0.00" width="1.85" height="1.75" rx="0.22"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.14"/>
+      <circle cx="0.925" cy="0.875" r="0.48" fill="#1E293B"/>
+    </g>
+
+    <!-- 2.4 LEDs On-Board (CHARGE rojo izquierda, USER amarillo derecha) -->
+    <g id="comp-leds">
+      <!-- LED de carga (Rojo) -->
+      <g id="comp-led-chg" transform="translate(9.75, 6.25)">
+        <rect x="0.00" y="0.00" width="1.20" height="0.70" rx="0.08" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.08"/>
+        <rect x="0.30" y="0.10" width="0.60" height="0.50" rx="0.06" fill="#EF4444"/>
+      </g>
+      <!-- LED de usuario GPIO15 (Amarillo / Ámbar) -->
+      <g id="comp-led-user" transform="translate(21.05, 6.25)">
+        <rect x="0.00" y="0.00" width="1.20" height="0.70" rx="0.08" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.08"/>
+        <rect x="0.30" y="0.10" width="0.60" height="0.50" rx="0.06" fill="#F59E0B"/>
+      </g>
+    </g>
+
+    <!-- 2.5 Blindaje metálico RF central (cubre el SoC ESP32-C6) -->
+    <g id="comp-rf-shield">
+      <rect x="10.40" y="9.00" width="11.20" height="10.30" rx="0.35"
+            fill="url(#rf-shield)" stroke="#94A3B8" stroke-width="0.20"/>
+      <!-- Borde interior sutil del embutido metálico -->
+      <rect x="10.72" y="9.32" width="10.56" height="9.66" rx="0.20"
+            fill="none" stroke="#FFFFFF" stroke-width="0.14" opacity="0.8"/>
+    </g>
+
+    <!-- 2.6 Conector U.FL / IPEX para antena externa (abajo izquierda) -->
+    <g id="comp-ufl" transform="translate(11.90, 21.15)">
+      <!-- Base cerámica cuadrada -->
+      <rect x="-1.15" y="-1.15" width="2.30" height="2.30" rx="0.22"
+            fill="#E7E5E4" stroke="#A8A29E" stroke-width="0.12"/>
+      <!-- Anillo coaxial dorado -->
+      <circle cx="0.00" cy="0.00" r="0.92" fill="#D4AF37" stroke="#9A7B1C" stroke-width="0.10"/>
+      <circle cx="0.00" cy="0.00" r="0.62" fill="#F5F5F4"/>
+      <!-- Pin central RF -->
+      <circle cx="0.00" cy="0.00" r="0.26" fill="#D4AF37"/>
+    </g>
+
+    <!-- 2.7 Antena cerámica integrada 2.4 GHz (abajo derecha) -->
+    <g id="comp-ceramic-antenna" transform="translate(16.15, 20.30)">
+      <!-- Terminales metálicos de soldadura -->
+      <rect x="0.00" y="0.00" width="0.65" height="1.70" rx="0.10" fill="#CBD5E1"/>
+      <rect x="4.05" y="0.00" width="0.65" height="1.70" rx="0.10" fill="#CBD5E1"/>
+      <!-- Cuerpo cerámico principal -->
+      <rect x="0.55" y="0.00" width="3.60" height="1.70" rx="0.12"
+            fill="url(#ceramic-ant)" stroke="#645F4B" stroke-width="0.12"/>
+      <!-- Marca de polaridad/punto de sintonía -->
+      <rect x="1.20" y="0.55" width="0.80" height="0.60" rx="0.08" fill="#475569"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES ALMENADOS (14 pines, paso 2.54 mm, separación 15.24 mm) -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- COLUMNA IZQUIERDA (7 pines: D0 -> D6, cx = 8.38 mm) -->
+    <g id="header-left">
+      <g id="connector0pin" data-label="D0">
+        <rect x="7.10" y="4.56" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="8.38" cy="5.40" r="0.84" class="pad-gold"/>
+        <circle cx="8.38" cy="5.40" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector1pin" data-label="D1">
+        <rect x="7.10" y="7.10" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="8.38" cy="7.94" r="0.84" class="pad-gold"/>
+        <circle cx="8.38" cy="7.94" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector2pin" data-label="D2">
+        <rect x="7.10" y="9.64" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="8.38" cy="10.48" r="0.84" class="pad-gold"/>
+        <circle cx="8.38" cy="10.48" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector3pin" data-label="D3">
+        <rect x="7.10" y="12.18" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="8.38" cy="13.02" r="0.84" class="pad-gold"/>
+        <circle cx="8.38" cy="13.02" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector4pin" data-label="D4">
+        <rect x="7.10" y="14.72" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="8.38" cy="15.56" r="0.84" class="pad-gold"/>
+        <circle cx="8.38" cy="15.56" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector5pin" data-label="D5">
+        <rect x="7.10" y="17.26" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="8.38" cy="18.10" r="0.84" class="pad-gold"/>
+        <circle cx="8.38" cy="18.10" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector6pin" data-label="D6">
+        <rect x="7.10" y="19.80" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="8.38" cy="20.64" r="0.84" class="pad-gold"/>
+        <circle cx="8.38" cy="20.64" r="0.46" class="pad-hole"/>
+      </g>
+    </g>
+
+    <!-- COLUMNA DERECHA (7 pines: VBUS -> D7, cx = 23.62 mm) -->
+    <g id="header-right">
+      <g id="connector7pin" data-label="VBUS">
+        <rect x="23.62" y="4.56" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="23.62" cy="5.40" r="0.84" class="pad-gold"/>
+        <circle cx="23.62" cy="5.40" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector8pin" data-label="GND">
+        <rect x="23.62" y="7.10" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="23.62" cy="7.94" r="0.84" class="pad-gold"/>
+        <circle cx="23.62" cy="7.94" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector9pin" data-label="3V3">
+        <rect x="23.62" y="9.64" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="23.62" cy="10.48" r="0.84" class="pad-gold"/>
+        <circle cx="23.62" cy="10.48" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector10pin" data-label="D10">
+        <rect x="23.62" y="12.18" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="23.62" cy="13.02" r="0.84" class="pad-gold"/>
+        <circle cx="23.62" cy="13.02" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector11pin" data-label="D9">
+        <rect x="23.62" y="14.72" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="23.62" cy="15.56" r="0.84" class="pad-gold"/>
+        <circle cx="23.62" cy="15.56" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector12pin" data-label="D8">
+        <rect x="23.62" y="17.26" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="23.62" cy="18.10" r="0.84" class="pad-gold"/>
+        <circle cx="23.62" cy="18.10" r="0.46" class="pad-hole"/>
+      </g>
+      <g id="connector13pin" data-label="D7">
+        <rect x="23.62" y="19.80" width="1.28" height="1.68" class="pad-gold"/>
+        <circle cx="23.62" cy="20.64" r="0.84" class="pad-gold"/>
+        <circle cx="23.62" cy="20.64" r="0.46" class="pad-hole"/>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Cápsulas de pines, botones R/B y grabado shield)   -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- Etiquetas Columna Izquierda (cápsulas limpias alineadas a los pads) -->
+    <g id="labels-left">
+      <rect x="0.80" y="4.50"  width="5.50" height="1.80" rx="0.35" fill="#1E293B"/>
+      <text x="3.55" y="5.82"  class="pin-badge-text">D0</text>
+
+      <rect x="0.80" y="7.04"  width="5.50" height="1.80" rx="0.35" fill="#1E293B"/>
+      <text x="3.55" y="8.36"  class="pin-badge-text">D1</text>
+
+      <rect x="0.80" y="9.58"  width="5.50" height="1.80" rx="0.35" fill="#1E293B"/>
+      <text x="3.55" y="10.90" class="pin-badge-text">D2</text>
+
+      <rect x="0.80" y="12.12" width="5.50" height="1.80" rx="0.35" fill="#1E293B"/>
+      <text x="3.55" y="13.44" class="pin-badge-text">D3</text>
+
+      <rect x="0.80" y="14.66" width="5.50" height="1.80" rx="0.35" fill="#0369A1"/>
+      <text x="3.55" y="15.98" class="pin-badge-text">D4/SDA</text>
+
+      <rect x="0.80" y="17.20" width="5.50" height="1.80" rx="0.35" fill="#0369A1"/>
+      <text x="3.55" y="18.52" class="pin-badge-text">D5/SCL</text>
+
+      <rect x="0.80" y="19.74" width="5.50" height="1.80" rx="0.35" fill="#0F766E"/>
+      <text x="3.55" y="21.06" class="pin-badge-text">D6/TX</text>
+    </g>
+
+    <!-- Etiquetas Columna Derecha (cápsulas con código de color alimentación/bus) -->
+    <g id="labels-right">
+      <rect x="25.70" y="4.50"  width="5.50" height="1.80" rx="0.35" fill="#B91C1C"/>
+      <text x="28.45" y="5.82"  class="pin-badge-text">5V</text>
+
+      <rect x="25.70" y="7.04"  width="5.50" height="1.80" rx="0.35" fill="#0F172A"/>
+      <text x="28.45" y="8.36"  class="pin-badge-text">GND</text>
+
+      <rect x="25.70" y="9.58"  width="5.50" height="1.80" rx="0.35" fill="#B45309"/>
+      <text x="28.45" y="10.90" class="pin-badge-text">3V3</text>
+
+      <rect x="25.70" y="12.12" width="5.50" height="1.80" rx="0.35" fill="#6D28D9"/>
+      <text x="28.45" y="13.44" class="pin-badge-text">D10</text>
+
+      <rect x="25.70" y="14.66" width="5.50" height="1.80" rx="0.35" fill="#6D28D9"/>
+      <text x="28.45" y="15.98" class="pin-badge-text">D9</text>
+
+      <rect x="25.70" y="17.20" width="5.50" height="1.80" rx="0.35" fill="#6D28D9"/>
+      <text x="28.45" y="18.52" class="pin-badge-text">D8</text>
+
+      <rect x="25.70" y="19.74" width="5.50" height="1.80" rx="0.35" fill="#0F766E"/>
+      <text x="28.45" y="21.06" class="pin-badge-text">D7/RX</text>
+    </g>
+
+    <!-- Serigrafía de botones R (Reset) y B (Boot) -->
+    <g id="labels-buttons">
+      <text x="10.15" y="5.50" class="comp-label">R</text>
+      <text x="21.85" y="5.50" class="comp-label">B</text>
+    </g>
+
+    <!-- Grabado láser sobre el blindaje metálico -->
+    <g id="labels-shield">
+      <text x="16.00" y="11.45" class="shield-brand">seeed studio</text>
+      <text x="16.00" y="13.20" class="shield-model">XIAO ESP32-C6</text>
+      <line x1="11.80" y1="14.40" x2="20.20" y2="14.40" stroke="#94A3B8" stroke-width="0.14"/>
+      <text x="13.80" y="17.30" class="shield-cert">FC</text>
+      <text x="18.20" y="17.30" class="shield-cert">CE</text>
+    </g>
+
+  </g>
+
+</svg>

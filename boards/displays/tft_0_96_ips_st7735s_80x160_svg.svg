@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: Pantalla TFT IPS 0.96" (80x160 RGB, Driver ST7735S, 3.3V, 4-wire SPI)
+  Vista: Frontal (lado de pantalla, orientación horizontal según serigrafía de fábrica)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones reales verificadas de la hoja técnica:
+    - Contorno PCB azul: 30.00 mm (W) x 24.00 mm (H)
+    - Área Activa LCD (AA): 21.70 mm (W) x 10.80 mm (H)
+    - 4 taladros de montaje M2 en esquinas (anillos estañados)
+    - Header SPI superior de 8 pines (paso 2.54 mm exacto, izq. a der.):
+        GND (pad cuadrado), VCC (3.3V), SCL, SDA, RES, DC, CS, BLK
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB azul (30.00 x 24.00 mm), muesca lateral FPC y 4 taladros M2
+    2. layer-componentes : Cable flex FPC lateral, vidrio IPS 0.96", franja azulada COG y área activa 21.7x10.8 mm
+    3. layer-pines       : 8 pines SPI en grilla exacta 2.54 mm (connector0pin - connector7pin)
+    4. layer-etiquetas   : Serigrafía frontal en PCB, cápsulas superiores codificadas y texto en pantalla
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="34mm"
+     height="34mm"
+     viewBox="0 0 34 34"
+     version="1.1">
+
+  <title>TFT 0.96" IPS ST7735S 80x160 SPI</title>
+
+  <defs>
+    <!-- Gradiente del vidrio frontal oscuro -->
+    <linearGradient id="tft-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252B36"/>
+      <stop offset="50%" stop-color="#151922"/>
+      <stop offset="100%" stop-color="#0B0E14"/>
+    </linearGradient>
+
+    <!-- Gradiente para el área activa IPS 160x80 -->
+    <linearGradient id="tft-active" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#192334"/>
+      <stop offset="100%" stop-color="#0E1521"/>
+    </linearGradient>
+
+    <!-- Gradiente azulado translúcido para el borde izquierdo del controlador COG -->
+    <linearGradient id="cog-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <!-- Estilos globales de serigrafía, pads y cápsulas -->
+    <style>
+      .pcb-silk {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.05px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .pcb-footer {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.75px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.22px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .screen-title {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 1.95px;
+        font-weight: 700;
+        fill: #94A3B8;
+        text-anchor: middle;
+      }
+      .screen-sub {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 1.22px;
+        font-weight: 600;
+        fill: #64748B;
+        text-anchor: middle;
+      }
+      .pad-tin {
+        fill: #E2E8F0;
+        stroke: #94A3B8;
+        stroke-width: 0.10;
+      }
+      .pad-hole {
+        fill: #0A466E;
+      }
+      .mount-ring {
+        fill: #E2E8F0;
+        stroke: #94A3B8;
+        stroke-width: 0.12;
+      }
+      .mount-hole {
+        fill: #FFFFFF;
+        stroke: #64748B;
+        stroke-width: 0.14;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB AZUL (30.00 mm x 24.00 mm, origen en x = 2.00, y = 8.20)  -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno PCB azul clásico con esquinas redondeadas (r=0.90) y rebaje izquierdo para FPC -->
+    <path id="pcb-outline"
+          d="M 2.90,8.20
+             L 31.10,8.20
+             A 0.90,0.90 0 0 1 32.00,9.10
+             L 32.00,31.30
+             A 0.90,0.90 0 0 1 31.10,32.20
+             L 2.90,32.20
+             A 0.90,0.90 0 0 1 2.00,31.30
+             L 2.00,26.80
+             L 2.75,26.20
+             L 2.75,14.20
+             L 2.00,13.60
+             L 2.00,9.10
+             A 0.90,0.90 0 0 1 2.90,8.20 Z"
+          fill="#0E5A8A"
+          stroke="#083A5C"
+          stroke-width="0.22"/>
+
+    <!-- 4 Taladros de montaje M2 en las esquinas -->
+    <g id="mounting-holes">
+      <!-- Superior izquierdo (x = 4.40, y = 10.60) -->
+      <circle cx="4.40" cy="10.60" r="1.75" class="mount-ring"/>
+      <circle cx="4.40" cy="10.60" r="1.10" class="mount-hole"/>
+      <!-- Superior derecho (x = 29.60, y = 10.60) -->
+      <circle cx="29.60" cy="10.60" r="1.75" class="mount-ring"/>
+      <circle cx="29.60" cy="10.60" r="1.10" class="mount-hole"/>
+      <!-- Inferior izquierdo (x = 4.40, y = 29.80) -->
+      <circle cx="4.40" cy="29.80" r="1.75" class="mount-ring"/>
+      <circle cx="4.40" cy="29.80" r="1.10" class="mount-hole"/>
+      <!-- Inferior derecho (x = 29.60, y = 29.80) -->
+      <circle cx="29.60" cy="29.80" r="1.75" class="mount-ring"/>
+      <circle cx="29.60" cy="29.80" r="1.10" class="mount-hole"/>
+    </g>
+
+    <!-- Línea blanca inferior de serigrafía del encuadre de la pantalla -->
+    <line x1="2.45" y1="27.25" x2="31.55" y2="27.25" stroke="#FFFFFF" stroke-width="0.16" opacity="0.80"/>
+
+    <!-- Marco punteado superior que agrupa las cápsulas de los 8 pines -->
+    <rect x="6.50" y="0.90" width="21.00" height="6.40" rx="0.45"
+          fill="#F8FAFC" fill-opacity="0.78" stroke="#CBD5E1" stroke-width="0.16" stroke-dasharray="0.55,0.32"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES (FPC lateral y Panel TFT IPS 0.96")   -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Cable flex FPC oscuro asomando por la muesca izquierda -->
+    <g id="comp-fpc">
+      <path d="M 1.35,16.80
+               L 3.15,15.40
+               L 3.15,24.80
+               L 1.35,23.60 Z"
+            fill="#1F2329" stroke="#475569" stroke-width="0.14"/>
+      <rect x="1.15" y="15.70" width="1.10" height="1.15" rx="0.12" fill="#2A2F37"/>
+    </g>
+
+    <!-- 2.2 Módulo Pantalla TFT IPS 0.96" (Vidrio 27.60 x 13.40 mm, AA 21.70 x 10.80 mm) -->
+    <g id="comp-tft-panel">
+      <!-- Sustrato principal de vidrio del módulo -->
+      <rect x="3.15" y="13.50" width="27.70" height="13.40" rx="0.30"
+            fill="url(#tft-glass)" stroke="#94A3B8" stroke-width="0.22"/>
+
+      <!-- Franja izquierda del controlador COG ST7735S con resina protectora azulada -->
+      <rect x="3.45" y="13.80" width="3.55" height="12.80" rx="0.25"
+            fill="url(#cog-blue)" stroke="#60A5FA" stroke-width="0.14"/>
+      <!-- Encapsulado del IC driver ST7735S bajo la resina -->
+      <rect x="4.55" y="15.40" width="1.20" height="9.60" rx="0.15"
+            fill="#0F172A" opacity="0.65"/>
+
+      <!-- Área Activa real 160x80 (21.70 mm x 10.80 mm) -->
+      <rect x="7.85" y="14.80" width="21.70" height="10.80" rx="0.15"
+            fill="url(#tft-active)" stroke="#2D3B4E" stroke-width="0.15"/>
+
+      <!-- Reflejo diagonal sutil sobre el vidrio IPS -->
+      <polygon points="7.85,14.80 18.20,14.80 12.10,25.60 7.85,25.60"
+               fill="#FFFFFF" opacity="0.045"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (8 pines SPI superiores, grilla exacta 2.54 mm)         -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+    <!--
+      Coordenadas verificadas (centradas horizontalmente en x = 17.00 mm):
+        y = 9.85 mm, paso = 2.54 mm
+        x: 8.11 (GND), 10.65 (VCC), 13.19 (SCL), 15.73 (SDA),
+           18.27 (RES), 20.81 (DC), 23.35 (CS), 25.89 (BLK)
+    -->
+    <g id="header-spi">
+      <!-- Pin 1: GND (Pad cuadrado característico) -->
+      <g id="connector0pin" data-label="GND">
+        <rect x="7.33" y="9.07" width="1.56" height="1.56" rx="0.14" class="pad-tin"/>
+        <circle cx="8.11" cy="9.85" r="0.44" class="pad-hole"/>
+      </g>
+      <!-- Pin 2: VCC (3.3V) -->
+      <g id="connector1pin" data-label="VCC">
+        <circle cx="10.65" cy="9.85" r="0.78" class="pad-tin"/>
+        <circle cx="10.65" cy="9.85" r="0.44" class="pad-hole"/>
+      </g>
+      <!-- Pin 3: SCL -->
+      <g id="connector2pin" data-label="SCL">
+        <circle cx="13.19" cy="9.85" r="0.78" class="pad-tin"/>
+        <circle cx="13.19" cy="9.85" r="0.44" class="pad-hole"/>
+      </g>
+      <!-- Pin 4: SDA -->
+      <g id="connector3pin" data-label="SDA">
+        <circle cx="15.73" cy="9.85" r="0.78" class="pad-tin"/>
+        <circle cx="15.73" cy="9.85" r="0.44" class="pad-hole"/>
+      </g>
+      <!-- Pin 5: RES -->
+      <g id="connector4pin" data-label="RES">
+        <circle cx="18.27" cy="9.85" r="0.78" class="pad-tin"/>
+        <circle cx="18.27" cy="9.85" r="0.44" class="pad-hole"/>
+      </g>
+      <!-- Pin 6: DC -->
+      <g id="connector5pin" data-label="DC">
+        <circle cx="20.81" cy="9.85" r="0.78" class="pad-tin"/>
+        <circle cx="20.81" cy="9.85" r="0.44" class="pad-hole"/>
+      </g>
+      <!-- Pin 7: CS -->
+      <g id="connector6pin" data-label="CS">
+        <circle cx="23.35" cy="9.85" r="0.78" class="pad-tin"/>
+        <circle cx="23.35" cy="9.85" r="0.44" class="pad-hole"/>
+      </g>
+      <!-- Pin 8: BLK (Backlight) -->
+      <g id="connector7pin" data-label="BLK">
+        <circle cx="25.89" cy="9.85" r="0.78" class="pad-tin"/>
+        <circle cx="25.89" cy="9.85" r="0.44" class="pad-hole"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Serigrafía PCB + Cápsulas superiores + Pantalla)   -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- Serigrafía blanca original sobre la PCB -->
+    <g id="labels-pcb-silk">
+      <text x="8.11"  y="12.22" class="pcb-silk">GND</text>
+      <text x="10.65" y="12.22" class="pcb-silk">VCC</text>
+      <text x="13.19" y="12.22" class="pcb-silk">SCL</text>
+      <text x="15.73" y="12.22" class="pcb-silk">SDA</text>
+      <text x="18.27" y="12.22" class="pcb-silk">RES</text>
+      <text x="20.81" y="12.22" class="pcb-silk">DC</text>
+      <text x="23.35" y="12.22" class="pcb-silk">CS</text>
+      <text x="25.89" y="12.22" class="pcb-silk">BLK</text>
+
+      <!-- Serigrafía inferior original de la placa -->
+      <text x="17.00" y="30.50" class="pcb-footer">0.96''80x160(RGB)IPS</text>
+    </g>
+
+    <!-- 8 Cápsulas verticales superiores alineadas a la grilla 2.54 mm -->
+    <g id="labels-badges">
+      <!-- GND -->
+      <rect x="7.09"  y="1.40" width="2.04" height="5.40" rx="0.35" fill="#0F172A"/>
+      <text x="8.54"  y="4.10" class="badge-text" transform="rotate(-90, 8.54, 4.10)">GND</text>
+
+      <!-- VCC (3.3V en ámbar para distinguir de 5V) -->
+      <rect x="9.63"  y="1.40" width="2.04" height="5.40" rx="0.35" fill="#B45309"/>
+      <text x="11.08" y="4.10" class="badge-text" transform="rotate(-90, 11.08, 4.10)">VCC</text>
+
+      <!-- SCL -->
+      <rect x="12.17" y="1.40" width="2.04" height="5.40" rx="0.35" fill="#6D28D9"/>
+      <text x="13.62" y="4.10" class="badge-text" transform="rotate(-90, 13.62, 4.10)">SCL</text>
+
+      <!-- SDA -->
+      <rect x="14.71" y="1.40" width="2.04" height="5.40" rx="0.35" fill="#6D28D9"/>
+      <text x="16.16" y="4.10" class="badge-text" transform="rotate(-90, 16.16, 4.10)">SDA</text>
+
+      <!-- RES -->
+      <rect x="17.25" y="1.40" width="2.04" height="5.40" rx="0.35" fill="#475569"/>
+      <text x="18.70" y="4.10" class="badge-text" transform="rotate(-90, 18.70, 4.10)">RES</text>
+
+      <!-- DC -->
+      <rect x="19.79" y="1.40" width="2.04" height="5.40" rx="0.35" fill="#475569"/>
+      <text x="21.24" y="4.10" class="badge-text" transform="rotate(-90, 21.24, 4.10)">DC</text>
+
+      <!-- CS -->
+      <rect x="22.33" y="1.40" width="2.04" height="5.40" rx="0.35" fill="#6D28D9"/>
+      <text x="23.78" y="4.10" class="badge-text" transform="rotate(-90, 23.78, 4.10)">CS</text>
+
+      <!-- BLK -->
+      <rect x="24.87" y="1.40" width="2.04" height="5.40" rx="0.35" fill="#475569"/>
+      <text x="26.32" y="4.10" class="badge-text" transform="rotate(-90, 26.32, 4.10)">BLK</text>
+    </g>
+
+    <!-- Identificación sutil sobre el área activa (editable u ocultable) -->
+    <g id="labels-screen">
+      <text x="18.70" y="19.45" class="screen-title">0.96" IPS</text>
+      <text x="18.70" y="21.65" class="screen-sub">80x160 • ST7735S</text>
+      <text x="18.70" y="23.45" class="screen-sub">SPI • 3.3V</text>
+    </g>
+
+  </g>
+
+</svg>
