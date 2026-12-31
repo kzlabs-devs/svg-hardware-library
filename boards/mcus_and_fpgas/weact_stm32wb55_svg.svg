@@ -11,9 +11,9 @@
     4. layer-etiquetas   : Serigrafía vertical de pines y referencias de componentes
 -->
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="23mm"
-     height="59mm"
-     viewBox="0 0 23 59"
+     width="59mm"
+     height="23mm"
+     viewBox="0 0 59 23"
      version="1.1">
 
   <title>WeAct Studio STM32WB55</title>
@@ -87,6 +87,7 @@
       }
     </style>
   </defs>
+  <g id="rotated-root" transform="translate(59, 0) rotate(90)">
 
   <!-- ===================================================================== -->
   <!-- CAPA 1: PCB (21.08 mm x 56.06 mm, centrada en x = 11.50 mm)           -->
@@ -548,4 +549,5 @@
 
   </g>
 
+  </g>
 </svg>

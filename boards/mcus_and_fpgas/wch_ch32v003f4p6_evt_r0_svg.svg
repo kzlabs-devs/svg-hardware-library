@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Componente: WCH CH32V003F4P6-EVT-R0 (Placa de desarrollo QingKe RISC-V2A, rev CH32V003F4P6-R0-1v1)
+  Vista: Superior (Top, USB-C arriba)
+  Escala: 1 unidad SVG = 1 mm (Paso estándar de pines: 2.54 mm / 0.1")
+  Dimensiones reales verificadas:
+    - Ancho PCB: 39.00 mm | Largo total con USB-C: 45.20 mm (PCB: 44.20 mm + 1.00 mm USB-C)
+  Geometría de pines (grilla exacta 2.54 mm):
+    - P1 Izquierda (2x7 = 14 pines):
+        Col. Externa: VCC, PD4, PD6, PA1, PD0, GND, GND
+        Col. Interna: VCC, PD5, NRST/PD7, PA2, PC0, GND, GND
+    - P2 Derecha (2x7 = 14 pines):
+        Col. Interna: VCC, GND, PD3, PD2, PC6, PC4, PC2
+        Col. Externa: VCC, GND, PD1 (SWIO), PC7, PC5, PC3, PC1
+    - P4 Superior derecha (1x2 = 2 pines): LED1, LED2 (puenteables a cualquier GPIO)
+  Estructura por capas:
+    1. layer-pcb         : Contorno PCB verde clásica WCH (39.00 x 44.20 mm) y marcos guía
+    2. layer-componentes : Switch S2 (OFF/ON), USB-C (solo energía), botón S1 (RST), LEDs PWR/LED1/LED2, LDO U1, MCU TSSOP-20, cristal Y1 y shrouds
+    3. layer-pines       : 30 pines (P1 + P2 + P4) en grilla exacta 2.54 mm (connector0pin - connector29pin)
+    4. layer-etiquetas   : Serigrafía blanca en PCB + cápsulas laterales de doble columna codificadas por función
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="74mm"
+     height="48.5mm"
+     viewBox="0 0 74 48.5"
+     version="1.1">
+
+  <title>WCH CH32V003F4P6-EVT-R0 Development Board</title>
+
+  <defs>
+    <!-- Gradiente metálico para el conector USB Type-C (orientación vertical) -->
+    <linearGradient id="usbc-metal-v" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C6CFD8"/>
+      <stop offset="22%" stop-color="#F6F8FA"/>
+      <stop offset="52%" stop-color="#D2DAE2"/>
+      <stop offset="84%" stop-color="#98A3AF"/>
+      <stop offset="100%" stop-color="#BCC6D0"/>
+    </linearGradient>
+
+    <!-- Gradiente metálico para el switch deslizante S2 -->
+    <linearGradient id="switch-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+
+    <!-- Gradiente para el encapsulado del MCU CH32V003F4P6 (TSSOP-20) -->
+    <linearGradient id="ic-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#353940"/>
+      <stop offset="100%" stop-color="#171A1E"/>
+    </linearGradient>
+
+    <!-- Estilos globales de serigrafía, pines y cápsulas -->
+    <style>
+      .badge-text {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.24px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .col-head {
+        font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+        font-size: 1.15px;
+        font-weight: 800;
+        fill: #334155;
+        text-anchor: middle;
+      }
+      .pcb-silk {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.18px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .pcb-silk-sm {
+        font-family: "DejaVu Sans", "Arial Narrow", Arial, Helvetica, sans-serif;
+        font-size: 1.00px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .board-rev {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 1.25px;
+        font-weight: 700;
+        fill: #FFFFFF;
+        text-anchor: end;
+      }
+      .mcu-label {
+        font-family: "DejaVu Sans Mono", Consolas, monospace;
+        font-size: 0.86px;
+        font-weight: 700;
+        fill: #AEB6BF;
+        text-anchor: middle;
+      }
+      .pin-gold {
+        fill: #D4AF37;
+        stroke: #8A6914;
+        stroke-width: 0.10;
+      }
+    </style>
+  </defs>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 1: PCB VERDE WCH (39.00 mm x 44.20 mm, origen en x=17.5, y=2.5)  -->
+  <!-- ===================================================================== -->
+  <g id="layer-pcb">
+    <!-- Contorno PCB verde clásico WCH -->
+    <rect id="pcb-outline"
+          x="17.50" y="2.50"
+          width="39.00" height="44.20"
+          rx="0.45" ry="0.45"
+          fill="#128A38"
+          stroke="#0A5421"
+          stroke-width="0.24"/>
+
+    <!-- Marcos punteados laterales que agrupan las cápsulas de P1 y P2 -->
+    <rect x="0.60"  y="20.10" width="15.80" height="18.70" rx="0.45"
+          fill="#F8FAFC" fill-opacity="0.78" stroke="#CBD5E1" stroke-width="0.16" stroke-dasharray="0.6,0.35"/>
+    <rect x="57.60" y="15.20" width="15.80" height="23.60" rx="0.45"
+          fill="#F8FAFC" fill-opacity="0.78" stroke="#CBD5E1" stroke-width="0.16" stroke-dasharray="0.6,0.35"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 2: COMPONENTES PRINCIPALES                                       -->
+  <!-- ===================================================================== -->
+  <g id="layer-componentes">
+
+    <!-- 2.1 Switch deslizante de encendido S2 (OFF / ON, esquina superior izquierda) -->
+    <g id="comp-switch-s2" transform="translate(19.40, 4.30)">
+      <!-- Pestañas laterales de fijación -->
+      <rect x="-0.55" y="1.45" width="0.65" height="1.50" fill="#CBD5E1"/>
+      <rect x="8.50"  y="1.45" width="0.65" height="1.50" fill="#CBD5E1"/>
+      <!-- Carcasa metálica principal -->
+      <rect x="0.00" y="0.00" width="8.60" height="4.40" rx="0.30"
+            fill="url(#switch-metal)" stroke="#64748B" stroke-width="0.18"/>
+      <!-- Ranura interior oscura -->
+      <rect x="1.55" y="1.05" width="5.50" height="2.30" rx="0.20" fill="#1E293B"/>
+      <!-- Palanca deslizante negra (en posición ON derecha) -->
+      <rect x="4.55" y="1.25" width="2.20" height="1.90" rx="0.18" fill="#0F172A" stroke="#475569" stroke-width="0.14"/>
+    </g>
+
+    <!-- 2.2 Conector USB Type-C (P7, solo alimentación 5V, arriba centro) -->
+    <g id="comp-usbc">
+      <!-- Pines SMD traseros del USB-C -->
+      <g fill="#CBD5E1">
+        <rect x="33.50" y="8.85" width="0.32" height="0.80"/>
+        <rect x="34.10" y="8.85" width="0.32" height="0.80"/>
+        <rect x="34.70" y="8.85" width="0.32" height="0.80"/>
+        <rect x="35.30" y="8.85" width="0.32" height="0.80"/>
+        <rect x="35.90" y="8.85" width="0.32" height="0.80"/>
+        <rect x="36.50" y="8.85" width="0.32" height="0.80"/>
+        <rect x="37.10" y="8.85" width="0.32" height="0.80"/>
+        <rect x="37.70" y="8.85" width="0.32" height="0.80"/>
+        <rect x="38.30" y="8.85" width="0.32" height="0.80"/>
+        <rect x="38.90" y="8.85" width="0.32" height="0.80"/>
+        <rect x="39.50" y="8.85" width="0.32" height="0.80"/>
+        <rect x="40.10" y="8.85" width="0.32" height="0.80"/>
+      </g>
+      <!-- Carcasa metálica principal (8.94 x 7.40 mm, sobresale 1.00 mm → total 45.20 mm) -->
+      <rect x="32.53" y="1.50" width="8.94" height="7.40" rx="0.38"
+            fill="url(#usbc-metal-v)" stroke="#64748B" stroke-width="0.18"/>
+      <rect x="32.78" y="1.50" width="8.44" height="0.95" rx="0.16"
+            fill="#94A3B8" stroke="#64748B" stroke-width="0.10"/>
+      <rect x="33.75" y="7.95" width="1.15" height="0.95" rx="0.14" fill="#475569"/>
+      <rect x="39.10" y="7.95" width="1.15" height="0.95" rx="0.14" fill="#475569"/>
+    </g>
+
+    <!-- 2.3 Botón táctil S1 (RST, esquina superior derecha) -->
+    <g id="comp-btn-rst" transform="translate(46.20, 4.90)">
+      <rect x="-0.55" y="1.05" width="0.65" height="0.90" fill="#CBD5E1"/>
+      <rect x="4.50"  y="1.05" width="0.65" height="0.90" fill="#CBD5E1"/>
+      <rect x="0.00"  y="0.00" width="4.60" height="3.00" rx="0.25"
+            fill="#E2E8F0" stroke="#64748B" stroke-width="0.16"/>
+      <rect x="1.15"  y="0.60" width="2.30" height="1.80" rx="0.25"
+            fill="#F5F3EC" stroke="#94A3B8" stroke-width="0.14"/>
+    </g>
+
+    <!-- 2.4 Etapa de alimentación (Regulador U1 SOT-23, Capacitor C12, LED PWR) -->
+    <g id="comp-power">
+      <!-- Capacitor C12 -->
+      <rect x="24.20" y="12.20" width="2.90" height="1.65" rx="0.16" fill="#A16207" stroke="#CBD5E1" stroke-width="0.14"/>
+      <!-- LDO U1 (SOT-23) -->
+      <rect x="24.40" y="15.10" width="2.20" height="1.60" rx="0.14" fill="#1E2126" stroke="#0F1114" stroke-width="0.12"/>
+      <!-- LED PWR (Rojo, vertical) -->
+      <g id="comp-led-pwr" transform="translate(34.60, 14.95)">
+        <rect x="0.00" y="0.00" width="1.10" height="2.00" rx="0.12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.10"/>
+        <rect x="0.18" y="0.52" width="0.74" height="0.96" rx="0.08" fill="#EF4444"/>
+      </g>
+    </g>
+
+    <!-- 2.5 LEDs de usuario LED2 y LED1 (derecha, debajo de S1 RST) -->
+    <g id="comp-user-leds">
+      <!-- LED2 (Azul/Verde) -->
+      <g id="comp-led2" transform="translate(48.60, 11.15)">
+        <rect x="0.00" y="0.00" width="2.10" height="1.05" rx="0.12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.10"/>
+        <rect x="0.58" y="0.16" width="0.94" height="0.73" rx="0.08" fill="#3B82F6"/>
+      </g>
+      <!-- LED1 (Rojo) -->
+      <g id="comp-led1" transform="translate(48.60, 13.05)">
+        <rect x="0.00" y="0.00" width="2.10" height="1.05" rx="0.12" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.10"/>
+        <rect x="0.58" y="0.16" width="0.94" height="0.73" rx="0.08" fill="#EF4444"/>
+      </g>
+    </g>
+
+    <!-- 2.6 Microcontrolador U2: CH32V003F4P6 (TSSOP-20 horizontal, 6.5 x 4.4 mm) -->
+    <g id="comp-mcu" transform="translate(36.70, 29.80)">
+      <!-- 10 pines superiores -->
+      <g fill="#CBD5E1">
+        <rect x="-3.05" y="-3.20" width="0.30" height="1.05"/>
+        <rect x="-2.40" y="-3.20" width="0.30" height="1.05"/>
+        <rect x="-1.75" y="-3.20" width="0.30" height="1.05"/>
+        <rect x="-1.10" y="-3.20" width="0.30" height="1.05"/>
+        <rect x="-0.45" y="-3.20" width="0.30" height="1.05"/>
+        <rect x="0.20"  y="-3.20" width="0.30" height="1.05"/>
+        <rect x="0.85"  y="-3.20" width="0.30" height="1.05"/>
+        <rect x="1.50"  y="-3.20" width="0.30" height="1.05"/>
+        <rect x="2.15"  y="-3.20" width="0.30" height="1.05"/>
+        <rect x="2.80"  y="-3.20" width="0.30" height="1.05"/>
+      </g>
+      <!-- 10 pines inferiores -->
+      <g fill="#CBD5E1">
+        <rect x="-3.05" y="2.15" width="0.30" height="1.05"/>
+        <rect x="-2.40" y="2.15" width="0.30" height="1.05"/>
+        <rect x="-1.75" y="2.15" width="0.30" height="1.05"/>
+        <rect x="-1.10" y="2.15" width="0.30" height="1.05"/>
+        <rect x="-0.45" y="2.15" width="0.30" height="1.05"/>
+        <rect x="0.20"  y="2.15" width="0.30" height="1.05"/>
+        <rect x="0.85"  y="2.15" width="0.30" height="1.05"/>
+        <rect x="1.50"  y="2.15" width="0.30" height="1.05"/>
+        <rect x="2.15"  y="2.15" width="0.30" height="1.05"/>
+        <rect x="2.80"  y="2.15" width="0.30" height="1.05"/>
+      </g>
+      <!-- Encapsulado TSSOP-20 -->
+      <rect x="-3.35" y="-2.25" width="6.70" height="4.50" rx="0.22"
+            fill="url(#ic-body)" stroke="#0F1114" stroke-width="0.16"/>
+      <!-- Marca Pin 1 -->
+      <circle cx="-2.50" cy="1.40" r="0.28" fill="#94A3B8"/>
+    </g>
+
+    <!-- 2.7 Cristal de cuarzo Y1 (24 MHz, 3225 SMD, debajo de U2) -->
+    <g id="comp-crystal-y1" transform="translate(34.30, 36.20)">
+      <rect x="0.00" y="0.00" width="3.20" height="2.60" rx="0.25"
+            fill="#D4B895" stroke="#8C7355" stroke-width="0.16"/>
+      <rect x="0.40" y="0.35" width="2.40" height="1.90" rx="0.18" fill="#C4A57E"/>
+    </g>
+
+    <!-- 2.8 Cuerpos plásticos de los encabezados P1 (2x7), P2 (2x7) y P4 (1x2) -->
+    <g id="comp-headers-shrouds">
+      <!-- P1 Izquierda (2x7) -->
+      <rect x="19.73" y="20.60" width="5.08" height="17.78" rx="0.22"
+            fill="#181A1F" stroke="#334155" stroke-width="0.16"/>
+      <!-- P2 Derecha (2x7) -->
+      <rect x="47.67" y="20.60" width="5.08" height="17.78" rx="0.22"
+            fill="#181A1F" stroke="#334155" stroke-width="0.16"/>
+      <!-- P4 Header LEDs (1x2, encima de P2) -->
+      <rect x="47.67" y="15.52" width="5.08" height="2.54" rx="0.20"
+            fill="#181A1F" stroke="#334155" stroke-width="0.14"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 3: PINES (P1 2x7 + P2 2x7 + P4 1x2 en grilla exacta 2.54 mm)     -->
+  <!-- ===================================================================== -->
+  <g id="layer-pines">
+
+    <!-- 3.1 HEADER P1 IZQUIERDA (14 pines, cx = 21.00 / 23.54 mm, y = 21.87 .. 37.11 mm) -->
+    <g id="header-p1">
+      <!-- Fila 1 (y = 21.87): VCC | VCC -->
+      <rect id="connector0pin"  data-label="P1_VCC_L"  x="20.55" y="21.42" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector1pin"  data-label="P1_VCC_R"  x="23.09" y="21.42" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 2 (y = 24.41): PD4 | PD5 -->
+      <rect id="connector2pin"  data-label="PD4"       x="20.55" y="23.96" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector3pin"  data-label="PD5"       x="23.09" y="23.96" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 3 (y = 26.95): PD6 | NRST/PD7 -->
+      <rect id="connector4pin"  data-label="PD6"       x="20.55" y="26.50" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector5pin"  data-label="NRST_PD7"  x="23.09" y="26.50" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 4 (y = 29.49): PA1 | PA2 -->
+      <rect id="connector6pin"  data-label="PA1"       x="20.55" y="29.04" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector7pin"  data-label="PA2"       x="23.09" y="29.04" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 5 (y = 32.03): PD0 | PC0 -->
+      <rect id="connector8pin"  data-label="PD0"       x="20.55" y="31.58" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector9pin"  data-label="PC0"       x="23.09" y="31.58" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 6 (y = 34.57): GND | GND -->
+      <rect id="connector10pin" data-label="P1_GND1_L" x="20.55" y="34.12" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector11pin" data-label="P1_GND1_R" x="23.09" y="34.12" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 7 (y = 37.11): GND | GND -->
+      <rect id="connector12pin" data-label="P1_GND2_L" x="20.55" y="36.66" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector13pin" data-label="P1_GND2_R" x="23.09" y="36.66" width="0.90" height="0.90" class="pin-gold"/>
+    </g>
+
+    <!-- 3.2 HEADER P2 DERECHA (14 pines, cx = 48.94 / 51.48 mm, y = 21.87 .. 37.11 mm) -->
+    <g id="header-p2">
+      <!-- Fila 1 (y = 21.87): VCC | VCC -->
+      <rect id="connector14pin" data-label="P2_VCC_L" x="48.49" y="21.42" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector15pin" data-label="P2_VCC_R" x="51.03" y="21.42" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 2 (y = 24.41): GND | GND -->
+      <rect id="connector16pin" data-label="P2_GND_L" x="48.49" y="23.96" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector17pin" data-label="P2_GND_R" x="51.03" y="23.96" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 3 (y = 26.95): PD3 | PD1 (SWIO) -->
+      <rect id="connector18pin" data-label="PD3"      x="48.49" y="26.50" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector19pin" data-label="PD1_SWIO" x="51.03" y="26.50" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 4 (y = 29.49): PD2 | PC7 -->
+      <rect id="connector20pin" data-label="PD2"      x="48.49" y="29.04" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector21pin" data-label="PC7"      x="51.03" y="29.04" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 5 (y = 32.03): PC6 | PC5 -->
+      <rect id="connector22pin" data-label="PC6"      x="48.49" y="31.58" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector23pin" data-label="PC5"      x="51.03" y="31.58" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 6 (y = 34.57): PC4 | PC3 -->
+      <rect id="connector24pin" data-label="PC4"      x="48.49" y="34.12" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector25pin" data-label="PC3"      x="51.03" y="34.12" width="0.90" height="0.90" class="pin-gold"/>
+      <!-- Fila 7 (y = 37.11): PC2 | PC1 -->
+      <rect id="connector26pin" data-label="PC2"      x="48.49" y="36.66" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector27pin" data-label="PC1"      x="51.03" y="36.66" width="0.90" height="0.90" class="pin-gold"/>
+    </g>
+
+    <!-- 3.3 HEADER P4 LEDs (2 pines, y = 16.79 mm, cx = 48.94 / 51.48 mm) -->
+    <g id="header-p4">
+      <rect id="connector28pin" data-label="P4_LED1" x="48.49" y="16.34" width="0.90" height="0.90" class="pin-gold"/>
+      <rect id="connector29pin" data-label="P4_LED2" x="51.03" y="16.34" width="0.90" height="0.90" class="pin-gold"/>
+    </g>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CAPA 4: ETIQUETAS (Serigrafía PCB + Cápsulas laterales P1 / P2 / P4)  -->
+  <!-- ===================================================================== -->
+  <g id="layer-etiquetas">
+
+    <!-- 4.1 Serigrafía blanca original sobre la PCB -->
+    <g id="labels-pcb-silk">
+      <text x="23.70" y="3.95"  class="pcb-silk">S2</text>
+      <text x="21.40" y="10.10" class="pcb-silk-sm">OFF</text>
+      <text x="25.80" y="10.10" class="pcb-silk-sm">ON</text>
+      <text x="48.50" y="4.35"  class="pcb-silk">S1</text>
+      <text x="48.50" y="9.35"  class="pcb-silk">RST</text>
+      <text x="36.70" y="16.05" class="pcb-silk-sm" transform="rotate(-90, 36.70, 16.05)">PWR</text>
+      <text x="53.10" y="12.05" class="pcb-silk-sm">LED2</text>
+      <text x="53.10" y="13.95" class="pcb-silk-sm">LED1</text>
+
+      <text x="22.27" y="19.85" class="pcb-silk">P1</text>
+      <text x="50.21" y="19.85" class="pcb-silk">P2</text>
+      <text x="50.21" y="15.05" class="pcb-silk-sm">P4</text>
+
+      <text x="36.70" y="25.95" class="pcb-silk-sm">U2</text>
+      <text x="35.90" y="35.65" class="pcb-silk-sm">Y1</text>
+      <text x="55.30" y="45.65" class="board-rev">CH32V003F4P6-R0-1v1</text>
+
+      <!-- Grabado láser sobre el MCU -->
+      <text x="36.70" y="29.45" class="mcu-label">CH32V003</text>
+      <text x="36.70" y="30.65" class="mcu-label">F4P6</text>
+    </g>
+
+    <!-- 4.2 Cápsulas externas HEADER P1 (Izquierda: P1-L = x 1.2..8.2, P1-R = x 8.8..15.8) -->
+    <g id="labels-p1">
+      <text x="4.70"  y="19.45" class="col-head">P1-L</text>
+      <text x="12.30" y="19.45" class="col-head">P1-R</text>
+
+      <!-- Columna Externa (P1-L) -->
+      <rect x="1.20" y="20.87" width="7.00" height="2.00" rx="0.35" fill="#B91C1C"/><text x="4.70" y="22.30" class="badge-text">VCC</text>
+      <rect x="1.20" y="23.41" width="7.00" height="2.00" rx="0.35" fill="#1E293B"/><text x="4.70" y="24.84" class="badge-text">PD4</text>
+      <rect x="1.20" y="25.95" width="7.00" height="2.00" rx="0.35" fill="#0F766E"/><text x="4.70" y="27.38" class="badge-text">PD6/RX</text>
+      <rect x="1.20" y="28.49" width="7.00" height="2.00" rx="0.35" fill="#1E293B"/><text x="4.70" y="29.92" class="badge-text">PA1</text>
+      <rect x="1.20" y="31.03" width="7.00" height="2.00" rx="0.35" fill="#1E293B"/><text x="4.70" y="32.46" class="badge-text">PD0</text>
+      <rect x="1.20" y="33.57" width="7.00" height="2.00" rx="0.35" fill="#0F172A"/><text x="4.70" y="35.00" class="badge-text">GND</text>
+      <rect x="1.20" y="36.11" width="7.00" height="2.00" rx="0.35" fill="#0F172A"/><text x="4.70" y="37.54" class="badge-text">GND</text>
+
+      <!-- Columna Interna (P1-R) -->
+      <rect x="8.80" y="20.87" width="7.00" height="2.00" rx="0.35" fill="#B91C1C"/><text x="12.30" y="22.30" class="badge-text">VCC</text>
+      <rect x="8.80" y="23.41" width="7.00" height="2.00" rx="0.35" fill="#0F766E"/><text x="12.30" y="24.84" class="badge-text">PD5/TX</text>
+      <rect x="8.80" y="25.95" width="7.00" height="2.00" rx="0.35" fill="#475569"/><text x="12.30" y="27.38" class="badge-text">NRST/D7</text>
+      <rect x="8.80" y="28.49" width="7.00" height="2.00" rx="0.35" fill="#1E293B"/><text x="12.30" y="29.92" class="badge-text">PA2</text>
+      <rect x="8.80" y="31.03" width="7.00" height="2.00" rx="0.35" fill="#1E293B"/><text x="12.30" y="32.46" class="badge-text">PC0</text>
+      <rect x="8.80" y="33.57" width="7.00" height="2.00" rx="0.35" fill="#0F172A"/><text x="12.30" y="35.00" class="badge-text">GND</text>
+      <rect x="8.80" y="36.11" width="7.00" height="2.00" rx="0.35" fill="#0F172A"/><text x="12.30" y="37.54" class="badge-text">GND</text>
+    </g>
+
+    <!-- 4.3 Cápsulas externas HEADER P4 y P2 (Derecha: P2-L = x 58.2..65.2, P2-R = x 65.8..72.8) -->
+    <g id="labels-p2-p4">
+      <text x="61.70" y="14.55" class="col-head">P4 / P2-L</text>
+      <text x="69.30" y="14.55" class="col-head">P4 / P2-R</text>
+
+      <!-- Fila P4 (LED1 | LED2) -->
+      <rect x="58.20" y="15.79" width="7.00" height="2.00" rx="0.35" fill="#B45309"/><text x="61.70" y="17.22" class="badge-text">LED1</text>
+      <rect x="65.80" y="15.79" width="7.00" height="2.00" rx="0.35" fill="#0369A1"/><text x="69.30" y="17.22" class="badge-text">LED2</text>
+
+      <!-- Columna Interna (P2-L) -->
+      <rect x="58.20" y="20.87" width="7.00" height="2.00" rx="0.35" fill="#B91C1C"/><text x="61.70" y="22.30" class="badge-text">VCC</text>
+      <rect x="58.20" y="23.41" width="7.00" height="2.00" rx="0.35" fill="#0F172A"/><text x="61.70" y="24.84" class="badge-text">GND</text>
+      <rect x="58.20" y="25.95" width="7.00" height="2.00" rx="0.35" fill="#1E293B"/><text x="61.70" y="27.38" class="badge-text">PD3</text>
+      <rect x="58.20" y="28.49" width="7.00" height="2.00" rx="0.35" fill="#1E293B"/><text x="61.70" y="29.92" class="badge-text">PD2</text>
+      <rect x="58.20" y="31.03" width="7.00" height="2.00" rx="0.35" fill="#6D28D9"/><text x="61.70" y="32.46" class="badge-text">PC6/MO</text>
+      <rect x="58.20" y="33.57" width="7.00" height="2.00" rx="0.35" fill="#1E293B"/><text x="61.70" y="35.00" class="badge-text">PC4</text>
+      <rect x="58.20" y="36.11" width="7.00" height="2.00" rx="0.35" fill="#0369A1"/><text x="61.70" y="37.54" class="badge-text">PC2/SCL</text>
+
+      <!-- Columna Externa (P2-R) -->
+      <rect x="65.80" y="20.87" width="7.00" height="2.00" rx="0.35" fill="#B91C1C"/><text x="69.30" y="22.30" class="badge-text">VCC</text>
+      <rect x="65.80" y="23.41" width="7.00" height="2.00" rx="0.35" fill="#0F172A"/><text x="69.30" y="24.84" class="badge-text">GND</text>
+      <rect x="65.80" y="25.95" width="7.00" height="2.00" rx="0.35" fill="#4F46E5"/><text x="69.30" y="27.38" class="badge-text">PD1/SWIO</text>
+      <rect x="65.80" y="28.49" width="7.00" height="2.00" rx="0.35" fill="#6D28D9"/><text x="69.30" y="29.92" class="badge-text">PC7/MI</text>
+      <rect x="65.80" y="31.03" width="7.00" height="2.00" rx="0.35" fill="#6D28D9"/><text x="69.30" y="32.46" class="badge-text">PC5/SCK</text>
+      <rect x="65.80" y="33.57" width="7.00" height="2.00" rx="0.35" fill="#1E293B"/><text x="69.30" y="35.00" class="badge-text">PC3</text>
+      <rect x="65.80" y="36.11" width="7.00" height="2.00" rx="0.35" fill="#0369A1"/><text x="69.30" y="37.54" class="badge-text">PC1/SDA</text>
+    </g>
+
+  </g>
+
+</svg>
